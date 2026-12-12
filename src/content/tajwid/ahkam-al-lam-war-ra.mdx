@@ -40,22 +40,22 @@ quiz:
       - text: "يجوز الوجهان"
         text_en: "Both weightings are permitted"
         correct: false
-    explain: "الراء المكسورة كسراً أصلياً تُرقَّق دائماً نحو «رِزق» و«فِرعَون» و«كَرِيم»."
-    explain_en: "A rāʾ bearing an original kasra is always light — e.g. «رِزق», «فِرعَون», «كَرِيم»."
+    explain: "الراء المكسورة كسراً أصلياً تُرقَّق دائماً نحو «رِزق» و«رِجَال» و«كَرِيم»."
+    explain_en: "A rāʾ bearing an original kasra is always light — e.g. «رِزق», «رِجَال», «كَرِيم»."
   - q: "الراء الساكنة الواقعة بعد كسر أصلي وقبل حرف استعلاء في كلمة واحدة…"
     q_en: "A quiescent rāʾ occurring after an original kasra and before an istiʿlāʾ letter within the same word…"
     options:
-      - text: "يجوز فيها التفخيم والترقيق"
-        text_en: "Both weightings (heavy and light) are permitted"
+      - text: "تُفخَّم (إلا «فِرْقٍ» ففيها الوجهان)"
+        text_en: "Is heavy (tafkhīm), except «فِرْقٍ», where both are permitted"
         correct: true
-      - text: "تُفخَّم دائماً"
-        text_en: "Is always heavy (tafkhīm)"
+      - text: "يجوز فيها التفخيم والترقيق دائماً"
+        text_en: "Both weightings are always permitted"
         correct: false
       - text: "تُرقَّق دائماً"
         text_en: "Is always light (tarqīq)"
         correct: false
-    explain: "كـ«فِرقٍ» و«القِطرِ» وقفاً — الكسر الأصلي قبلها يقتضي الترقيق، وحرف الاستعلاء بعدها يقتضي التفخيم، فجاز الوجهان."
-    explain_en: "As in «فِرقٍ» and «القِطرِ» when paused upon — the original kasra before it calls for lightness, while the istiʿlāʾ letter after it calls for heaviness, so both weightings are permitted."
+    explain: "تُفخَّم لأجل حرف الاستعلاء بعدها، نحو «قِرْطَاس» و«مِرْصَادًا» و«فِرْقَةٍ». ويُستثنى «فِرْقٍ» (الشعراء: ٦٣) ففيها الوجهان لكسر القاف."
+    explain_en: "It is heavy because of the istiʿlāʾ letter after it — e.g. «قِرْطَاس», «مِرْصَادًا», «فِرْقَةٍ». The exception is «فِرْقٍ» (ash-Shuʿarāʾ 63), where both are permitted because the qāf carries a kasra."
   - q: "ما حكم راء «اِرجِع» المسبوقة بهمزة وصل؟"
     q_en: "What is the ruling on the rāʾ of «اِرجِع», which is preceded by a hamzat al-waṣl?"
     options:
@@ -104,7 +104,7 @@ import Mermaid from '../../components/Mermaid.astro';
 
 | الحالة | مثال |
 |---|---|
-| فتحة | قَالَ الله — وَجهُ الله |
+| فتحة | قَالَ الله — إِنَّ اللهَ |
 | ضمة | عَبدُ الله — رَسُولُ الله |
 
 ### حالات الترقيق
@@ -134,10 +134,11 @@ import Mermaid from '../../components/Mermaid.astro';
 | الحالة | مثال |
 |---|---|
 | مفتوحة | رَمَضَان — فَرَح |
-| مضمومة | رُزِق — يُرسِل |
+| مضمومة | رُزِق — رُسُل |
 | ساكنة بعد فتح في نفس الكلمة | مَرحَبا — أَرسَل |
 | ساكنة بعد ضم في نفس الكلمة | أُرسِل — بُرهَان |
 | ساكنة بعد كسر **عارض** (همزة وصل) | اِرجِع — اِرحَم |
+| ساكنة بعد كسر أصلي وبعدها حرف استعلاء في نفس الكلمة | قِرطَاس — مِرصَادًا — فِرقَة |
 
 > **الكسر العارض**: هو الكسر الناشئ عن همزة الوصل المكسورة — لم يكن أصلاً في الكلمة، فلا يُرقِّق الراء.
 
@@ -147,7 +148,7 @@ import Mermaid from '../../components/Mermaid.astro';
 
 | الحالة | مثال |
 |---|---|
-| مكسورة كسراً أصلياً | رِزق — فِرعَون — كَرِيم |
+| مكسورة كسراً أصلياً | رِزق — رِجَال — كَرِيم |
 | ساكنة بعد كسر أصلي وليس بعدها حرف استعلاء في نفس الكلمة | مِرية — ذِكر (وقفاً) |
 | ساكنة في آخر الكلمة وقبلها ياء ساكنة | خَير (وقفاً) — غَير (وقفاً) |
 
@@ -157,7 +158,8 @@ import Mermaid from '../../components/Mermaid.astro';
 
 | الموضع | مثال | السبب |
 |---|---|---|
-| ساكنة بعد كسر أصلي وبعدها استعلاء في نفس الكلمة | فِرقَة — القِطرِ (وقفاً) | تعارض الكسر الأصلي (مُرقِّق) وحرف الاستعلاء (مُفخِّم) |
+| ساكنة بعد كسر أصلي وبعدها حرف استعلاء مكسور | فِرْقٍ (الشعراء: ٦٣) | حرف الاستعلاء مكسور فضعُف تفخيمه |
+| ساكنة وقفاً بعد حرف استعلاء ساكن قبله كسر | القِطْر — مِصْر (وقفاً) | تعارض الكسر قبلها وحرف الاستعلاء الساكن |
 
 ---
 
@@ -170,7 +172,7 @@ import Mermaid from '../../components/Mermaid.astro';
 | ساكنة بعد فتح أو ضم | تفخيم |
 | ساكنة بعد كسر أصلي لا استعلاء بعدها | ترقيق |
 | ساكنة بعد كسر عارض (همزة وصل) | تفخيم |
-| ساكنة بعد كسر أصلي والاستعلاء بعدها في الكلمة | الوجهان |
+| ساكنة بعد كسر أصلي والاستعلاء بعدها في الكلمة | تفخيم (إلا «فِرْقٍ»: الوجهان) |
 | ساكنة وقبلها ياء ساكنة | ترقيق |
 
 <Mermaid code={String.raw`flowchart TD
@@ -180,9 +182,10 @@ import Mermaid from '../../components/Mermaid.astro';
   B --> E["مفتوحة أو مضمومة"]
   B --> F["ساكنة بعد فتح أو ضم"]
   B --> G["ساكنة بعد كسر عارض"]
+  B --> K["ساكنة بعد كسر أصلي<br/>وبعدها استعلاء: قِرطاس"]
   C --> H["مكسورة كسراً أصلياً"]
   C --> I["ساكنة بعد كسر أصلي<br/>لا استعلاء بعدها"]
-  D --> J["ساكنة بعد كسر أصلي<br/>وبعدها استعلاء في الكلمة"]`} />
+  D --> J["«فِرْقٍ» — «القِطْر» و«مِصْر» وقفاً"]`} />
 
 ---
 
@@ -258,6 +261,7 @@ Rāʾ is the Arabic letter with the most detailed tafkhīm/tarqīq rules. The go
 | Quiescent after fatḥa in the same word | أَرسَل |
 | Quiescent after ḍamma in the same word | أُرسِل |
 | Quiescent after an **incidental** kasra (from hamzat al-waṣl) | اِرجِع |
+| Quiescent after original kasra + *istiʿlāʾ* letter in the same word | قِرطَاس — مِرصَادًا — فِرقَة |
 
 > **Incidental kasra**: the kasra under a *hamzat al-waṣl* is not the word's own kasra — it does not lighten the رـ.
 
@@ -277,7 +281,8 @@ Rāʾ is the Arabic letter with the most detailed tafkhīm/tarqīq rules. The go
 
 | Position | Short example | Reason |
 |---|---|---|
-| Quiescent after original kasra + *istiʿlāʾ* letter in the same word | فِرقَة — القِطرِ (paused) | Conflict: original kasra (lightens) vs. *istiʿlāʾ* letter (heavies) |
+| Quiescent after original kasra + an *istiʿlāʾ* letter that has a kasra | فِرْقٍ (ash-Shuʿarāʾ 63) | the kasra on the *istiʿlāʾ* letter weakens its heaviness |
+| Quiescent at a pause, after a quiescent *istiʿlāʾ* letter preceded by kasra | القِطْر — مِصْر (paused) | conflict: kasra before vs. quiescent *istiʿlāʾ* letter |
 
 ---
 
@@ -290,7 +295,7 @@ Rāʾ is the Arabic letter with the most detailed tafkhīm/tarqīq rules. The go
 | Quiescent after fatḥa or ḍamma | Heavy |
 | Quiescent after original kasra, no *istiʿlāʾ* | Light |
 | Quiescent after incidental kasra (hamzat al-waṣl) | Heavy |
-| Quiescent after original kasra + *istiʿlāʾ* in same word | Both |
+| Quiescent after original kasra + *istiʿlāʾ* in same word | Heavy (except «فِرْقٍ»: both) |
 | Quiescent, preceded by quiescent yāʾ | Light |
 
 <Mermaid code={String.raw`flowchart TD
@@ -300,9 +305,10 @@ Rāʾ is the Arabic letter with the most detailed tafkhīm/tarqīq rules. The go
   B --> E["fatḥa or ḍamma"]
   B --> F["quiescent after fatḥa/ḍamma"]
   B --> G["quiescent after incidental kasra"]
+  B --> K["quiescent after original kasra<br/>+ istiʿlāʾ: قِرطاس"]
   C --> H["original kasra"]
   C --> I["quiescent after original kasra<br/>no istiʿlāʾ after"]
-  D --> J["quiescent after original kasra<br/>+ istiʿlāʾ in same word"]`} />
+  D --> J["«فِرْقٍ» — «القِطْر», «مِصْر» paused"]`} />
 
 ---
 

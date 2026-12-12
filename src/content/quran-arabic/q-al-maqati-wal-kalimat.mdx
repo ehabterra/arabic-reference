@@ -74,14 +74,14 @@ quiz:
       - text: "نُو (الواو مد بعد ضمة)"
         text_en: "nū — the wāw is a madd letter after ḍamma"
         correct: true
-      - text: "يُ (حرف + ضمة قصيرة)"
-        text_en: "yu — consonant + short ḍamma"
+      - text: "يُؤْ (حرف + ضمة + ساكن)"
+        text_en: "yuʾ — consonant + ḍamma + silent consonant"
         correct: false
       - text: "نَ (حرف + فتحة قصيرة)"
         text_en: "na — consonant + short fatḥa"
         correct: false
-    explain: "«يُ + ؤْ + مِ + نُو + نَ» — المقطع «نُو» مقطع طويل لأن الواو حرف مد بعد ضمة. أما «يُ» و«نَ» فمقطعان قصيران (حرف + حركة فحسب)."
-    explain_en: "yu + ʾ + mi + nū + na — the syllable nū is long (CVV) because the wāw is a madd letter after ḍamma. yu and na are short syllables (CV — consonant + short vowel only)."
+    explain: "«يُؤْ + مِ + نُو + نَ» — المقطع «نُو» مقطع طويل لأن الواو حرف مد بعد ضمة. أما «يُؤْ» فمقطع مغلق (حرف + حركة + ساكن)، و«مِ» و«نَ» مقطعان قصيران (حرف + حركة فحسب)."
+    explain_en: "yuʾ + mi + nū + na — the syllable nū is long (CVV) because the wāw is a madd letter after ḍamma. yuʾ is a closed syllable (CVC), while mi and na are short syllables (CV — consonant + short vowel only)."
 ---
 
 import Mermaid from '../../components/Mermaid.astro';
@@ -139,7 +139,7 @@ import Mermaid from '../../components/Mermaid.astro';
 |---|---|
 | كَا | ﴿كَانَ﴾ |
 | قَا | ﴿قَالَ﴾ |
-| بَا | ﴿بَابٌ﴾ (ليست قرآنية لكن نمط شائع) |
+| بَا | ﴿بَابٌ﴾ |
 | عَا | ﴿عَالَمِينَ﴾ |
 
 **الكسر الطويل (ياء المد):** حرف + كسرة + ياء
@@ -148,7 +148,7 @@ import Mermaid from '../../components/Mermaid.astro';
 |---|---|
 | فِي | ﴿فِي﴾ (حرف جر شائع) |
 | دِي | ﴿دِينٌ﴾ |
-| كِي | ﴿كِيلَ﴾ |
+| قِي | ﴿قِيلَ﴾ |
 
 **الضم الطويل (واو المد):** حرف + ضمة + واو
 
@@ -181,7 +181,7 @@ import Mermaid from '../../components/Mermaid.astro';
 | ﴿آمَنُوا﴾ | آ + مَ + نُو | آمنوا (جمع مذكر) — الألف الأخيرة فارقة لا تُنطق |
 | ﴿كِتَابٌ﴾ | كِ + تَا + بٌ | كتاب (اسم) |
 | ﴿يُؤْمِنُونَ﴾ | يُؤْ + مِ + نُو + نَ | يؤمنون |
-| ﴿الرَّحْمَنِ﴾ | الرَّحْ + مَ + نِ | الرحمن (اسم الله) |
+| ﴿الرَّحْمَٰنِ﴾ | الرَّحْ + مَا + نِ | الرحمن (اسم الله) |
 
 ---
 
@@ -195,9 +195,9 @@ import Mermaid from '../../components/Mermaid.astro';
 - «اللَّهُ»: أل + شدة + مد مقدَّر
 - «أَحَدٌ»: أَ + حَ + دٌ (ثلاثة مقاطع، آخرها بتنوين ضم)
 
-> ﴿الرَّحْمَٰنِ الرَّحِيمِ﴾ (الفاتحة: 1)
+> ﴿الرَّحْمَٰنِ الرَّحِيمِ﴾ (الفاتحة: 3)
 
-«الرَّحْمَنِ»: مقطعان رئيسيان مع شدة في اللام. «الرَّحِيمِ»: الحِي = مد ياء طويل.
+«الرَّحْمَنِ»: مقطعان رئيسيان مع شدة في الراء (أل شمسية). «الرَّحِيمِ»: حِي = مد ياء طويل.
 
 ---
 
@@ -324,10 +324,10 @@ Every Qur'anic word is a sequence of syllables — breaking a word down makes it
 | Word | Syllables | Meaning |
 |---|---|---|
 | ﴿قَالَ﴾ | قَا + لَ | he said |
-| ﴿آمَنُوا﴾ | آ + مَ + نُو + ا | they believed |
+| ﴿آمَنُوا﴾ | آ + مَ + نُو | they believed — the final alif is silent |
 | ﴿كِتَابٌ﴾ | كِ + تَا + بٌ | a book |
-| ﴿يُؤْمِنُونَ﴾ | يُ + ؤْ + مِ + نُو + نَ | they believe |
-| ﴿الرَّحْمَنِ﴾ | الرَّحْ + مَ + نِ | the Most Merciful |
+| ﴿يُؤْمِنُونَ﴾ | يُؤْ + مِ + نُو + نَ | they believe |
+| ﴿الرَّحْمَٰنِ﴾ | الرَّحْ + مَا + نِ | the Most Merciful |
 
 ---
 
@@ -341,7 +341,7 @@ Syllables: *qul | huwa | Allāhu | aḥad*
 - *Allāhu*: *al-* + *lāhu*
 - *aḥad*: أَ + حَ + دٌ — 3 syllables, last with *tanwīn ḍamma*
 
-> ﴿الرَّحْمَٰنِ الرَّحِيمِ﴾ (al-Fātiḥa: 1)
+> ﴿الرَّحْمَٰنِ الرَّحِيمِ﴾ (al-Fātiḥa: 3)
 
 *al-Raḥmāni l-Raḥīm* — *al-Raḥmān*: *shamʿī al-* + 2 main syllables. *al-Raḥīm*: long *yāʾ* syllable (*ḥī*).
 

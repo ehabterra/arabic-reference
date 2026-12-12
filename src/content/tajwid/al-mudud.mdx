@@ -68,8 +68,8 @@ quiz:
       - text: "حركتان ثابتتان"
         text_en: "A fixed 2 beats"
         correct: false
-    explain: "المد اللازم يُمدّ ست حركات دائماً — لا يجوز النقص عنها ولا الزيادة، سواء أكان كلمياً مثقَّلاً أم مخفَّفاً أم حرفياً."
-    explain_en: "Al-madd al-lāzim is always 6 beats — neither more nor less — whether it is kalimī muthaqqal (word-level with doubling), kalimī mukhaffaf (word-level without doubling), or ḥarfī (letter-level)."
+    explain: "المد اللازم يُمدّ ست حركات دائماً — لا يجوز النقص عنها ولا الزيادة، سواء أكان كلمياً مثقَّلاً أم مخفَّفاً أم حرفياً — إلا العين في فاتحتَي مريم والشورى ففيها التوسط (4) والإشباع (6)."
+    explain_en: "Al-madd al-lāzim is always 6 beats — neither more nor less — whether it is kalimī muthaqqal (word-level with doubling), kalimī mukhaffaf (word-level without doubling), or ḥarfī (letter-level) — except the ʿayn in the openings of Maryam and al-Shūrā, which takes 4 or 6."
   - q: "ما الفرق بين المد المتصل والمنفصل؟"
     q_en: "What is the difference between al-madd al-muttaṣil and al-madd al-munfaṣil?"
     options:
@@ -208,7 +208,7 @@ import Mermaid from '../../components/Mermaid.astro';
 |---|---|---|
 | كلمي مثقَّل | سكون مشدَّد بعد حرف مد في كلمة | الطَّامَّة — الحَاقَّة |
 | كلمي مخفَّف | سكون غير مشدَّد بعد حرف مد في كلمة | آلآنَ (يونس) |
-| حرفي مثقَّل | حرف مقطَّع هجاؤه ثلاثة وسطه مد بعده تشديد في التالي | الم (اللام والميم) |
+| حرفي مثقَّل | حرف مقطَّع هجاؤه ثلاثة وسطه مد بعده تشديد في التالي | الم (اللام) |
 | حرفي مخفَّف | حرف مقطَّع هجاؤه ثلاثة وسطه مد دون تشديد | ن — ق — ص |
 
 > **ملاحظة «عين»**: في فواتح «كهيعص» و«عسق» يُمدّ حرف العين 4 أو 6 حركات — وهو مسألة خلافية فلا يُجزم بوجه واحد.
@@ -244,7 +244,7 @@ import Mermaid from '../../components/Mermaid.astro';
 
 إذا اجتمع في موضع واحد سببان يُعمَل بالأقوى:
 
-**اللازم > المتصل > المنفصل > العارض للسكون > البدل**
+**اللازم > المتصل > العارض للسكون > المنفصل > البدل**
 
 ---
 
@@ -270,7 +270,7 @@ import Mermaid from '../../components/Mermaid.astro';
 
 ## خلاصة
 
-> المدود نوعان: **طبيعي** مقداره حركتان ثابتتان لا يتوقف على همز ولا سكون، و**فرعي** بسببَيه الهمزة والسكون. أقوى الفرعي المدُّ اللازم (6 حركات)، ثم الواجب المتصل، ثم الجائز المنفصل، ثم العارض للسكون، ثم البدل بالقصر لحفص — وعند اجتماع سببين يُقدَّم الأقوى.
+> المدود نوعان: **طبيعي** مقداره حركتان ثابتتان لا يتوقف على همز ولا سكون، و**فرعي** بسببَيه الهمزة والسكون. أقوى الفرعي المدُّ اللازم (6 حركات)، ثم الواجب المتصل، ثم العارض للسكون، ثم الجائز المنفصل، ثم البدل بالقصر لحفص — وعند اجتماع سببين يُقدَّم الأقوى.
 
 </div>
 
@@ -386,7 +386,7 @@ import Mermaid from '../../components/Mermaid.astro';
 |---|---|---|
 | Kalimī muthaqqal | Doubled sukūn (*shaddad*) after madd in a word | الطَّامَّة |
 | Kalimī mukhaffaf | Non-doubled original sukūn after madd in a word | آلآنَ (Yūnus) |
-| Ḥarfī muthaqqal | Detached letter whose name has 3 sounds, middle is madd, followed by doubling in the next | الم — lām and mīm |
+| Ḥarfī muthaqqal | Detached letter whose name has 3 sounds, middle is madd, followed by doubling in the next | الم — the lām |
 | Ḥarfī mukhaffaf | Detached letter whose name has 3 sounds, middle is madd, no doubling | ن — ق — ص |
 
 > **Note on ʿayn (ع)**: In the openings of «كهيعص» and «عسق», the عـ may be prolonged 4 or 6 beats — a matter of scholarly disagreement; do not fix one option.
@@ -421,7 +421,7 @@ import Mermaid from '../../components/Mermaid.astro';
 
 When two causes coexist, the stronger overrides:
 
-**Lāzim > Muttaṣil > Munfaṣil > ʿĀriḍ li-l-sukūn > Badal**
+**Lāzim > Muttaṣil > ʿĀriḍ li-l-sukūn > Munfaṣil > Badal**
 
 ---
 
@@ -445,6 +445,6 @@ Example: إِنَّهُ أَنَا اللهُ
 
 ## Summary
 
-> There are two types: **ṭabīʿī** (natural) — always 2 beats, dependent on neither hamza nor sukūn — and **farʿī** (extended), caused by hamza or sukūn. Of the extended types: **lāzim** is strongest (6 beats), then the **obligatory muttaṣil**, then the **permitted munfaṣil**, then the **ʿāriḍ li-l-sukūn**, then the **badal** at 2 beats for Ḥafṣ. When two causes coexist, the stronger takes precedence.
+> There are two types: **ṭabīʿī** (natural) — always 2 beats, dependent on neither hamza nor sukūn — and **farʿī** (extended), caused by hamza or sukūn. Of the extended types: **lāzim** is strongest (6 beats), then the **obligatory muttaṣil**, then the **ʿāriḍ li-l-sukūn**, then the **permitted munfaṣil**, then the **badal** at 2 beats for Ḥafṣ. When two causes coexist, the stronger takes precedence.
 
 </div>

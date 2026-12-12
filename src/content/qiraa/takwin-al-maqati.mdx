@@ -83,20 +83,20 @@ quiz:
   - q: "ما الكلمة التي تتكون من مقطع ممدود ومقطع مغلق؟"
     q_en: "Which word consists of a long open syllable followed by a closed syllable?"
     options:
+      - text: "قَالَتْ"
+        text_en: "قَالَتْ (qālat, she said)"
+        correct: true
       - text: "كَتَبَ"
         text_en: "كَتَبَ (kataba, he wrote)"
         correct: false
-      - text: "بَيْت"
-        text_en: "بَيْت (bayt, house)"
-        correct: true
-      - text: "رَجَع"
-        text_en: "رَجَع (rajaʿa, he returned)"
+      - text: "رَجَعَ"
+        text_en: "رَجَعَ (rajaʿa, he returned)"
         correct: false
       - text: "قَلَم"
         text_en: "قَلَم (qalam, pen)"
         correct: false
-    explain: "بَيْت = بَيْ (مقطع ممدود بالياء الساكنة) + تْ (حرف ساكن في الوقف). أما الكلمات الأخرى فمقاطعها مفتوحة."
-    explain_en: "بَيْت = بَيْ (a long syllable closed by the silent yāʾ) + تْ (final silent letter at pause). The other words consist only of short open syllables."
+    explain: "قَالَتْ = قَا (مقطع ممدود بالألف) + لَتْ (مقطع مغلق بالتاء الساكنة). أما «كَتَبَ» و«رَجَعَ» فمقاطعهما مفتوحة قصيرة، و«قَلَم» ليس فيها حرف مدّ."
+    explain_en: "قَالَتْ = قَا (a long open syllable with alif madd) + لَتْ (a syllable closed by the silent tāʾ). كَتَبَ and رَجَعَ consist only of short open syllables, and قَلَم has no long vowel."
 ---
 
 import Mermaid from '../../components/Mermaid.astro';
@@ -176,7 +176,7 @@ import Mermaid from '../../components/Mermaid.astro';
 |---|---|
 | نُوح | نُو + حْ |
 | رَبِّ | رَ + بِّ |
-| هُدًى | هُ + دَى |
+| هُدًى | هُ + دَى (وقفًا؛ ووصلًا: هُ + دَنْ) |
 | مَاء | مَا + ءْ |
 
 ---
@@ -268,7 +268,7 @@ Reading Arabic is not about stringing individual letters together — it is abou
 |---|---|
 | نُوح (*Nūḥ*, Noah) | نُو + حْ |
 | رَبِّ (*Rabbi*, My Lord) | رَ + بِّ |
-| هُدًى (*hudan*, guidance) | هُ + دَى |
+| هُدًى (*hudan*, guidance; *hudā* on pause) | هُ + دَى (on pause; connected: هُ + دَنْ) |
 | مَاء (*māʾ*, water) | مَا + ءْ |
 
 ---

@@ -25,8 +25,8 @@ quiz:
       - text: "مُجلِس"
         text_en: "**مُجلِس** (*mujlis*) — not derived from this verb"
         correct: false
-    explain: "اسم الفاعل من الثلاثي على وزن «فَاعِل». جَلَسَ: ج=فاء، ل=عين، س=لام ← جَالِس. أما «مَجلوس» فاسم مفعول، و«مُجلِس» غير مشتق من هذا الفعل."
-    explain_en: "The active participle from any trilateral verb follows the pattern **فَاعِل** (*fāʿil*). For **جَلَسَ**: ج = *fāʾ*, ل = *ʿayn*, س = *lām* → **جَالِس** (*jālis*). **مَجلوس** (*majlūs*) is the passive participle (pattern **مَفعول**); **مُجلِس** is not derived from this root."
+    explain: "اسم الفاعل من الثلاثي على وزن «فَاعِل». جَلَسَ: ج=فاء، ل=عين، س=لام ← جَالِس. أما «مَجلوس» فاسم مفعول، و«مُجلِس» اسم فاعل من «أَجلَسَ» لا من «جَلَسَ»."
+    explain_en: "The active participle from a trilateral verb like this one follows the pattern **فَاعِل** (*fāʿil*). For **جَلَسَ**: ج = *fāʾ*, ل = *ʿayn*, س = *lām* → **جَالِس** (*jālis*). **مَجلوس** (*majlūs*) is the passive participle (pattern **مَفعول**); **مُجلِس** (*mujlis*) is the active participle of **أَجلَسَ** (*ajlasa*, he seated), not of **جَلَسَ**."
   - q: "ما اسم المفعول من «أَرسَلَ»؟"
     q_en: "What is the passive participle (اسم المفعول, *ism al-mafʿūl*) from **أَرسَلَ** (*arsala*, he sent)?"
     options:
@@ -39,8 +39,8 @@ quiz:
       - text: "مَرسول"
         text_en: "**مَرسول** (*marsūl*) — trilateral passive pattern, wrong here"
         correct: false
-    explain: "أَرسَلَ فعل غير ثلاثي (رباعي مزيد). مضارعه المجهول: يُرسَلُ. نُبدَل حرف المضارعة بميم مضمومة: مُرسَل (بفتح ما قبل الآخر). أما «مُرسِل» فاسم فاعل."
-    explain_en: "**أَرسَلَ** (*arsala*) is a non-trilateral verb (augmented quadriliteral). Its passive present is يُرسَلُ (*yursalu*). Replace the muḍāraʿa prefix with مُـ and keep the *fatḥa* on the penultimate → **مُرسَل** (*mursal*). **مُرسِل** (*mursil*, with *kasra*) is the active participle."
+    explain: "أَرسَلَ فعل غير ثلاثي (رباعي الأحرف: ثلاثي مزيد بالهمزة). مضارعه المجهول: يُرسَلُ. نُبدَل حرف المضارعة بميم مضمومة: مُرسَل (بفتح ما قبل الآخر). أما «مُرسِل» فاسم فاعل."
+    explain_en: "**أَرسَلَ** (*arsala*) is a non-trilateral verb (four letters: a triliteral root augmented by a hamza). Its passive present is يُرسَلُ (*yursalu*). Replace the muḍāraʿa prefix with مُـ and keep the *fatḥa* on the penultimate → **مُرسَل** (*mursal*). **مُرسِل** (*mursil*, with *kasra*) is the active participle."
   - q: "ما اسم الفاعل من «اِستَخرَجَ»؟"
     q_en: "What is the active participle from **اِستَخرَجَ** (*istakhraja*, he extracted)?"
     options:
@@ -113,9 +113,8 @@ import Mermaid from '../../components/Mermaid.astro';
 | جَلَسَ | جَالِس | فَاعِل |
 | فَتَحَ | فَاتِح | فَاعِل |
 | عَلِمَ | عَالِم | فَاعِل |
-| كَرُمَ | كَارِم | فَاعِل |
 
-> **تنبيه:** اسم الفاعل من الثلاثي **فَاعِل** دائماً بصرف النظر عن بنية الفعل في الماضي (سواء أكانت فَعَلَ أم فَعِلَ أم فَعُلَ).
+> **تنبيه:** وزن **فَاعِل** قياسيٌّ من «فَعَلَ» متعدياً كان أو لازماً، ومن «فَعِلَ» المتعدي. أما «فَعُلَ» (كَرُمَ) و«فَعِلَ» اللازم (فَرِحَ) فالغالب أن يأتي الوصف منهما صفةً مشبهة (كَرِيم، فَرِح) لا على «فَاعِل».
 
 ---
 
@@ -206,7 +205,6 @@ import Mermaid from '../../components/Mermaid.astro';
 |---|---|---|
 | ﴿وَاللهُ بِكُلِّ شَيءٍ عَلِيم﴾ | عَلِيم | صيغة مبالغة من اسم فاعل |
 | ﴿وَكَانَ اللهُ غَفُوراً رَحِيماً﴾ | غَفُور — رَحِيم | صيغ مبالغة |
-| ﴿هَذَا كِتَابُنَا يَنطِقُ عَلَيكُم بِالحَقِّ﴾ | — | — |
 | ﴿رَسُولٌ مِّنَ اللهِ يَتلُو صُحُفاً مُطَهَّرَة﴾ | مُطَهَّرَة | اسم مفعول من طَهَّرَ |
 | ﴿إِنَّ اللهَ كَانَ عَلَيكُم رَقِيباً﴾ | رَقِيب | صيغة مبالغة |
 
@@ -249,9 +247,8 @@ Formed from the bare trilateral by inserting an ālif after the *fāʾ* and givi
 | نَصَرَ (*naṣara*, he helped) | نَاصِر (*nāṣir*, a helper) | فَاعِل |
 | جَلَسَ (*jalasa*, he sat) | جَالِس (*jālis*, sitting) | فَاعِل |
 | عَلِمَ (*ʿalima*, he knew) | عَالِم (*ʿālim*, a scholar) | فَاعِل |
-| كَرُمَ (*karuma*, he was generous) | كَارِم (*kārim*, generous-acting) | فَاعِل |
 
-> The active participle from any trilateral verb is **always فَاعِل**, regardless of which of the six verb-classes the root belongs to.
+> **فَاعِل** is regular from **فَعَلَ** verbs (transitive or intransitive) and from transitive **فَعِلَ** verbs. From **فَعُلَ** (كَرُمَ) and intransitive **فَعِلَ** (فَرِحَ), the descriptive form is usually a resemblant adjective (كَرِيم, فَرِح) rather than **فَاعِل**.
 
 ---
 

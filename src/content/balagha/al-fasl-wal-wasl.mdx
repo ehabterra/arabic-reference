@@ -27,8 +27,8 @@ quiz:
         correct: false
     explain: "الوصل هو العطف بالواو بين جملتين، ويُستخدم حين يكون بين الجملتين جامعٌ معنوي مع تشابههما في الخبرية أو الإنشائية. أما الفصل فهو ترك هذا العطف، وله مواضع ثابتة في البلاغة الكلاسيكية."
     explain_en: "Waṣl is the use of waw (و) to join two sentences. It is appropriate when a semantic link (jāmiʿ maʿnawī) exists between the two sentences and they are of the same grammatical type (both declarative or both performative). Faṣl (separation) is leaving the waw out; classical rhetoric identifies four principal cases where faṣl is required."
-  - q: "الجملة «قال إني جاعل في الأرض خليفة» فُصلت عما قبلها لماذا؟"
-    q_en: "Why is the sentence 'qāla innī jāʿilun fī l-arḍi khalīfatan' (He said: I am placing a vicegerent on earth, 2:30) separated from what preceded it without waw?"
+  - q: "الجملة «قَالَ إِنِّي أَعْلَمُ مَا لَا تَعْلَمُونَ» فُصلت عما قبلها لماذا؟"
+    q_en: "Why is the sentence 'qāla innī aʿlamu mā lā taʿlamūn' (He said: I know what you do not know, 2:30) separated from what preceded it without waw?"
     options:
       - text: "لأنها جاءت جواباً عن سؤال يستدعيه المقام — استئناف بياني"
         text_en: "Because it serves as an answer to a question implied by the context — an explanatory resumption (istīnāf bayānī)"
@@ -39,8 +39,8 @@ quiz:
       - text: "لأن الثانية تفسير حرفي للأولى"
         text_en: "Because the second sentence is a literal explanation of the first"
         correct: false
-    explain: "الاستئناف البياني موضعٌ رئيسي للفصل: حين تكون الجملة الثانية جواباً عن سؤال يثيره المقام أو يستدعيه السياق. فحين أعلن الله عزمه على جعل خليفة في الأرض جاء قول الملائكة «أتجعل فيها من يفسد فيها؟» سؤالاً مستدعًى، فجاءت «قال إني جاعل» فصلاً لأنها بيانٌ وجواب، لا عطفٌ مستأنَف."
-    explain_en: "Istīnāf bayānī (explanatory resumption) is a principal case of faṣl: the second sentence answers a question that the context implies even if unstated. When God announced His intention to place a vicegerent on earth (2:30), the angels' question 'Will You place therein one who will cause corruption?' was implicitly raised. God's reply 'He said: I am placing…' comes as an explanatory answer — so no waw is used."
+    explain: "الاستئناف البياني موضعٌ رئيسي للفصل: حين تكون الجملة الثانية جواباً عن سؤال يثيره المقام أو يستدعيه السياق. فحين أعلن الله عزمه على جعل خليفة في الأرض، وقالت الملائكة «أتجعل فيها من يفسد فيها؟»، ثار في نفس السامع سؤال: فماذا قال الله لهم؟ فجاءت «قال إني أعلم ما لا تعلمون» فصلاً لأنها جوابٌ عن هذا السؤال المقدَّر، لا عطفٌ على ما قبلها."
+    explain_en: "Istīnāf bayānī (explanatory resumption) is a principal case of faṣl: the second sentence answers a question that the context implies even if unstated. When God announced His intention to place a vicegerent on earth (2:30) and the angels asked 'Will You place therein one who will cause corruption?', the listener naturally wonders: 'So what did God say to them?' God's reply 'He said: I know what you do not know' answers that implied question — so no waw is used."
   - q: "ما الفرق بين كمال الاتصال وكمال الانقطاع كسببَين للفصل؟"
     q_en: "What is the difference between perfect connectedness (kamāl al-ittiṣāl) and perfect disconnectedness (kamāl al-inqiṭāʿ) as two reasons for faṣl?"
     options:
@@ -130,7 +130,7 @@ import Mermaid from '../../components/Mermaid.astro';
   C --> C1["كمال الاتصال<br/>(الثانية بيان أو تفسير)"]
   C --> C2["كمال الانقطاع<br/>(تباين تام: خبر ↔ إنشاء)"]
   C --> C3["شبه كمال الاتصال<br/>(الاستئناف البياني:<br/>الثانية جواب مستدعًى)"]
-  C --> C4["شبه كمال الانقطاع<br/>(اشتباه مع فارق يمنع العطف)"]`} />
+  C --> C4["شبه كمال الانقطاع<br/>(العطف يوهم ارتباطها بغير المراد)"]`} />
 
 ### 1. كمال الاتصال
 
@@ -155,9 +155,9 @@ import Mermaid from '../../components/Mermaid.astro';
 
 ### 4. شبه كمال الانقطاع
 
-تشتبه الجملتان شبهاً ما مع اختلاف يمنع العطف — كما لو كانت إحداهما تمهيداً أو اعتراضاً:
+تُسبَق الجملة بجملتين يصح عطفها على إحداهما دون الأخرى، فلو عُطفت لتوهَّم السامع أنها معطوفة على غير المراد — فيُترك العطف دفعاً لهذا الوهم:
 
-- «العلماء — ورثة الأنبياء — يحملون أمانةً ثقيلة» — جملة الاعتراض لا تُعطَف.
+- «وتظنُّ سلمى أنني أبغي بها ... بدلاً، أُراها في الضلالِ تهيمُ» — لم تُعطف «أُراها» على «تظن» لئلا يُتوهَّم عطفها على «أبغي» فتكون من مظنونات سلمى، والمراد أنها رأيُ الشاعر هو.
 
 ---
 
@@ -229,7 +229,7 @@ The *waw* is dropped in four principal situations:
   C --> C1["Kamāl al-ittiṣāl<br/>(2nd = gloss or emphasis of 1st)"]
   C --> C2["Kamāl al-inqiṭāʿ<br/>(total divergence: decl. vs. perf.)"]
   C --> C3["Shibh kamāl al-ittiṣāl<br/>(Istīnāf bayānī:<br/>2nd answers an implied question)"]
-  C --> C4["Shibh kamāl al-inqiṭāʿ<br/>(resemblance with a difference<br/>that prevents joining)"]`} />
+  C --> C4["Shibh kamāl al-inqiṭāʿ<br/>(waw would wrongly attach it<br/>to the wrong sentence)"]`} />
 
 ### 1. Kamāl al-ittiṣāl (perfect connectedness)
 
@@ -254,9 +254,9 @@ The two sentences **diverge completely** — either declarative vs. performative
 
 ### 4. Shibh kamāl al-inqiṭāʿ
 
-Sentences resemble each other in some way but a difference prevents joining — e.g. a parenthetical clause (*jumla iʿtirāḍiyya*):
+The sentence follows two earlier sentences and could be joined to one but not the other; adding *waw* would make the listener attach it to the wrong one, so *waw* is dropped to prevent that misreading:
 
-- *al-ʿulamāʾu — warathatu l-anbiyāʾi — yaḥmilūna amānatan thaqīlatan* — the parenthetical is not coordinated with *waw*.
+- *wa-taẓunnu Salmā annanī abghī bihā / badalan, urāhā fī l-ḍalāli tahīmu* — "Salmā thinks that I seek a substitute for her; I see her wandering in error." *Urāhā* is not joined to *taẓunnu* with *waw*, lest it be taken as joined to *abghī* and so become part of what Salmā thinks; it is the poet's own view.
 
 ---
 
@@ -281,6 +281,6 @@ Sentences resemble each other in some way but a difference prevents joining — 
 
 ## In a nutshell
 
-> **Waṣl** joins two sentences with *waw* — used when a semantic link and type-match exist. **Faṣl** leaves them unjoined — in four cases: *kamāl al-ittiṣāl* (2nd glosses the 1st), *kamāl al-inqiṭāʿ* (total divergence), ***istīnāf bayānī*** (2nd answers an implied question — the most frequent case), and *shibh kamāl al-inqiṭāʿ* (partial difference preventing junction). Getting this right is one of the subtlest marks of eloquence in Arabic prose.
+> **Waṣl** joins two sentences with *waw* — used when a semantic link and type-match exist. **Faṣl** leaves them unjoined — in four cases: *kamāl al-ittiṣāl* (2nd glosses the 1st), *kamāl al-inqiṭāʿ* (total divergence), ***istīnāf bayānī*** (2nd answers an implied question — the most frequent case), and *shibh kamāl al-inqiṭāʿ* (joining would attach it to the wrong sentence). Getting this right is one of the subtlest marks of eloquence in Arabic prose.
 
 </div>
