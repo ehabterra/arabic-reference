@@ -58,14 +58,8 @@ body {
      mobile. `clip` (unlike `hidden`) does not create a scroll container, so
      the sticky nav / TOC keep working. */
   overflow-x: clip;
+  /* the paper / leather ground itself is painted in manuscript.css */
   background-color: var(--dp-bg);
-  background-image:
-    radial-gradient(1100px 560px at 92% -8%, rgba(0,194,242,.10), transparent 60%),
-    radial-gradient(900px 520px at -8% 4%, rgba(167,139,250,.09), transparent 55%),
-    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
-  background-size: auto, auto, 46px 46px, 46px 46px;
-  background-attachment: fixed;
   color: var(--dp-text);
   font-family: var(--font-sans);
   font-feature-settings: "cv11", "ss01";
@@ -78,7 +72,7 @@ a { color: var(--dp-accent-2); text-decoration: none; }
 a:hover { color: #fff; }
 img { max-width: 100%; }
 .dp-container { max-width: var(--dp-maxw); margin: 0 auto; padding: 0 1.25rem; }
-.dp-kicker { color: var(--dp-muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; }
+.dp-kicker { color: var(--dp-muted); font-size: .85rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* =====================================================================
@@ -276,7 +270,6 @@ html[data-notice="off"] .dp-notice { display: none; }
   border: 1px solid var(--dp-border); border-radius: var(--dp-radius); padding: 1.15rem 1.2rem;
   transition: transform .14s ease, border-color .2s, box-shadow .2s; overflow: hidden; color: var(--dp-text);
 }
-.dp-card::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 3px; background: var(--c, var(--dp-accent)); opacity: .85; }
 .dp-card[data-cat="creational"]  { --c: var(--dp-creational); }
 .dp-card[data-cat="structural"]  { --c: var(--dp-structural); }
 .dp-card[data-cat="behavioral"]  { --c: var(--dp-behavioral); }
