@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { userEmail, visitorHash } from '../../lib/visitor';
+import { t } from '../../lib/i18n-client';
 
 interface Props {
   page: string;
@@ -14,6 +15,13 @@ export default function LikeButton({ page }: Props) {
   const [liked, setLiked] = useState(false);
   const [pop, setPop] = useState(false);
   const [busy, setBusy] = useState(false);
+  // re-render on the AR/EN toggle so the label follows the page language
+  const [, setLang] = useState(0);
+  useEffect(() => {
+    const onLang = () => setLang((n) => n + 1);
+    window.addEventListener('dp:lang', onLang);
+    return () => window.removeEventListener('dp:lang', onLang);
+  }, []);
   // set when the visitor clicks Like before having an email: once the dialog
   // reports one (dp:email), the like they asked for goes through.
   const pendingLike = useRef(false);
@@ -90,12 +98,12 @@ export default function LikeButton({ page }: Props) {
       className={`dp-like${liked ? ' is-on' : ''}${pop ? ' is-pop' : ''}`}
       onClick={onLikeClick}
       aria-pressed={liked}
-      title={liked ? 'Unlike this page' : 'Like this page'}
+      title={liked ? t('like.titleUnlike', 'إلغاء الإعجاب بهذه الصفحة') : t('like.titleLike', 'أعجبتني هذه الصفحة')}
     >
       <span className="dp-like__heart" aria-hidden="true">
         {liked ? '♥' : '♡'}
       </span>
-      <span>{liked ? 'Liked' : 'Like'}</span>
+      <span>{liked ? t('like.liked', 'أعجبتني') : t('like.like', 'إعجاب')}</span>
       {count !== null && <span className="dp-like__count">{count}</span>}
     </button>
   );

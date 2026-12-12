@@ -93,13 +93,15 @@ function initLearnButton() {
     const on = isLearned(slug);
     btn.classList.toggle('is-on', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (label) label.textContent = on ? 'Learned ✓' : 'Mark as learned';
-    btn.style.background = on ? 'linear-gradient(92deg,#34d399,#0f9d6b)' : '';
-    btn.style.color = on ? '#04121a' : '';
-    btn.style.borderColor = on ? 'transparent' : '';
+    // Arabic is the base (t() returns the fallback unless EN is active);
+    // the pressed look comes from the stylesheet ([aria-pressed="true"]).
+    if (label) label.textContent = on
+      ? t('pagelayout.learned', 'تعلّمته ✓')
+      : t('pagelayout.markLearned', 'علِّم كمتعلَّم');
   };
   btn.addEventListener('click', () => { setLearned(slug, !isLearned(slug)); render(); });
   window.addEventListener('dp:progress', render); // re-render after a server merge
+  window.addEventListener('dp:lang', render);     // ui.js swaps the label; re-apply state
   render();
 }
 
@@ -152,7 +154,7 @@ function initAccount() {
       label.textContent = maskEmail(email);
     } else {
       label.setAttribute('data-i18n', 'nav.sync');
-      label.textContent = t('nav.sync', 'Sync');
+      label.textContent = t('nav.sync', 'مزامنة');
     }
     status.hidden = !email;
     if (email) statusEmail.textContent = email;
@@ -260,10 +262,11 @@ function initProgressViews() {
 
 /* --- milestones & streak ------------------------------------------------ */
 const MILESTONES = [
-  { pct: 25, emoji: '🥉', key: 'ms.apprentice', name: 'Apprentice' },
-  { pct: 50, emoji: '🥈', key: 'ms.journeyman', name: 'Journeyman' },
-  { pct: 75, emoji: '🥇', key: 'ms.expert', name: 'Expert' },
-  { pct: 100, emoji: '🏆', key: 'ms.master', name: 'Master Gopher' },
+  // name = the Arabic base; English comes from en.json via t(key)
+  { pct: 25, key: 'ms.apprentice', name: 'مبتدئ' },
+  { pct: 50, key: 'ms.journeyman', name: 'متوسّط' },
+  { pct: 75, key: 'ms.expert', name: 'متقدّم' },
+  { pct: 100, key: 'ms.master', name: 'متمكّن' },
 ];
 const MS_SEEN_KEY = 'dp-ms-seen';
 
@@ -319,7 +322,7 @@ function initMilestoneWatch() {
     seen[info.name] = crossed.pct;
     try { localStorage.setItem(MS_SEEN_KEY, JSON.stringify(seen)); } catch {}
     confettiBurst();
-    showToast(`${crossed.emoji} ${info.name} · ${crossed.pct}% — ${t(crossed.key, crossed.name)}!`);
+    showToast(`${info.name} · ${crossed.pct}% — ${t(crossed.key, crossed.name)}!`);
   });
 }
 
@@ -337,13 +340,14 @@ function initMilestoneChips() {
       for (const m of MILESTONES) {
         const chip = document.createElement('span');
         chip.className = 'dp-ms__chip' + (pct >= m.pct ? ' is-on' : '');
-        chip.textContent = `${m.emoji} ${t(m.key, m.name)}`;
+        chip.textContent = t(m.key, m.name);
         chip.title = `${m.pct}%`;
         row.appendChild(chip);
       }
     };
     bar.insertAdjacentElement('afterend', row);
     window.addEventListener('dp:progress', render);
+    window.addEventListener('dp:lang', render);
     render();
   });
 }

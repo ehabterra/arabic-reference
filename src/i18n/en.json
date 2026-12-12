@@ -101,5 +101,14 @@
   "notice.title": "Heads up —",
   "notice.body": "This reference is a work in progress and has not yet been reviewed by professional scholars. The content is AI-summarized from real, trusted source material. It's open source — help improve it, or tell us about anything that looks off.",
   "notice.contribute": "Contribute",
-  "notice.report": "Report an issue"
+  "notice.report": "Report an issue",
+  "pagelayout.learned": "Learned ✓",
+  "ms.apprentice": "Beginner",
+  "ms.journeyman": "Intermediate",
+  "ms.expert": "Advanced",
+  "ms.master": "Master",
+  "like.like": "Like",
+  "like.liked": "Liked",
+  "like.titleLike": "Like this page",
+  "like.titleUnlike": "Unlike this page"
 }
