@@ -794,9 +794,9 @@ main.dp-container { animation: dp-fade .45s var(--dp-ease) both; }
 .dp-gloss__def code { font-size: .85em; }
 
 /* ---------- page likes ---------- */
-/* Like lives in the sticky sidebar (always visible while reading). On mobile
-   the sidebar stacks to the page bottom, so the dock floats instead — pinned
-   bottom-left to clear the bottom-right nudge toast. */
+/* Like lives in the sticky sidebar (always visible while reading). On narrow
+   screens the sidebar stacks after the lesson and the dock stays in it — it
+   used to float, but a fixed button covered the running text. */
 .dp-like-dock { margin: .8rem 0; }
 /* per-page view counter (sidebar) */
 .dp-views {
@@ -805,12 +805,6 @@ main.dp-container { animation: dp-fade .45s var(--dp-ease) both; }
 }
 .dp-views__icon { flex: none; opacity: .8; }
 .dp-views strong { color: var(--dp-text); font-weight: 700; font-variant-numeric: tabular-nums; }
-@media (max-width: 1039px) {
-  .dp-like-dock {
-    position: fixed; bottom: 1rem; inset-inline-start: 1rem; z-index: 80; margin: 0;
-  }
-  .dp-like-dock .dp-like { box-shadow: var(--dp-shadow); }
-}
 .dp-like {
   display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem;
   border-radius: 999px; border: 1px solid var(--dp-border-strong);

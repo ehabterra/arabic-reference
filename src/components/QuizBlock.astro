@@ -17,7 +17,7 @@ const { quiz } = Astro.props as { quiz: QuizItem[] };
   {quiz.map((q, i) => (
     <div class="dp-q">
       <p class="dp-q__prompt">
-        {i + 1}.
+        <span class="dp-q__num"><bdi>{i + 1}.</bdi></span>
         <span data-lang-block="ar">{q.q}</span>
         <span data-lang-block="en">{q.q_en ?? q.q}</span>
       </p>

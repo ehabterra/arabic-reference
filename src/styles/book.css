@@ -1,0 +1,644 @@
+/* =====================================================================
+   BOOK THEME — a modern interface around an old book you page through.
+
+   Loaded after global.css (BaseLayout imports both); overrides by cascade.
+
+   Two layers, two palettes:
+   1. THE INTERFACE (nav, notice, search palette, footer) is modern and
+      plain: a standard neutral scheme — white/near-black surfaces, grey
+      text levels, one accent (a deep printer's red), standard green/red
+      for right/wrong.
+   2. THE BOOK is `.bk-book` (the bound volume: hardcover with a gold
+      tooled line, the stack of page edges, a sliver of the facing page)
+      holding `main.dp-container` (the leaf being read: aged paper that
+      rolls down into a shadowed spine gutter). The page
+      re-declares the --dp-* tokens for its own scope, so every component
+      inside it (cards, tables, quiz …) picks up paper colours with no
+      extra selectors, while everything outside keeps the neutral ones.
+   Navigating between pages turns the page in 3D (cross-document View
+   Transitions; browsers without them simply load the next page).
+
+   Ornaments (./ornaments/*.svg) are single-colour line art used as CSS
+   masks, so they take the element's background colour.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   Interface tokens — dark first (:root), light ([data-theme="light"],
+   the default) after. The --dp-* names are global.css's.
+   --------------------------------------------------------------------- */
+:root {
+  --dp-bg:            #121212;
+  --dp-bg-2:          #1a1a1a;
+  --dp-surface:       #1e1e1e;
+  --dp-surface-2:     #262626;
+  --dp-surface-3:     #303030;
+  --dp-border:        #333333;
+  --dp-border-strong: #4d4d4d;
+  --dp-text:          #ececec;
+  --dp-muted:         #a3a3a3;
+  --dp-accent:        #e3907f;
+  --dp-accent-2:      #efb3a6;
+  --dp-gold:          #a3a3a3;
+  --dp-gold-2:        #c7c7c7;
+  --dp-harakat:       #e3907f;
+  --dp-radius:        6px;
+  --dp-radius-sm:     4px;
+  --dp-radius-lg:     10px;
+  --dp-shadow:        0 18px 40px -20px rgba(0,0,0,.6);
+  --dp-shadow-sm:     0 6px 16px -10px rgba(0,0,0,.5);
+  --dp-glow:          none;
+
+  /* one accent for every track: colour carries meaning, not decoration */
+  --dp-track-qiraa: var(--dp-accent);  --dp-track-nahw: var(--dp-accent);
+  --dp-track-sarf: var(--dp-accent);   --dp-track-balagha: var(--dp-accent);
+  --dp-track-tajwid: var(--dp-accent); --dp-track-khat: var(--dp-accent);
+  --dp-track-quran: var(--dp-accent);
+
+  --bk-ok:   #7fbf86;
+  --bk-bad:  #ef8a80;
+  --bk-rule: var(--dp-border-strong);
+  --bk-desk-light: #1d1d1d;
+
+  /* the book object (dark: the same book read under a lamp) */
+  --bk-paper:       #26221c;
+  --bk-edge:        #332d25; /* page edges in the stack */
+  --bk-edge-line:   #1a1712;
+  --bk-cover:       #46261d; /* leather */
+  --bk-tooling:     #7d6a45; /* gold line on the cover */
+  --bk-sheen:       rgba(255,255,255,.03); /* light caught where paper crests */
+  --bk-gutter:      rgba(0,0,0,.45);
+  --bk-age:         rgba(0,0,0,.28);
+  --bk-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --font-naskh:   "Amiri", "Noto Naskh Arabic", Georgia, serif;
+  --font-sans:    "IBM Plex Sans Arabic", system-ui, sans-serif; /* modern UI */
+  --font-display: "Amiri", "Noto Naskh Arabic", Georgia, serif;
+  --font-brand:   "Aref Ruqaa", "Amiri", serif;
+}
+
+[data-theme="light"] {
+  --dp-bg:            #e8e8e8;
+  --dp-bg-2:          #ffffff;
+  --dp-surface:       #ffffff;
+  --dp-surface-2:     #f4f3f1;
+  --dp-surface-3:     #e6e4e0;
+  --dp-border:        #dddad4;
+  --dp-border-strong: #b9b5ad;
+  --dp-text:          #1c1b19;
+  --dp-muted:         #5c5953;
+  --dp-accent:        #9a2a1c;
+  --dp-accent-2:      #7a1f14;
+  --dp-gold:          #8a8378;
+  --dp-gold-2:        #5c5953;
+  --dp-harakat:       #9a2a1c;
+  --dp-shadow:        0 24px 48px -24px rgba(40,30,15,.4);
+  --dp-shadow-sm:     0 6px 16px -12px rgba(40,30,15,.3);
+  --dp-glow:          none;
+
+  --bk-ok:   #2e7d32;
+  --bk-bad:  #b3261e;
+  --bk-desk-light: #f1f0ee;
+
+  --bk-paper:       #f5edda;
+  --bk-edge:        #ece2c9;
+  --bk-edge-line:   #bfae88;
+  --bk-cover:       #5b2a1f;
+  --bk-tooling:     #b8975a;
+  --bk-sheen:       rgba(255,255,255,.10);
+  --bk-gutter:      rgba(90,60,20,.28);
+  --bk-age:         rgba(140,100,40,.16);
+  --bk-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .28 0 0 0 0 .1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------------
+   Paper tokens — re-declared on the book so everything inside it is
+   printed on paper. Same names, page-scoped values.
+   --------------------------------------------------------------------- */
+main.dp-container {
+  --dp-surface:       var(--bk-paper);
+  --dp-surface-2:     #2f2a22;
+  --dp-surface-3:     #3a342a;
+  --dp-border:        #423a2f;
+  --dp-border-strong: #62574677;
+  --dp-text:          #e8dfcd;
+  --dp-muted:         #b3a78f;
+  --dp-gold:          #9d8c6c;
+  --bk-rule:          #6f634f;
+}
+[data-theme="light"] main.dp-container {
+  --dp-surface-2:     #ede3cb;
+  --dp-surface-3:     #e2d5b7;
+  --dp-border:        #dccfb0;
+  --dp-border-strong: #bfae8a;
+  --dp-text:          #231d15; /* ink */
+  --dp-muted:         #5e5140;
+  --dp-gold:          #8a7656;
+  --bk-rule:          #a8956f;
+}
+
+/* ---------------------------------------------------------------------
+   Ground, type, browser surfaces
+   --------------------------------------------------------------------- */
+/* the desk: neutral, lit softly from above so the book's shadow has a source */
+body { background: var(--dp-bg) radial-gradient(120% 60rem at 50% 0, var(--bk-desk-light), transparent 70%) no-repeat; font-family: var(--font-sans); font-feature-settings: normal; }
+::selection { background: color-mix(in oklab, var(--dp-accent) 22%, transparent); color: var(--dp-text); }
+::placeholder { color: var(--dp-muted); opacity: 1; }
+html { scrollbar-color: var(--dp-border-strong) var(--dp-bg); accent-color: var(--dp-accent); }
+:focus-visible { outline: 2px solid var(--dp-accent); outline-offset: 3px; border-radius: 2px; }
+a { color: var(--dp-accent); }
+a:hover, [data-theme="light"] a:hover { color: var(--dp-accent-2); }
+h1, h2, h3, h4 { letter-spacing: 0; }
+.dp-kicker { letter-spacing: 0; text-transform: none; }
+.dp-progress__label, .dp-quiz__score { font-variant-numeric: tabular-nums; }
+.dp-card__intent, .dp-topic p, .dp-feature p, .dp-hero__lede, .dp-section-head p { text-wrap: pretty; }
+
+/* ---------------------------------------------------------------------
+   Interface bar — modern and plain; the book is the only old thing here
+   --------------------------------------------------------------------- */
+.dp-nav, .dp-nav.is-scrolled {
+  background: color-mix(in oklab, var(--dp-bg-2) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--dp-border); box-shadow: none;
+}
+.dp-brand, .dp-brand:hover, [data-theme="light"] .dp-brand:hover {
+  color: var(--dp-text); font-family: var(--font-brand); font-weight: 700; font-size: 1.35rem; gap: .6rem;
+}
+.dp-brand__mark, [data-theme="light"] .dp-brand__mark {
+  width: 34px; height: 34px; border-radius: 8px; box-shadow: none;
+  background: var(--dp-accent); color: var(--dp-bg-2);
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+}
+.dp-nav__links a, .dp-nav__trigger { color: var(--dp-muted); font-weight: 500; }
+.dp-nav__links a:hover, .dp-nav__trigger:hover { color: var(--dp-text); }
+.dp-nav__menu { background: var(--dp-surface); border: 1px solid var(--dp-border); border-radius: var(--dp-radius-lg); box-shadow: var(--dp-shadow); }
+.dp-nav__menu a { color: var(--dp-text); border-radius: var(--dp-radius-sm); }
+.dp-nav__menu a:hover { color: var(--dp-text); background: var(--dp-surface-2); }
+.dp-lang-btn, .dp-search-btn, .dp-account-btn, .dp-menu-btn {
+  background: var(--dp-surface); color: var(--dp-muted); border: 1px solid var(--dp-border);
+  border-radius: var(--dp-radius); font-family: var(--font-sans);
+}
+.dp-lang-btn:hover, .dp-search-btn:hover, .dp-account-btn:hover, .dp-menu-btn:hover {
+  color: var(--dp-text); border-color: var(--dp-border-strong); background: var(--dp-surface-2);
+}
+.dp-search-btn kbd { background: var(--dp-surface-2); border-color: var(--dp-border); border-radius: 4px; }
+.dp-theme-ico { width: 17px; height: 17px; display: block; }
+[data-theme="light"] .dp-theme-ico--sun, :root:not([data-theme="light"]) .dp-theme-ico--moon { display: none; }
+@media (max-width: 680px) {
+  .dp-nav__links { background: var(--dp-surface); border-bottom: 1px solid var(--dp-border); }
+}
+.dp-readbar { height: 2px; background: var(--dp-accent); box-shadow: none; }
+
+/* ---------------------------------------------------------------------
+   THE BOOK — an open volume lying on the desk, seen from above.
+     .bk-book          : the hardcover board (leather, one gold tooled
+                         line) and the book's shadow on the desk
+     .bk-book::before  : the text block under the open leaf — the stack of
+                         page edges showing at the fore-edge and the foot
+     .bk-book::after   : a sliver of the facing page, rising out of the
+                         gutter on the spine side
+     main.dp-container : the leaf being read. It is flat and calm; only
+                         its spine edge rolls down into the gutter.
+     main::before      : the printed double-rule frame round the text
+   The spine sits on the inline-start side (right in Arabic, left in
+   English). --bk-spine / --bk-fore name those two physical sides so one
+   set of gradients serves both directions.
+   --------------------------------------------------------------------- */
+.bk-book {
+  --bk-spine: right; --bk-fore: left;
+  --bk-x: -1;       /* sign of the fore-edge direction on the x axis */
+  --bk-cv: 11px;    /* how far the cover board shows beyond the pages */
+  --bk-st: 9px;     /* thickness of the visible page stack */
+  --bk-fp: 30px;    /* width of the facing-page sliver */
+  position: relative; isolation: isolate;
+  width: min(calc(var(--dp-maxw) + 62px), calc(100% - 44px));
+  margin: 2.6rem auto 0;
+  padding: var(--bk-cv);
+  padding-block-end: calc(var(--bk-cv) + var(--bk-st));
+  padding-inline-end: calc(var(--bk-cv) + var(--bk-st));
+  padding-inline-start: calc(var(--bk-cv) + var(--bk-fp));
+  border-radius: 7px;
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,.10), transparent 14px, transparent calc(100% - 16px), rgba(0,0,0,.28)),
+    var(--bk-grain),
+    var(--bk-cover);
+  background-size: auto, 240px 240px, auto;
+  box-shadow:
+    inset 0 0 0 1px rgba(0,0,0,.35),
+    inset 0 0 0 4px var(--bk-cover),
+    inset 0 0 0 5px var(--bk-tooling),
+    0 1px 1px rgba(0,0,0,.3),
+    0 10px 18px -8px rgba(0,0,0,.35),
+    0 44px 70px -30px rgba(0,0,0,.5);
+}
+[dir="ltr"] .bk-book { --bk-spine: left; --bk-fore: right; --bk-x: 1; }
+
+.bk-book::before {
+  content: ""; position: absolute; z-index: -1; inset: var(--bk-cv);
+  border-radius: 2px;
+  background:
+    /* fore-edge: the long side of the stack, lit from above, falling into
+       shadow where it meets the board */
+    linear-gradient(to var(--bk-fore), transparent, rgba(0,0,0,.22)) var(--bk-fore) 0 / var(--bk-st) 100% no-repeat,
+    repeating-linear-gradient(to var(--bk-fore), var(--bk-edge) 0 1.6px, var(--bk-edge-line) 1.6px 2.3px) var(--bk-fore) 0 / var(--bk-st) 100% no-repeat,
+    /* foot of the stack */
+    linear-gradient(to bottom, transparent, rgba(0,0,0,.22)) 0 100% / 100% var(--bk-st) no-repeat,
+    repeating-linear-gradient(to bottom, var(--bk-edge) 0 1.6px, var(--bk-edge-line) 1.6px 2.3px) 0 100% / 100% var(--bk-st) no-repeat,
+    var(--bk-paper);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.22), 0 2px 5px rgba(0,0,0,.35);
+}
+.bk-book::after {
+  content: ""; position: absolute; z-index: -1;
+  inset-block: var(--bk-cv) calc(var(--bk-cv) + var(--bk-st));
+  inset-inline-start: var(--bk-cv); width: var(--bk-fp);
+  /* the facing page climbs out of the gutter, catches the light on its
+     crown, then turns away under the far board */
+  background:
+    linear-gradient(to var(--bk-spine), var(--bk-gutter), var(--bk-sheen) 42%, transparent 60%, var(--bk-gutter)),
+    var(--bk-grain),
+    var(--bk-paper);
+  background-size: auto, 240px 240px, auto;
+}
+
+main.dp-container {
+  position: relative;
+  width: auto; max-width: none; margin: 0;
+  padding: 3rem clamp(1.6rem, 4.6vw, 3.9rem) 3.4rem;
+  color: var(--dp-text);
+  font-family: var(--font-naskh); /* everything on the page is typeset */
+  border-radius: 0;
+  animation: none;
+  background:
+    /* the leaf rolls down into the gutter: deep shade at the fold, a soft
+       highlight where the paper crests, then flat; a breath of age at the
+       fore-edge */
+    linear-gradient(to var(--bk-fore),
+      var(--bk-gutter),
+      color-mix(in oklab, var(--bk-gutter) 55%, transparent) 1.1%,
+      color-mix(in oklab, var(--bk-gutter) 18%, transparent) 3.2%,
+      var(--bk-sheen) 6%,
+      transparent 11%, transparent 96%, var(--bk-age)),
+    radial-gradient(ellipse at 50% 40%, transparent 60%, var(--bk-age) 100%),
+    var(--bk-grain),
+    var(--bk-paper);
+  background-size: auto, auto, 240px 240px, auto;
+  /* the leaf lifts a hair off the stack beneath it */
+  box-shadow: calc(var(--bk-x) * 1px) 1px 2px rgba(0,0,0,.22);
+}
+/* the printed frame: a stronger outer rule and a hairline inside it */
+main.dp-container::before {
+  content: ""; position: absolute; inset: 20px; inset-inline-start: 30px; pointer-events: none;
+  border: 1px solid color-mix(in oklab, var(--bk-rule) 70%, transparent);
+  outline: 1.5px solid var(--bk-rule); outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .bk-book {
+    --bk-cv: 5px; --bk-st: 4px; --bk-fp: 9px;
+    width: calc(100% - 18px); margin-top: 1.2rem; border-radius: 5px;
+    box-shadow:
+      inset 0 0 0 1px rgba(0,0,0,.35),
+      inset 0 0 0 2px var(--bk-cover),
+      inset 0 0 0 3px var(--bk-tooling),
+      0 8px 14px -8px rgba(0,0,0,.35),
+      0 24px 40px -22px rgba(0,0,0,.5);
+  }
+  main.dp-container { padding: 2rem 1.15rem 2.3rem; }
+  main.dp-container::before { inset: 8px; inset-inline-start: 11px; outline-offset: 2px; outline-width: 1px; }
+}
+
+/* ---------------------------------------------------------------------
+   Turning the page — cross-document View Transitions. Following a link
+   to another page of the site lifts the current leaf off around the
+   spine and lays it over; the next leaf is already underneath, and the
+   bound volume (.bk-book) stays where it is on the desk.
+   --------------------------------------------------------------------- */
+@view-transition { navigation: auto; }
+main.dp-container { view-transition-name: bk-page; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(bk-page) { animation-duration: .7s; }
+::view-transition-old(bk-page) {
+  transform-origin: right center;
+  animation: bk-turn-rtl .7s cubic-bezier(.55, .1, .35, 1) both;
+}
+[dir="ltr"]::view-transition-old(bk-page) {
+  transform-origin: left center;
+  animation-name: bk-turn-ltr;
+}
+::view-transition-new(bk-page) { animation: bk-under .7s ease-out both; }
+@keyframes bk-turn-rtl {
+  0%   { transform: perspective(2400px) rotateY(0deg);   filter: brightness(1); }
+  70%  { opacity: 1; }
+  100% { transform: perspective(2400px) rotateY(105deg); filter: brightness(.7); opacity: 0; }
+}
+@keyframes bk-turn-ltr {
+  0%   { transform: perspective(2400px) rotateY(0deg);  filter: brightness(1); }
+  70%  { opacity: 1; }
+  100% { transform: perspective(2400px) rotateY(-105deg); filter: brightness(.7); opacity: 0; }
+}
+@keyframes bk-under { from { filter: brightness(.86); } to { filter: none; } }
+
+/* Opening the book — once per browsing session (BaseLayout's pre-paint
+   script sets data-bk="first" on the first page only): the volume is set
+   down on the desk and the leaf falls flat from a slight lift. Fill is
+   `backwards`, so nothing is left transformed once it has settled. */
+html[data-bk="first"] .bk-book { animation: bk-set-down .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+html[data-bk="first"] main.dp-container {
+  transform-origin: var(--bk-spine) center;
+  animation: bk-fall-open .95s cubic-bezier(.2, .7, .2, 1) .1s backwards;
+}
+@keyframes bk-set-down { from { opacity: 0; transform: translateY(14px) scale(.988); } }
+@keyframes bk-fall-open {
+  from { transform: perspective(2400px) rotateY(calc(var(--bk-x) * -9deg)); filter: brightness(.93); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html[data-bk="first"] .bk-book, html[data-bk="first"] main.dp-container { animation: none; }
+}
+
+/* the running head: where you are in the book, over a hairline */
+.dp-breadcrumb {
+  margin: 0 auto 1.4rem; padding: 0 0 .55rem; max-width: 34rem; text-align: center;
+  color: var(--dp-muted); font-size: .92rem;
+  border-bottom: 1px solid var(--dp-border-strong);
+}
+.dp-breadcrumb a { color: var(--dp-muted); text-decoration: underline; text-decoration-color: var(--dp-border-strong); text-underline-offset: 3px; }
+.dp-breadcrumb a:hover { color: var(--dp-accent); }
+
+/* ---------------------------------------------------------------------
+   Title page — centred title, fleuron beneath, the lede as a sub-title
+   --------------------------------------------------------------------- */
+.dp-hero, [data-theme="light"] .dp-hero {
+  margin: .4rem 0 2.4rem; padding: 1.2rem 0 1.8rem; text-align: center;
+  background: none; border: 0; border-radius: 0; overflow: visible;
+  border-bottom: 1px solid var(--dp-border);
+}
+.dp-hero::before, .dp-hero::after { display: none; }
+.dp-hero { box-shadow: none; isolation: auto; }
+.dp-hero__eyebrow { display: none; }
+.dp-hero h1, [data-theme="light"] .dp-hero h1 {
+  margin: 0 auto .3rem; max-width: 22em;
+  font-family: var(--font-display); font-weight: 700; line-height: 1.45;
+  font-size: clamp(2.1rem, 5vw, 3.3rem); color: var(--dp-text);
+}
+.dp-hero h1::after {
+  content: ""; display: block; width: 200px; height: 20px; margin: .7rem auto 0;
+  background: var(--dp-gold);
+  -webkit-mask: url(./ornaments/divider.svg) center / contain no-repeat;
+          mask: url(./ornaments/divider.svg) center / contain no-repeat;
+}
+.dp-hero__lede { max-width: 60ch; margin: .6rem auto 0; color: var(--dp-muted); font-size: 1.15rem; line-height: 1.95; }
+.dp-hero .dp-badges { justify-content: center; margin-top: 1rem; gap: .35rem 1.1rem; }
+.dp-hero .dp-badge, .dp-hero .dp-badge--muted {
+  border: 0; background: none; padding: 0; border-radius: 0;
+  color: var(--dp-muted); font-weight: 600; font-size: .88rem;
+}
+.dp-hero .dp-badge .dp-dot { display: none; }
+
+/* the epigraph under the home title */
+.bk-epigraph { margin: 1rem auto 0; max-width: 40em; }
+.bk-epigraph q { display: block; quotes: none; font-family: var(--font-display); font-size: clamp(1.1rem, 2.2vw, 1.35rem); line-height: 1.8; color: var(--dp-text); }
+.bk-epigraph cite { display: block; margin-top: .2rem; font-style: normal; font-size: .85rem; color: var(--dp-muted); }
+
+/* ---------------------------------------------------------------------
+   Badges, buttons — standard, quiet
+   --------------------------------------------------------------------- */
+.dp-badge { border-radius: var(--dp-radius-sm); background: transparent; letter-spacing: 0; font-weight: 600; }
+.dp-btn {
+  border-radius: var(--dp-radius); font-family: var(--font-sans); font-weight: 700;
+  background: var(--dp-surface); color: var(--dp-text); border: 1px solid var(--dp-border-strong); box-shadow: none;
+}
+.dp-btn:hover, [data-theme="light"] .dp-btn:hover { transform: none; color: var(--dp-text); background: var(--dp-surface-2); }
+.dp-btn--primary, [data-theme="light"] .dp-btn--primary,
+.dp-btn--primary:hover, [data-theme="light"] .dp-btn--primary:hover {
+  background: var(--dp-accent); border-color: var(--dp-accent); color: var(--dp-surface); box-shadow: none;
+}
+.dp-btn--primary:hover, [data-theme="light"] .dp-btn--primary:hover { background: var(--dp-accent-2); border-color: var(--dp-accent-2); }
+.dp-btn--ghost { background: transparent; }
+.dp-btn[aria-pressed="true"] { background: var(--dp-text); border-color: var(--dp-text); color: var(--dp-surface); }
+
+/* ---------------------------------------------------------------------
+   Running text
+   --------------------------------------------------------------------- */
+.dp-prose { font-family: var(--font-naskh); font-size: 1.24rem; line-height: 2.05; color: var(--dp-text); }
+[dir="rtl"] .dp-prose { line-height: 2.05; }
+html[data-lang="en"] .dp-prose { font-size: 1.13rem; line-height: 1.85; }
+.dp-prose p { margin: 1rem 0; }
+.dp-prose strong { font-weight: 700; color: var(--dp-text); }
+.dp-prose a { text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--dp-accent) 40%, transparent); text-underline-offset: 4px; }
+
+/* chapter headings: centred, in red (lessons already put a fleuron
+   divider between sections, so the heading itself stays bare) */
+.dp-prose h2 {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; line-height: 1.6;
+  text-align: center; color: var(--dp-accent);
+  margin: 3.4rem 0 1.2rem; padding: 0; border: 0;
+}
+.dp-prose h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; color: var(--dp-text); margin: 2.2rem 0 .6rem; }
+.dp-prose h4 { font-family: var(--font-display); color: var(--dp-text); }
+.dp-prose :is(h2, h3, h4).dp-anchored::before { color: var(--dp-gold); }
+
+.dp-prose hr {
+  border: 0; height: 20px; max-width: 200px; margin: 2.6rem auto;
+  background: var(--dp-gold);
+  -webkit-mask: url(./ornaments/divider.svg) center / contain no-repeat;
+          mask: url(./ornaments/divider.svg) center / contain no-repeat;
+}
+
+/* tables: book rules — heavy top and bottom, a rule under the head,
+   hairlines between rows, no vertical lines, no fills */
+.dp-prose table {
+  width: max-content; max-width: 100%; margin-inline: auto;
+  border-collapse: collapse; border: 0;
+  border-block: 2px solid var(--dp-text);
+  background: transparent; font-size: 1.02rem; line-height: 1.85;
+}
+.dp-prose th, .dp-prose td { border: 0; border-bottom: 1px solid var(--dp-border); padding: .55rem .9rem; background: transparent; }
+.dp-prose th {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; color: var(--dp-text);
+  border-bottom: 1px solid var(--dp-text); background: transparent;
+  white-space: nowrap; /* a column head stays on one line */
+}
+.dp-prose tr:last-child td { border-bottom: 0; }
+/* words in a table are never split mid-word (in Arabic that also breaks the
+   joining); a table too wide for a phone scrolls sideways inside the page */
+.dp-prose table { word-break: normal; overflow-wrap: break-word; }
+@media (max-width: 640px) {
+  .dp-prose table { display: block; overflow-x: auto; }
+}
+.dp-prose tr:nth-child(even) td, [data-theme="light"] .dp-prose tr:nth-child(even) td { background: transparent; }
+
+/* quotations: set in from both margins, slightly smaller, no box */
+.dp-prose blockquote {
+  margin: 1.6rem auto; max-width: 56ch; padding: 0 1.6rem;
+  border: 0; border-radius: 0; background: none; color: var(--dp-muted); font-size: .97em;
+}
+.dp-callout { border: 1px solid var(--dp-border); border-radius: var(--dp-radius); background: var(--dp-surface-2); box-shadow: none; }
+
+.dp-prose code:not(pre code), [data-theme="light"] .dp-prose code:not(pre code) { color: var(--dp-text); background: var(--dp-surface-2); border-color: var(--dp-border); }
+/* diagrams are plates: no box, just a hairline above and below */
+.dp-mermaid { border: 0 !important; border-block: 1px solid var(--dp-border-strong) !important; background: transparent !important; border-radius: 0 !important; }
+.dp-mermaid pre.mermaid { border: 0 !important; background: transparent !important; text-align: center; }
+
+/* ---------------------------------------------------------------------
+   Margin column — progress, mark-learned, contents
+   --------------------------------------------------------------------- */
+.dp-toc-title { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--dp-text); font-weight: 700; }
+.dp-toc { border-inline-start: 1px solid var(--dp-border); }
+.dp-toc a { color: var(--dp-muted); font-size: .97rem; border-inline-start: 2px solid transparent; }
+.dp-toc a:hover { color: var(--dp-text); }
+.dp-toc a.is-active { color: var(--dp-text); font-weight: 700; border-inline-start-color: var(--dp-accent); }
+
+/* ---------------------------------------------------------------------
+   Panels — one plain family: page-coloured, hairline border, small radius
+   --------------------------------------------------------------------- */
+.dp-card, .dp-overall, .dp-resume, .dp-feature, .dp-tree, .dp-toplike {
+  /* printed boxes: the paper shows through, only a ruled edge marks them */
+  border-radius: 3px; border: 1px solid var(--dp-border);
+  background: color-mix(in oklab, var(--dp-surface-2) 40%, transparent); box-shadow: none;
+}
+.dp-cmdk__panel { border-radius: var(--dp-radius-lg); border: 1px solid var(--dp-border); background: var(--dp-surface); }
+.dp-topic::before { display: none; }
+.dp-card:hover, .dp-feature:hover, .dp-toplike:hover, [data-theme="light"] .dp-card:hover {
+  transform: none; color: var(--dp-text); border-color: var(--dp-border-strong);
+  background: color-mix(in oklab, var(--dp-surface-2) 85%, transparent);
+}
+.dp-card__num { color: var(--dp-accent); font-size: .82rem; letter-spacing: 0; text-transform: none; font-weight: 700; }
+.dp-card__title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; line-height: 1.55; }
+.dp-card__intent { font-size: .97rem; line-height: 1.75; }
+.dp-card__foot { font-size: .85rem; }
+.dp-card__check { border-color: var(--dp-border-strong); }
+.dp-card.is-learned { border-color: var(--dp-border-strong); }
+.dp-card.is-learned .dp-card__check { background: var(--bk-ok); border-color: var(--bk-ok); color: var(--dp-surface); }
+
+/* section heads on landings: centred like part-titles */
+.dp-section-head { text-align: center; margin: 3.2rem 0 1.4rem; }
+.dp-section-head h2, h2.dp-section-head {
+  justify-content: center; flex-direction: column; gap: 0;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; color: var(--dp-accent);
+}
+.dp-section-head h2::after, h2.dp-section-head::after {
+  content: ""; display: block; width: 24px; height: 24px; margin: .3rem auto 0;
+  background: var(--dp-gold);
+  -webkit-mask: url(./ornaments/rosette.svg) center / contain no-repeat;
+          mask: url(./ornaments/rosette.svg) center / contain no-repeat;
+}
+.dp-section-head h2 .dp-badge { border: 0; padding: 0; font-size: inherit; font-weight: inherit; color: inherit; }
+.dp-section-head h2 .dp-badge .dp-dot { display: none; }
+.dp-section-head p { max-width: 60ch; margin-inline: auto; }
+.dp-section-head .dp-progress { margin-inline: auto; max-width: 420px; }
+
+/* tracks on the home page: the book's table of contents — a numbered
+   title, dot leaders, the count of sections, the blurb beneath */
+.dp-topics { display: block; max-width: 46rem; margin: 1.4rem auto 0; counter-reset: bk-toc; border-top: 1px solid var(--dp-border-strong); }
+.dp-topic, .dp-topic:not(.dp-topic--soon):hover, [data-theme="light"] .dp-topic:not(.dp-topic--soon):hover {
+  display: grid; grid-template-columns: auto minmax(1.5rem, 1fr) auto; align-items: baseline; gap: .1rem .7rem;
+  padding: 1.05rem .5rem 1rem; text-align: start; overflow: visible;
+  border: 0; border-bottom: 1px solid var(--dp-border); border-radius: 0; background: none; box-shadow: none;
+  counter-increment: bk-toc;
+}
+.dp-topic:not(.dp-topic--soon):hover, [data-theme="light"] .dp-topic:not(.dp-topic--soon):hover { transform: none; box-shadow: none; color: var(--dp-text); background: color-mix(in oklab, var(--dp-surface-2) 55%, transparent); }
+.dp-topic h3 { grid-column: 1; margin: 0; font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; line-height: 1.5; transition: color .15s; }
+.dp-topic h3::before { content: counter(bk-toc, arabic-indic) "\00a0\00a0"; color: var(--dp-accent); font-weight: 400; }
+html[data-lang="en"] .dp-topic h3::before { content: counter(bk-toc, upper-roman) ".\00a0\00a0"; }
+.dp-topic:hover h3 { color: var(--dp-accent); }
+/* the leader: the icon slot, redrawn as a dotted line on the baseline */
+.dp-topic__icon { grid-column: 2; grid-row: 1; font-size: 0; height: 0; align-self: baseline; border-bottom: 2px dotted var(--bk-rule); }
+.dp-topic__stat { grid-column: 3; grid-row: 1; text-transform: none; letter-spacing: 0; font-size: .95rem; color: var(--dp-muted); font-variant-numeric: tabular-nums; }
+.dp-topic p { grid-column: 1 / -1; margin: 0; font-size: 1.02rem; line-height: 1.8; }
+.dp-topic__go { display: none; } /* the whole entry is the link */
+
+.dp-feature { text-align: center; }
+.dp-feature__icon { display: none; }
+.dp-feature h3 { font-family: var(--font-display); font-size: 1.2rem; margin-top: 0; }
+
+.dp-resume__kicker { color: var(--dp-accent); text-transform: none; letter-spacing: 0; font-size: .92rem; }
+.dp-resume__title { font-family: var(--font-display); font-size: 1.4rem; }
+.dp-overall__top strong { font-family: var(--font-display); font-size: 1.15rem; }
+
+.dp-progress__track { height: 5px; border-radius: 999px; background: var(--dp-surface-3); box-shadow: none; }
+.dp-progress__fill { border-radius: 999px; background: var(--dp-accent); }
+.dp-progress__fill::after { display: none; }
+
+/* skill map */
+.dp-tree__tier::before { border-color: var(--dp-border-strong); background: var(--dp-surface); }
+.dp-tree__tier.is-done::before { background: var(--bk-ok); border-color: var(--bk-ok); }
+.dp-tree__tiers::before { background: linear-gradient(var(--dp-border) 70%, transparent); }
+.dp-tree__node { border-radius: var(--dp-radius); background: transparent; border-color: var(--dp-border); font-size: .9rem; }
+.dp-tree__node:hover { transform: none; border-color: var(--dp-border-strong); color: var(--dp-text); }
+.dp-tree__node.is-learned { border-color: var(--bk-ok); background: color-mix(in oklab, var(--bk-ok) 10%, transparent); }
+.dp-tree__node.is-learned .dp-tree__dot { background: var(--bk-ok); }
+.dp-tree__node.is-next { border-color: var(--dp-accent); animation: none; }
+.dp-tree__node.is-next .dp-tree__dot { background: var(--dp-accent); }
+.dp-tree__title { font-family: var(--font-display); font-size: 1.3rem; }
+.dp-tree__tier-label { text-transform: none; letter-spacing: 0; font-size: .88rem; color: var(--dp-text); }
+
+/* quiz: the exercises at the end of a chapter — ruled off like a table,
+   options lettered (أ ب ج … / A B C …); standard right/wrong colours */
+@counter-style bk-abjad { system: fixed; symbols: "أ" "ب" "ج" "د" "هـ" "و" "ز" "ح"; suffix: ""; }
+.dp-quiz, .dp-quiz:hover {
+  padding: 1.5rem 0 .4rem; margin-top: 3rem; border: 0; border-radius: 0; background: none; box-shadow: none;
+  border-top: 2px solid var(--dp-text);
+}
+.dp-quiz__head { justify-content: center; flex-direction: column; gap: .1rem; margin-bottom: 1.2rem; }
+.dp-quiz__head h2 { font-family: var(--font-display); font-size: 1.75rem; color: var(--dp-accent); text-align: center; }
+.dp-quiz__score { color: var(--dp-muted); font-size: .95rem; }
+.dp-q { border-bottom: 1px solid var(--dp-border); counter-reset: bk-opt; }
+.dp-q:last-child { border-bottom: 0; }
+.dp-q__prompt { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.8; }
+.dp-opt {
+  display: flex; align-items: baseline; gap: .75rem; counter-increment: bk-opt;
+  border-radius: var(--dp-radius-sm); font-family: var(--font-naskh); font-size: 1.08rem; line-height: 1.8;
+  background: color-mix(in oklab, var(--dp-surface-2) 45%, transparent); border: 1px solid var(--dp-border);
+}
+.dp-opt::before { content: counter(bk-opt, bk-abjad); flex: none; min-width: 1.1em; text-align: center; color: var(--dp-accent); font-weight: 700; }
+html[data-lang="en"] .dp-opt::before { content: counter(bk-opt, upper-alpha); }
+.dp-opt:hover:not(:disabled) { border-color: var(--dp-border-strong); background: var(--dp-surface-2); }
+.dp-opt.is-correct { border-color: var(--bk-ok); background: color-mix(in oklab, var(--bk-ok) 14%, transparent); }
+.dp-opt.is-correct::before { color: var(--bk-ok); }
+.dp-opt.is-wrong { border-color: var(--bk-bad); background: color-mix(in oklab, var(--bk-bad) 10%, transparent); }
+.dp-opt.is-wrong::before { color: var(--bk-bad); }
+.dp-q__explain { font-size: 1rem; line-height: 1.85; }
+
+/* pager: the foot of the page — a rule, the two catchwords (previous and
+   next lesson) at the corners and the folio between them */
+.dp-pager {
+  grid-template-columns: 1fr auto 1fr; align-items: start; gap: 1rem 1.5rem;
+  margin-top: 3rem; padding-top: 1.1rem; border-top: 2px solid var(--dp-text);
+}
+.dp-pager a, .dp-pager a:hover { text-decoration: none; padding: .2rem 0; border: 0; border-radius: 0; background: none; gap: .1rem; }
+.dp-pager small { color: var(--dp-muted); font-size: .9rem; }
+.dp-pager strong { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.6; transition: color .15s; }
+.dp-pager a:hover strong { color: var(--dp-accent); }
+.bk-folio { align-self: center; color: var(--dp-muted); font-family: var(--font-display); font-size: 1.15rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bk-folio::before { content: "—\00a0"; } .bk-folio::after { content: "\00a0—"; }
+@media (max-width: 640px) {
+  .dp-pager { grid-template-columns: 1fr; text-align: center; }
+  .dp-pager .next { text-align: center; }
+  .bk-folio { order: 3; justify-self: center; }
+}
+
+/* search palette */
+.dp-cmdk__backdrop { background: rgba(20,16,10,.45); backdrop-filter: none; }
+.dp-cmdk__panel { box-shadow: var(--dp-shadow); }
+.dp-cmdk__input { font-family: var(--font-sans); font-size: 1.12rem; }
+.dp-cmdk__item.is-active { background: var(--dp-surface-2); }
+.dp-cmdk__chip { border-radius: var(--dp-radius-sm); }
+.dp-cmdk__chip.is-on { background: var(--dp-text); border-color: var(--dp-text); color: var(--dp-surface); }
+
+/* contribution notice: a plain note above the page */
+.dp-notice { background: var(--dp-surface-2); border-bottom: 1px solid var(--dp-border); }
+.dp-notice__spark { border-radius: var(--dp-radius); background: transparent; box-shadow: none; color: var(--dp-accent); border: 1px solid var(--dp-border-strong); }
+.dp-notice__text strong { color: var(--dp-accent); }
+.dp-notice__cta { border-radius: var(--dp-radius); background: var(--dp-surface); color: var(--dp-text); border: 1px solid var(--dp-border-strong); }
+.dp-notice__cta:hover { color: var(--dp-text); background: var(--dp-surface-3); box-shadow: none; transform: none; }
+
+/* footer: the colophon */
+.dp-footer { border-top: 0; margin-top: 1.6rem; padding: 1.6rem 0 2.4rem; text-align: center; color: var(--dp-muted); }
+.dp-footer::before {
+  content: ""; display: block; width: 200px; height: 20px; margin: 0 auto 1rem;
+  background: var(--dp-gold);
+  -webkit-mask: url(./ornaments/divider.svg) center / contain no-repeat;
+          mask: url(./ornaments/divider.svg) center / contain no-repeat;
+}
+.dp-footer__inner { justify-content: center; gap: .4rem 2rem; }
+.dp-q__num { margin-inline-end: .45em; color: var(--dp-accent); font-variant-numeric: tabular-nums; }

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import '../styles/manuscript.css';
+import '../styles/book.css';
 import Nav from '../components/Nav.astro';
 import Notice from '../components/Notice.astro';
 import Footer from '../components/Footer.astro';
@@ -57,6 +57,12 @@ const searchIndex = [
           if (localStorage.getItem('dp-theme') === 'dark') d.removeAttribute('data-theme');
           // hide the disclaimer banner pre-paint if the reader dismissed it
           if (localStorage.getItem('dp-notice-dismissed') === '1') d.dataset.notice = 'off';
+          // the book "settles" open once per browsing session (book.css keys the
+          // animation off data-bk="first"); later pages turn instead
+          if (!sessionStorage.getItem('bk-opened')) {
+            d.dataset.bk = 'first';
+            sessionStorage.setItem('bk-opened', '1');
+          }
         } catch (e) {}
       })();
     </script>
@@ -80,7 +86,7 @@ const searchIndex = [
     <meta name="twitter:description" content={desc} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     {ogImage && <meta name="twitter:image" content={ogImage} />}
-    <meta name="theme-color" content="#1d3470" />
+    <meta name="theme-color" content="#f7f4ee" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -92,9 +98,13 @@ const searchIndex = [
     <div class="dp-readbar" id="dp-readbar"></div>
     <Nav />
     <Notice />
-    <main class="dp-container">
-      <slot />
-    </main>
+    {/* .bk-book is the bound volume (cover, page stack, facing page — all
+        drawn in book.css); <main> is the one leaf that turns on navigation. */}
+    <div class="bk-book">
+      <main class="dp-container">
+        <slot />
+      </main>
+    </div>
     <Footer />
 
     <!-- ⌘K command palette -->
