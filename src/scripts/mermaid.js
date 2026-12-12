@@ -17,24 +17,26 @@ async function renderMermaid() {
     startOnLoad: false,
     theme: light ? 'base' : 'dark',
     securityLevel: 'loose',
-    fontFamily: '"IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif',
+    fontFamily: '"Noto Naskh Arabic", "Amiri", Georgia, serif',
     themeVariables: light
       ? {
-          primaryColor: '#fffdf7',
-          primaryTextColor: '#221d14',
-          primaryBorderColor: '#157a6e',
-          lineColor: '#9c7c1a',
-          secondaryColor: '#f4ecdb',
-          tertiaryColor: '#f6efe0',
+          // the paper leaf: parchment boxes ruled in lapis, gold connectors
+          primaryColor: '#f7eed8',
+          primaryTextColor: '#2a1b0f',
+          primaryBorderColor: '#23408a',
+          lineColor: '#a27722',
+          secondaryColor: '#e9d9b6',
+          tertiaryColor: '#f2e6cb',
           fontSize: '15px',
         }
       : {
-          primaryColor: '#1b2a23',
-          primaryTextColor: '#f1ece0',
-          primaryBorderColor: '#28b89a',
-          lineColor: '#d8b24a',
-          secondaryColor: '#25372d',
-          tertiaryColor: '#142019',
+          // the leather binding: dark leaf boxes ruled in gold
+          primaryColor: '#34231a',
+          primaryTextColor: '#ecdfc4',
+          primaryBorderColor: '#d4aa55',
+          lineColor: '#d4aa55',
+          secondaryColor: '#43301f',
+          tertiaryColor: '#2a1b12',
           fontSize: '15px',
         },
   });

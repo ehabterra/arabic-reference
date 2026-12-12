@@ -1,0 +1,589 @@
+/* =====================================================================
+   MANUSCRIPT THEME — the site as an illuminated study manuscript.
+
+   Loaded after global.css (BaseLayout imports both) and overrides it by
+   cascade order: same selectors, later rules. Two bindings of one book:
+     light ([data-theme="light"], the default) — an aged rag-paper leaf on a
+       darker paper ground, ruled with a gold jadwal, lapis headpieces,
+       red-ink rubrics;
+     dark (:root, opt-in) — the book's tooled leather binding: oxblood-brown
+       leather, gold tooling, parchment-coloured ink, for night reading.
+
+   Ornaments live in ./ornaments/*.svg as single-colour line art and are
+   used as CSS MASKS, so one drawing takes any colour (gold on lapis, gold
+   on leather …) via `background-color` on the masked element.
+   The reading column itself stays calm: ornament owns the frame (masthead,
+   headpiece, rules, section openers, tables), never the running text.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   Tokens — dark binding first (:root), then the paper leaf (light).
+   The --dp-* names are global.css's; --ms-* are this theme's extras.
+   --------------------------------------------------------------------- */
+:root {
+  --dp-bg:            #1c110c; /* tooled leather */
+  --dp-bg-2:          #24170f;
+  --dp-surface:       #2a1b12; /* the dark leaf */
+  --dp-surface-2:     #34231a;
+  --dp-surface-3:     #43301f;
+  --dp-border:        #5a4128;
+  --dp-border-strong: #7d5c35;
+  --dp-text:          #ecdfc4; /* parchment ink */
+  --dp-muted:         #bba886;
+  --dp-accent:        #9db8ee; /* lapis, lifted for the dark leaf */
+  --dp-accent-2:      #c0d2f5;
+  --dp-gold:          #d4aa55;
+  --dp-gold-2:        #e8c77c;
+  --dp-harakat:       #ea9077; /* red ink, lifted */
+  --dp-radius:        4px;
+  --dp-radius-sm:     3px;
+  --dp-radius-lg:     6px;
+  --dp-shadow:        0 22px 48px -18px rgba(0,0,0,.7);
+  --dp-shadow-sm:     0 8px 20px -10px rgba(0,0,0,.6);
+  --dp-glow:          none;
+
+  /* the seven tracks as manuscript pigments */
+  --dp-track-qiraa:   #4f9a8a; /* verdigris */
+  --dp-track-nahw:    #d4aa55; /* gold */
+  --dp-track-sarf:    #7da45a; /* malachite */
+  --dp-track-balagha: #b083c8; /* murex */
+  --dp-track-tajwid:  #e0806a; /* vermilion */
+  --dp-track-khat:    #c99a5b; /* saffron-brown */
+  --dp-track-quran:   #7f9fe0; /* lapis */
+
+  --ms-lapis:         #1a2b5a; /* headpiece field */
+  --ms-lapis-2:       #223873;
+  --ms-on-lapis:      #f1e5c8;
+  --ms-rule:          #6c4f2f; /* hand-ruled lines */
+  --ms-leaf-edge:     rgba(0,0,0,.45);
+  --ms-ground:
+    radial-gradient(ellipse at 50% -10%, rgba(120,60,30,.35), transparent 60%),
+    radial-gradient(ellipse at 50% 120%, rgba(0,0,0,.5), transparent 60%);
+  --ms-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.02 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --font-naskh:   "Amiri", "Noto Naskh Arabic", Georgia, serif;
+  --font-sans:    "Noto Naskh Arabic", "Amiri", Georgia, serif;
+  --font-display: "Amiri", "Noto Naskh Arabic", Georgia, serif;
+  --font-brand:   "Aref Ruqaa", "Amiri", serif;
+}
+
+[data-theme="light"] {
+  --dp-bg:            #dcc79c; /* the darker paper the leaf lies on */
+  --dp-bg-2:          #e8d8b4;
+  --dp-surface:       #f2e6cb; /* the leaf: aged rag paper */
+  --dp-surface-2:     #e9d9b6;
+  --dp-surface-3:     #dbc69c;
+  --dp-border:        #ccb284;
+  --dp-border-strong: #b0925c;
+  --dp-text:          #2a1b0f; /* iron-gall ink */
+  --dp-muted:         #66513a;
+  --dp-accent:        #23408a; /* lapis */
+  --dp-accent-2:      #1a2f6b;
+  --dp-gold:          #a27722;
+  --dp-gold-2:        #bf9338;
+  --dp-harakat:       #a12e1b; /* red ink (rubric) */
+  --dp-shadow:        0 24px 50px -22px rgba(70,42,12,.45);
+  --dp-shadow-sm:     0 8px 22px -12px rgba(70,42,12,.35);
+  --dp-glow:          none;
+
+  --dp-track-qiraa:   #2f7466;
+  --dp-track-nahw:    #94691a;
+  --dp-track-sarf:    #4d7a32;
+  --dp-track-balagha: #7a4f96;
+  --dp-track-tajwid:  #a3391f;
+  --dp-track-khat:    #8a5a22;
+  --dp-track-quran:   #23408a;
+
+  --ms-lapis:         #1d3470;
+  --ms-lapis-2:       #27448a;
+  --ms-on-lapis:      #f4e9cf;
+  --ms-rule:          #b8995f;
+  --ms-leaf-edge:     rgba(90,55,15,.30);
+  --ms-ground:
+    radial-gradient(ellipse at 8% 6%, rgba(140,90,30,.22), transparent 38%),
+    radial-gradient(ellipse at 94% 88%, rgba(130,80,25,.20), transparent 42%),
+    radial-gradient(circle at 78% 22%, rgba(150,100,40,.10), transparent 22%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(100,60,20,.22) 100%);
+  --ms-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.08 0 0 0 .42 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------------
+   Ground, type, browser surfaces
+   --------------------------------------------------------------------- */
+body {
+  background-color: var(--dp-bg);
+  /* grain first, so only it tiles; the ground's (up to four) stain layers
+     each get an explicit "auto" and paint once over the viewport */
+  background-image: var(--ms-grain), var(--ms-ground);
+  background-size: 220px 220px, auto, auto, auto, auto;
+  background-attachment: fixed;
+  font-family: var(--font-sans);
+  font-feature-settings: normal;
+}
+::selection { background: color-mix(in oklab, var(--dp-gold) 38%, transparent); color: var(--dp-text); }
+html { scrollbar-color: var(--dp-border-strong) var(--dp-bg); accent-color: var(--dp-accent); }
+:focus-visible { outline: 2px solid var(--dp-gold); outline-offset: 3px; border-radius: 2px; }
+a { color: var(--dp-accent); }
+a:hover, [data-theme="light"] a:hover { color: var(--dp-harakat); }
+h1, h2, h3, .dp-card__title, .dp-topic h3, .dp-prose h2 { letter-spacing: 0; }
+.dp-tnum, .dp-progress__label, .dp-quiz__score { font-variant-numeric: tabular-nums; }
+
+::placeholder { color: var(--dp-muted); opacity: 1; }
+/* no orphaned last word in short blurbs */
+.dp-card__intent, .dp-topic p, .dp-feature p, .dp-hero__lede, .dp-section-head p { text-wrap: pretty; }
+
+/* ---------------------------------------------------------------------
+   Masthead — a lapis band with a gold interlace border beneath it
+   --------------------------------------------------------------------- */
+.dp-nav, .dp-nav.is-scrolled {
+  background: var(--ms-lapis);
+  backdrop-filter: none;
+  border-bottom: 0;
+  box-shadow: 0 10px 24px -16px rgba(0,0,0,.6);
+  color: var(--ms-on-lapis);
+}
+.dp-nav::after {
+  /* the interlace strip: gold lines on lapis, ruled above and below */
+  content: ""; position: absolute; inset-inline: 0; bottom: -14px; height: 14px;
+  background-color: var(--ms-lapis-2);
+  box-shadow: inset 0 1px 0 var(--dp-gold-2), inset 0 -2px 0 var(--dp-gold);
+  pointer-events: none;
+}
+.dp-nav::before {
+  content: ""; position: absolute; inset-inline: 0; bottom: -12px; height: 10px; z-index: 1;
+  background-color: var(--dp-gold-2);
+  -webkit-mask: url(./ornaments/interlace.svg) 0 50% / 10px 10px repeat-x;
+          mask: url(./ornaments/interlace.svg) 0 50% / 10px 10px repeat-x;
+  opacity: .9; pointer-events: none;
+}
+.dp-nav__inner { height: 64px; }
+.dp-brand, .dp-brand:hover, [data-theme="light"] .dp-brand:hover {
+  color: var(--ms-on-lapis); font-family: var(--font-brand); font-weight: 700; font-size: 1.45rem;
+  gap: .7rem;
+}
+.dp-brand__mark, [data-theme="light"] .dp-brand__mark {
+  position: relative; width: 40px; height: 40px; border-radius: 0; background: none; box-shadow: none;
+  color: var(--ms-lapis); font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; z-index: 0;
+}
+.dp-brand__mark::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--dp-gold-2);
+  -webkit-mask: url(./ornaments/shamsa.svg) center / contain no-repeat;
+          mask: url(./ornaments/shamsa.svg) center / contain no-repeat;
+}
+.dp-brand__mark::after {
+  content: ""; position: absolute; inset: 9px; z-index: -1; border-radius: 50%; background: var(--ms-on-lapis);
+}
+.dp-nav__links a, .dp-nav__trigger { color: color-mix(in oklab, var(--ms-on-lapis) 82%, transparent); font-size: .98rem; font-weight: 600; }
+.dp-nav__links a:hover, .dp-nav__trigger:hover { color: var(--dp-gold-2); }
+.dp-nav__menu {
+  background: var(--dp-surface); border: 1px solid var(--dp-gold); border-radius: 2px;
+  box-shadow: inset 0 0 0 3px var(--dp-surface), inset 0 0 0 4px color-mix(in oklab, var(--dp-gold) 55%, transparent), var(--dp-shadow);
+  padding: .6rem;
+}
+.dp-nav__menu a { color: var(--dp-text); border-radius: 2px; }
+.dp-nav__menu a:hover { color: var(--dp-harakat); background: var(--dp-surface-2); }
+
+/* masthead controls: gold-ruled, lapis-filled */
+.dp-lang-btn, .dp-search-btn, .dp-account-btn, .dp-menu-btn {
+  background: transparent; color: var(--ms-on-lapis);
+  border: 1px solid color-mix(in oklab, var(--dp-gold-2) 65%, transparent); border-radius: 3px;
+  font-family: var(--font-sans);
+}
+.dp-lang-btn:hover, .dp-search-btn:hover, .dp-account-btn:hover, .dp-menu-btn:hover {
+  border-color: var(--dp-gold-2); color: var(--dp-gold-2); background: color-mix(in oklab, var(--dp-gold-2) 10%, transparent);
+}
+.dp-search-btn kbd { background: transparent; border-color: color-mix(in oklab, var(--dp-gold-2) 45%, transparent); color: inherit; border-radius: 2px; }
+.dp-theme-ico { width: 17px; height: 17px; display: block; }
+[data-theme="light"] .dp-theme-ico--sun, :root:not([data-theme="light"]) .dp-theme-ico--moon { display: none; }
+
+@media (max-width: 680px) {
+  .dp-nav__links {
+    top: 78px; background: var(--dp-surface);
+    border-bottom: 2px solid var(--dp-gold);
+  }
+  .dp-nav__links a, .dp-nav__menu a { color: var(--dp-text); border-bottom-color: var(--dp-border); }
+}
+
+.dp-readbar { top: 0; height: 3px; background: var(--dp-gold-2); box-shadow: none; }
+
+/* ---------------------------------------------------------------------
+   The folio — main content is a leaf ruled with a jadwal:
+   thin lapis line · gap · gold band edged in ink, corner fleurons in gold.
+   --------------------------------------------------------------------- */
+main.dp-container {
+  position: relative;
+  margin-block: 2.6rem 0;
+  padding: 2.6rem clamp(1.4rem, 4.5vw, 3.6rem) 3rem;
+  background-color: var(--dp-surface);
+  background-image: var(--ms-grain);
+  background-size: 220px 220px;
+  box-shadow:
+    inset 0 0 0 12px var(--dp-surface),
+    inset 0 0 0 13px var(--dp-accent),
+    inset 0 0 0 16px var(--dp-surface),
+    inset 0 0 0 17px var(--dp-text),
+    inset 0 0 0 20px var(--dp-gold),
+    inset 0 0 0 21px var(--dp-text),
+    0 1px 0 var(--ms-leaf-edge),
+    var(--dp-shadow);
+}
+main.dp-container::before {
+  content: ""; position: absolute; inset: 26px; pointer-events: none;
+  background-color: var(--dp-gold);
+  -webkit-mask:
+    url(./ornaments/corner-tl.svg) top left / 46px 46px no-repeat,
+    url(./ornaments/corner-tr.svg) top right / 46px 46px no-repeat,
+    url(./ornaments/corner-bl.svg) bottom left / 46px 46px no-repeat,
+    url(./ornaments/corner-br.svg) bottom right / 46px 46px no-repeat;
+          mask:
+    url(./ornaments/corner-tl.svg) top left / 46px 46px no-repeat,
+    url(./ornaments/corner-tr.svg) top right / 46px 46px no-repeat,
+    url(./ornaments/corner-bl.svg) bottom left / 46px 46px no-repeat,
+    url(./ornaments/corner-br.svg) bottom right / 46px 46px no-repeat;
+}
+@media (max-width: 640px) {
+  main.dp-container {
+    margin-block-start: 1.6rem; padding: 1.8rem 1.25rem 2rem;
+    box-shadow:
+      inset 0 0 0 6px var(--dp-surface), inset 0 0 0 7px var(--dp-text),
+      inset 0 0 0 9px var(--dp-gold), inset 0 0 0 10px var(--dp-text), var(--dp-shadow-sm);
+  }
+  main.dp-container::before { inset: 13px; -webkit-mask-size: 30px 30px; mask-size: 30px 30px; }
+}
+
+.dp-breadcrumb { text-transform: none; letter-spacing: 0; margin: 0 0 1.1rem; color: var(--dp-muted); font-size: .95rem; text-align: center; }
+.dp-breadcrumb a { color: var(--dp-harakat); }
+.dp-breadcrumb a:hover { color: var(--dp-accent); }
+
+/* ---------------------------------------------------------------------
+   Sarlawḥ — the illuminated headpiece: a lapis field covered in a gold
+   interlace, holding the title in a parchment cartouche with lobed finials.
+   --------------------------------------------------------------------- */
+.dp-hero {
+  isolation: isolate; overflow: visible;
+  margin: .4rem 0 2.6rem; padding: 2.4rem clamp(1rem, 4vw, 3rem) 2rem;
+  text-align: center;
+  border: 0; border-radius: 0;
+  background: var(--ms-lapis);
+  box-shadow:
+    0 0 0 2px var(--dp-gold-2),
+    0 0 0 5px var(--dp-surface),
+    0 0 0 6px var(--dp-gold),
+    var(--dp-shadow-sm);
+}
+.dp-hero::before {
+  /* gold interlace over the whole field */
+  content: ""; position: absolute; inset: 0; height: auto; z-index: -1;
+  background: var(--dp-gold);
+  opacity: .5;
+  -webkit-mask: url(./ornaments/interlace.svg) center / 34px 34px repeat;
+          mask: url(./ornaments/interlace.svg) center / 34px 34px repeat;
+}
+.dp-hero::after {
+  /* a darker inner vignette so the cartouche sits in a pool of lapis */
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 0;
+  background: radial-gradient(ellipse at center, var(--ms-lapis) 30%, transparent 80%);
+}
+.dp-hero__eyebrow { display: none; }
+.dp-hero h1, [data-theme="light"] .dp-hero h1 {
+  position: relative; display: inline-block; max-width: min(100%, 22em);
+  margin: 0 0 1.1rem; padding: .55rem 1.6em .7rem;
+  font-family: var(--font-display); font-weight: 700; line-height: 1.45;
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  color: var(--dp-text);
+  background: var(--dp-surface);
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 2px var(--dp-gold),
+    0 0 0 5px var(--ms-lapis),
+    0 0 0 6px var(--dp-gold-2);
+}
+.dp-hero h1::before, .dp-hero h1::after {
+  /* the cartouche's lobed finials */
+  content: ""; position: absolute; top: 50%; width: 30px; height: 48px; translate: 0 -50%;
+  background: var(--dp-gold-2);
+  -webkit-mask: url(./ornaments/finial.svg) center / contain no-repeat;
+          mask: url(./ornaments/finial.svg) center / contain no-repeat;
+}
+.dp-hero h1::before { inset-inline-start: 100%; margin-inline-start: 6px; }
+.dp-hero h1::after  { inset-inline-end: 100%; margin-inline-end: 6px; transform: scaleX(-1); }
+[dir="ltr"] .dp-hero h1::before { transform: scaleX(-1); }
+[dir="ltr"] .dp-hero h1::after  { transform: none; }
+@media (max-width: 640px) {
+  .dp-hero h1 { border-radius: 28px; padding: .5rem 1.1em .6rem; }
+  .dp-hero h1::before, .dp-hero h1::after { display: none; }
+}
+.dp-hero__lede {
+  max-width: 62ch; margin: 0 auto; color: var(--ms-on-lapis);
+  font-size: 1.15rem; line-height: 1.95;
+}
+.dp-hero .dp-badges { justify-content: center; }
+.dp-hero .dp-badge, .dp-hero .dp-badge--muted {
+  color: var(--ms-on-lapis); border-color: color-mix(in oklab, var(--dp-gold-2) 70%, transparent);
+  background: color-mix(in oklab, var(--ms-lapis) 70%, black); border-radius: 2px;
+}
+.dp-hero .dp-kicker { color: var(--ms-on-lapis); }
+
+/* the knowledge proverb, written in a gold-ruled band under the home title */
+.ms-proverb {
+  /* a shrink-wrapped block: its own line under the cartouche, still centred */
+  display: table; margin: .2rem auto 1.1rem; padding: .35rem 1.4rem;
+  font-family: var(--font-display); font-size: clamp(1.15rem, 2.4vw, 1.5rem); line-height: 1.8;
+  color: var(--dp-gold-2);
+  border-block: 1px solid color-mix(in oklab, var(--dp-gold-2) 60%, transparent);
+}
+.ms-proverb cite { display: block; font-style: normal; font-size: .82rem; color: color-mix(in oklab, var(--ms-on-lapis) 75%, transparent); font-family: var(--font-sans); }
+
+/* ---------------------------------------------------------------------
+   Badges, buttons
+   --------------------------------------------------------------------- */
+.dp-badge { border-radius: 2px; background: transparent; font-weight: 700; font-size: .8rem; letter-spacing: 0; }
+.dp-btn {
+  border-radius: 3px; font-family: var(--font-sans); font-weight: 700;
+  background: var(--dp-surface); color: var(--dp-text);
+  border: 1px solid var(--dp-gold);
+  box-shadow: inset 0 0 0 2px var(--dp-surface), inset 0 0 0 3px color-mix(in oklab, var(--dp-gold) 45%, transparent);
+}
+.dp-btn:hover, [data-theme="light"] .dp-btn:hover { transform: none; color: var(--dp-harakat); background: var(--dp-surface-2); }
+.dp-btn--primary, [data-theme="light"] .dp-btn--primary {
+  background: var(--ms-lapis); color: var(--ms-on-lapis); border-color: var(--dp-gold-2);
+  box-shadow: inset 0 0 0 2px var(--ms-lapis), inset 0 0 0 3px color-mix(in oklab, var(--dp-gold-2) 60%, transparent);
+}
+.dp-btn--primary:hover, [data-theme="light"] .dp-btn--primary:hover {
+  background: var(--ms-lapis-2); color: var(--dp-gold-2);
+  box-shadow: inset 0 0 0 2px var(--ms-lapis-2), inset 0 0 0 3px var(--dp-gold-2);
+}
+.dp-btn--ghost { background: transparent; box-shadow: none; }
+.dp-btn[aria-pressed="true"] { background: var(--dp-gold); color: var(--dp-surface); border-color: var(--dp-gold); }
+
+/* ---------------------------------------------------------------------
+   The reading column
+   --------------------------------------------------------------------- */
+.dp-prose { font-family: var(--font-naskh); font-size: 1.26rem; line-height: 2.05; color: var(--dp-text); }
+[dir="rtl"] .dp-prose { line-height: 2.05; }
+html[data-lang="en"] .dp-prose { font-size: 1.14rem; }
+html[data-lang="en"] [data-lang-block="en"] { line-height: 1.8; }
+.dp-prose p { margin: 1.1rem 0; }
+.dp-prose strong { color: var(--dp-harakat); font-weight: 700; }
+.dp-prose a { color: var(--dp-accent); text-decoration-color: color-mix(in oklab, var(--dp-accent) 45%, transparent); text-underline-offset: 4px; }
+
+/* section openers: a gold verse-rosette before a red-ink heading */
+.dp-prose h2 {
+  position: relative;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.85rem; line-height: 1.6;
+  color: var(--dp-harakat);
+  margin: 3.2rem 0 1rem; padding: 0 0 .5rem; padding-inline-start: 2.6rem;
+  border-bottom: 0;
+  background:
+    linear-gradient(90deg, transparent, color-mix(in oklab, var(--dp-gold) 70%, transparent) 15%, color-mix(in oklab, var(--dp-gold) 70%, transparent) 85%, transparent) bottom / 100% 1px no-repeat;
+}
+.dp-prose h2::after {
+  content: ""; position: absolute; inset-inline-start: 0; top: .5em; width: 1.75rem; height: 1.75rem;
+  background: var(--dp-gold);
+  -webkit-mask: url(./ornaments/rosette.svg) center / contain no-repeat;
+          mask: url(./ornaments/rosette.svg) center / contain no-repeat;
+}
+.dp-prose h3 { font-family: var(--font-display); font-size: 1.4rem; color: var(--dp-accent); margin: 2.2rem 0 .7rem; }
+.dp-prose h4 { font-family: var(--font-display); color: var(--dp-text); }
+.dp-prose :is(h2, h3, h4).dp-anchored::before { color: var(--dp-gold); }
+[data-lang="ar"] .dp-prose :is(h2).dp-anchored::before { inset-inline-start: -1.1em; }
+
+/* the old <hr> becomes an illuminated divider */
+.dp-prose hr {
+  border: 0; height: 24px; margin: 2.6rem auto; max-width: 260px;
+  background: var(--dp-gold);
+  -webkit-mask: url(./ornaments/divider.svg) center / contain no-repeat;
+          mask: url(./ornaments/divider.svg) center / contain no-repeat;
+}
+
+/* tables: framed with a double gold rule, a lapis head row in gold-cream */
+.dp-prose table {
+  /* shrink-wrap the frame to the table, capped at the measure (scrolls past it) */
+  width: max-content; max-width: 100%;
+  border-collapse: separate; border-spacing: 0;
+  border: 3px double var(--dp-gold);
+  background: color-mix(in oklab, var(--dp-surface) 92%, white 8%);
+  font-size: 1.02rem; line-height: 1.85;
+}
+[data-theme="light"] .dp-prose table { background: color-mix(in oklab, var(--dp-surface) 70%, white 30%); }
+.dp-prose th, .dp-prose td { border: 0; border-bottom: 1px solid var(--ms-rule); border-inline-start: 1px solid color-mix(in oklab, var(--ms-rule) 55%, transparent); padding: .65rem .85rem; }
+.dp-prose :is(th, td):first-child { border-inline-start: 0; }
+.dp-prose tr:last-child td { border-bottom: 0; }
+.dp-prose th { background: var(--ms-lapis); color: var(--ms-on-lapis); font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; border-bottom: 2px solid var(--dp-gold); }
+.dp-prose tr:nth-child(even) td, [data-theme="light"] .dp-prose tr:nth-child(even) td { background: color-mix(in oklab, var(--dp-gold) 6%, transparent); }
+.dp-prose td strong { color: var(--dp-text); }
+
+/* quotations and notes: a double-ruled panel, never a side bar */
+.dp-prose blockquote {
+  border: 3px double color-mix(in oklab, var(--dp-gold) 75%, transparent); border-radius: 0;
+  background: color-mix(in oklab, var(--dp-gold) 7%, transparent);
+  padding: .5rem 1.3rem; margin: 1.8rem 0; max-width: 68ch;
+}
+.dp-callout { border: 1px solid var(--dp-gold); border-radius: 2px; background: color-mix(in oklab, var(--dp-gold) 7%, transparent); box-shadow: none; }
+
+.dp-prose code:not(pre code), [data-theme="light"] .dp-prose code:not(pre code) { color: var(--dp-text); background: var(--dp-surface-2); border-color: var(--dp-border); border-radius: 2px; }
+.dp-prose pre { border-radius: 2px; border-color: var(--dp-gold); }
+
+/* diagrams sit on the leaf, framed like a figure plate */
+.dp-mermaid { border: 1px solid color-mix(in oklab, var(--dp-gold) 60%, transparent) !important; background: transparent !important; border-radius: 0; }
+.dp-mermaid pre.mermaid { border: 0 !important; background: transparent !important; }
+
+/* highlights in pigment colours rather than neon */
+.dp-hl--yellow { --hl: 212, 170, 85; }
+.dp-hl--green  { --hl: 110, 150, 80; }
+.dp-hl--pink   { --hl: 200, 100, 90; }
+.dp-hl--blue   { --hl: 90, 120, 200; }
+
+/* ---------------------------------------------------------------------
+   Margin apparatus — progress, mark-learned and the contents list
+   --------------------------------------------------------------------- */
+.dp-toc-title { font-family: var(--font-display); font-size: 1.05rem; letter-spacing: 0; text-transform: none; color: var(--dp-harakat); font-weight: 700; }
+.dp-toc { border-inline-start: 1px solid var(--ms-rule); }
+.dp-toc a { color: var(--dp-muted); font-size: .98rem; border-inline-start: 0; padding: .35rem .9rem; position: relative; }
+.dp-toc a:hover { color: var(--dp-text); }
+.dp-toc a.is-active { color: var(--dp-text); font-weight: 700; }
+.dp-toc a.is-active::before {
+  content: ""; position: absolute; inset-inline-start: -.42rem; top: .78em; width: .8rem; height: .8rem;
+  background: var(--dp-gold);
+  -webkit-mask: url(./ornaments/rosette.svg) center / contain no-repeat;
+          mask: url(./ornaments/rosette.svg) center / contain no-repeat;
+}
+
+/* ---------------------------------------------------------------------
+   Panels — cards, chapters, resume, progress, quiz, pager
+   One family: a leaf panel ruled with a thin gold frame inside a hairline.
+   --------------------------------------------------------------------- */
+.dp-card, .dp-topic, .dp-overall, .dp-resume, .dp-feature, .dp-quiz, .dp-pager a, .dp-tree, .dp-toplike, .dp-cmdk__panel {
+  border-radius: 2px;
+  border: 1px solid var(--ms-rule);
+  background: color-mix(in oklab, var(--dp-surface) 88%, var(--dp-bg));
+  box-shadow: inset 0 0 0 3px var(--dp-surface), inset 0 0 0 4px color-mix(in oklab, var(--dp-gold) 55%, transparent);
+}
+[data-theme="light"] :is(.dp-card, .dp-topic, .dp-overall, .dp-resume, .dp-feature, .dp-quiz, .dp-pager a, .dp-tree, .dp-toplike, .dp-cmdk__panel) {
+  background: color-mix(in oklab, var(--dp-surface) 75%, white 25%);
+  box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--dp-surface) 75%, white 25%), inset 0 0 0 4px color-mix(in oklab, var(--dp-gold) 55%, transparent);
+}
+.dp-topic::before { display: none; }
+.dp-card:hover, .dp-topic:not(.dp-topic--soon):hover, .dp-feature:hover, .dp-toplike:hover, .dp-pager a:hover,
+[data-theme="light"] .dp-card:hover, [data-theme="light"] .dp-topic:not(.dp-topic--soon):hover {
+  transform: none; color: var(--dp-text); border-color: var(--dp-gold);
+  box-shadow: inset 0 0 0 3px var(--dp-surface), inset 0 0 0 4px var(--dp-gold), var(--dp-shadow-sm);
+}
+.dp-card__num { color: var(--dp-harakat); font-size: .82rem; letter-spacing: 0; text-transform: none; font-weight: 700; }
+.dp-card__title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1.55; }
+.dp-card__intent { font-size: .98rem; line-height: 1.75; }
+.dp-card__foot { font-size: .85rem; }
+.dp-card__check { border-color: var(--dp-gold); border-radius: 50%; }
+.dp-card.is-learned { border-color: var(--dp-gold); }
+.dp-card.is-learned .dp-card__check { background: var(--dp-gold); border-color: var(--dp-gold); color: var(--dp-surface); }
+
+/* section heads on landings: a rubricated title over an illuminated divider */
+.dp-section-head { text-align: center; margin: 3.4rem 0 1.6rem; }
+.dp-section-head h2, h2.dp-section-head {
+  justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 1.85rem; color: var(--dp-harakat);
+  text-align: center;
+}
+h2.dp-section-head::after, .dp-section-head h2::after {
+  content: ""; display: block; width: 220px; height: 22px; margin: .4rem auto 0;
+  background: var(--dp-gold);
+  -webkit-mask: url(./ornaments/divider.svg) center / contain no-repeat;
+          mask: url(./ornaments/divider.svg) center / contain no-repeat;
+}
+.dp-section-head h2 { flex-direction: column; }
+.dp-section-head h2 .dp-badge { border: 0; font-size: inherit; padding: 0; color: var(--dp-harakat); }
+.dp-section-head h2 .dp-badge .dp-dot { display: none; }
+.dp-section-head p { max-width: 60ch; margin-inline: auto; }
+.dp-section-head .dp-progress { margin-inline: auto; }
+
+/* chapters (home tracks): a shamsa medallion in the track's pigment */
+.dp-topic { padding: 1.8rem 1.6rem 1.5rem; text-align: center; align-items: center; }
+.dp-topic__icon {
+  width: 58px; height: 58px; font-size: 0; background: var(--c, var(--dp-gold));
+  -webkit-mask: url(./ornaments/shamsa.svg) center / contain no-repeat;
+          mask: url(./ornaments/shamsa.svg) center / contain no-repeat;
+}
+.dp-topic h3 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1.5; margin: .3rem 0 0; }
+.dp-topic p { font-size: 1rem; line-height: 1.8; }
+.dp-topic__stat { text-transform: none; letter-spacing: 0; font-size: .85rem; }
+.dp-topic__go { color: var(--dp-harakat); }
+
+.dp-feature { text-align: center; }
+.dp-feature__icon {
+  width: 34px; height: 34px; margin: 0 auto; font-size: 0; background: var(--dp-gold);
+  -webkit-mask: url(./ornaments/rosette.svg) center / contain no-repeat;
+          mask: url(./ornaments/rosette.svg) center / contain no-repeat;
+}
+.dp-feature h3 { font-family: var(--font-display); font-size: 1.25rem; }
+
+.dp-resume__kicker { color: var(--dp-harakat); text-transform: none; letter-spacing: 0; font-size: .92rem; }
+.dp-resume__title { font-family: var(--font-display); font-size: 1.45rem; }
+.dp-overall__top strong { font-family: var(--font-display); font-size: 1.2rem; }
+
+/* progress: a ruled line filled with gold */
+.dp-progress__track { height: 6px; border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--ms-rule); }
+.dp-progress__fill { border-radius: 0; background: var(--dp-gold); }
+.dp-progress__fill::after { display: none; }
+
+/* skill map */
+.dp-tree__tier::before { border-color: var(--dp-gold); background: var(--dp-surface); border-radius: 0; rotate: 45deg; }
+.dp-tree__tier.is-done::before { background: var(--dp-gold); border-color: var(--dp-gold); }
+.dp-tree__tiers::before { background: linear-gradient(var(--ms-rule) 70%, transparent); }
+.dp-tree__node { border-radius: 2px; background: transparent; border-color: var(--ms-rule); font-size: .9rem; }
+.dp-tree__node:hover { transform: none; border-color: var(--dp-gold); color: var(--dp-harakat); }
+.dp-tree__node.is-learned { border-color: var(--dp-gold); background: color-mix(in oklab, var(--dp-gold) 14%, transparent); }
+.dp-tree__node.is-learned .dp-tree__dot { background: var(--dp-gold); }
+.dp-tree__node.is-next { border-color: var(--dp-harakat); animation: none; }
+.dp-tree__node.is-next .dp-tree__dot { background: var(--dp-harakat); }
+.dp-tree__title { font-family: var(--font-display); font-size: 1.35rem; }
+.dp-tree__tier-label { text-transform: none; letter-spacing: 0; font-size: .88rem; color: var(--dp-harakat); }
+
+/* quiz: the options stay a ruled list; a chosen answer is struck in ink */
+.dp-quiz { padding: 1.8rem 1.9rem; }
+.dp-quiz__head h2 { padding-inline-start: 2.6rem; background: none; }
+.dp-q { border-bottom: 1px solid var(--ms-rule); }
+.dp-q__prompt { font-family: var(--font-display); font-size: 1.2rem; }
+.dp-opt {
+  border-radius: 2px; font-family: var(--font-naskh); font-size: 1.08rem; line-height: 1.8;
+  background: transparent; border: 1px solid var(--ms-rule);
+}
+.dp-opt:hover:not(:disabled) { border-color: var(--dp-gold); background: color-mix(in oklab, var(--dp-gold) 8%, transparent); }
+.dp-opt.is-correct { border-color: #5f8a3c; background: color-mix(in oklab, #5f8a3c 16%, transparent); }
+.dp-opt.is-wrong { border-color: var(--dp-harakat); background: color-mix(in oklab, var(--dp-harakat) 12%, transparent); text-decoration: line-through; text-decoration-color: var(--dp-harakat); }
+.dp-q__explain { font-size: 1rem; line-height: 1.85; }
+
+/* pager: catchwords at the foot of the folio */
+.dp-pager a { padding: 1.1rem 1.3rem; }
+.dp-pager small { color: var(--dp-harakat); font-size: .9rem; }
+.dp-pager strong { font-family: var(--font-display); font-size: 1.15rem; }
+
+/* ⌘K palette: a leaf laid over the folio */
+.dp-cmdk__backdrop { background: rgba(30,18,8,.55); backdrop-filter: none; }
+.dp-cmdk__panel { border: 1px solid var(--dp-gold); }
+.dp-cmdk__input { font-family: var(--font-sans); font-size: 1.15rem; border-bottom-color: var(--ms-rule); }
+.dp-cmdk__item { border-radius: 2px; }
+.dp-cmdk__item.is-active { background: color-mix(in oklab, var(--dp-gold) 14%, transparent); }
+.dp-cmdk__chip { border-radius: 2px; }
+.dp-cmdk__chip.is-on { background: var(--ms-lapis); border-color: var(--ms-lapis); color: var(--ms-on-lapis); }
+
+/* the contribution notice: a rubric line, not a glowing banner */
+.dp-notice { background: color-mix(in oklab, var(--dp-gold) 12%, var(--dp-bg)); border-bottom: 1px solid var(--dp-gold); margin-top: 14px; }
+.dp-notice__text strong { color: var(--dp-harakat); }
+[data-theme="light"] .dp-notice__text strong { color: #7e2213; } /* 5.4:1 on the notice band */
+.dp-notice__spark { border-radius: 2px; background: var(--dp-gold); box-shadow: none; color: var(--dp-surface); }
+.dp-notice__cta { border-radius: 2px; background: var(--ms-lapis); color: var(--ms-on-lapis); }
+
+/* footer: the colophon */
+.dp-footer { border-top: 0; margin-top: 2rem; padding: 2.2rem 0 2.6rem; text-align: center; color: var(--dp-muted); }
+.dp-footer::before {
+  content: ""; display: block; width: 240px; height: 24px; margin: 0 auto 1.2rem;
+  background: var(--dp-gold);
+  -webkit-mask: url(./ornaments/divider.svg) center / contain no-repeat;
+          mask: url(./ornaments/divider.svg) center / contain no-repeat;
+}
+.dp-footer__inner { justify-content: center; gap: .4rem 2rem; }
+
+/* one authored moment: the folio settles onto the desk on first paint */
+@media (prefers-reduced-motion: no-preference) {
+  main.dp-container { animation: ms-settle .7s cubic-bezier(.16, 1, .3, 1) both; }
+  @keyframes ms-settle { from { opacity: 0; translate: 0 10px; filter: blur(2px); } to { opacity: 1; translate: none; filter: none; } }
+}

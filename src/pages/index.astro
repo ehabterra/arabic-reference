@@ -32,20 +32,18 @@ const resumeManifest = trackList.map((t) => ({
     .map((e) => ({ id: e.id, title: e.data.title, ...(e.data.quiz?.length ? { q: 1 } : {}) })),
 }));
 
-const trackIcons: Record<string, string> = {
-  qiraa: '📖',
-  nahw: '✍️',
-  sarf: '⚖️',
-  balagha: '🌸',
-  tajwid: '🗣️',
-  khat: '🖋️',
-  quranArabic: '📿',
-};
 ---
 <BaseLayout>
   <header class="dp-hero">
-    <p class="dp-hero__eyebrow" data-i18n="home.eyebrow">مرجع تفاعلي للغة العربية</p>
     <h1 data-i18n="home.h1">تعلم العربية</h1>
+    <p class="ms-proverb">
+      <span data-lang-block="ar">«العلمُ أوّلُه مُرُّ المذاقةِ، لكنّ آخرَه أحلى من العسل»</span>
+      <span data-lang-block="en">“Knowledge is bitter to the taste at first, but in the end sweeter than honey.”</span>
+      <cite>
+        <span data-lang-block="ar">نقشٌ على صحنٍ خزفيّ من خراسان، القرن الرابع الهجري</span>
+        <span data-lang-block="en">Inscribed on a 10th-century ceramic bowl from Khurasan</span>
+      </cite>
+    </p>
     <p class="dp-hero__lede">
       <span data-lang-block="ar">{SITE_DESC}</span>
       <span data-lang-block="en">{SITE_DESC_EN}</span>
@@ -100,7 +98,7 @@ const trackIcons: Record<string, string> = {
   <div class="dp-topics">
     {TRACKS.map((track) => (
       <a class="dp-topic" data-cat={track.categories[0]?.key} href={`/${track.route}/`}>
-        <div class="dp-topic__icon">{trackIcons[track.key] ?? '📚'}</div>
+        <span class="dp-topic__icon" aria-hidden="true"></span>
         <h3>
           <span data-lang-block="ar">{track.title}</span>
           <span data-lang-block="en">{track.title_en ?? track.title}</span>
@@ -128,7 +126,7 @@ const trackIcons: Record<string, string> = {
   <h2 class="dp-section-head" style="border:0;margin-top:2.8rem;" data-i18n="home.howItWorks">كيف يعمل المرجع</h2>
   <div class="dp-features">
     <div class="dp-feature">
-      <div class="dp-feature__icon">📊</div>
+      <span class="dp-feature__icon" aria-hidden="true"></span>
       <h3>
         <span data-lang-block="ar">مخططات توضيحية</span>
         <span data-lang-block="en" data-i18n="home.feature.diagrams.title">Visual diagrams</span>
@@ -139,7 +137,7 @@ const trackIcons: Record<string, string> = {
       </p>
     </div>
     <div class="dp-feature">
-      <div class="dp-feature__icon">📝</div>
+      <span class="dp-feature__icon" aria-hidden="true"></span>
       <h3>
         <span data-lang-block="ar">أمثلة تطبيقية</span>
         <span data-lang-block="en" data-i18n="home.feature.examples.title">Applied examples</span>
@@ -150,7 +148,7 @@ const trackIcons: Record<string, string> = {
       </p>
     </div>
     <div class="dp-feature">
-      <div class="dp-feature__icon">🧠</div>
+      <span class="dp-feature__icon" aria-hidden="true"></span>
       <h3>
         <span data-lang-block="ar">مصنوع للحفظ</span>
         <span data-lang-block="en" data-i18n="home.feature.memory.title">Made for retention</span>
@@ -161,7 +159,7 @@ const trackIcons: Record<string, string> = {
       </p>
     </div>
     <div class="dp-feature">
-      <div class="dp-feature__icon">📚</div>
+      <span class="dp-feature__icon" aria-hidden="true"></span>
       <h3>
         <span data-lang-block="ar">مصادر موثَّقة</span>
         <span data-lang-block="en" data-i18n="home.feature.sources.title">Cited sources</span>

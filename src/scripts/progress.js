@@ -380,7 +380,8 @@ function initTheme() {
   const root = document.documentElement;
   const btn = document.querySelector('[data-dp-theme]');
   const render = () => {
-    if (btn) btn.textContent = root.dataset.theme === 'light' ? '🌙' : '☀️';
+    // the button carries both icons; CSS shows the one for the other theme
+    if (btn) btn.setAttribute('aria-pressed', root.dataset.theme === 'light' ? 'false' : 'true');
   };
   btn?.addEventListener('click', () => {
     const light = root.dataset.theme !== 'light';
@@ -655,7 +656,11 @@ function initToc() {
     if (!heads.length) { if (wrap) wrap.style.display = 'none'; return; }
     if (wrap) wrap.style.display = '';
     heads.forEach((h) => {
-      const label = (h.textContent || '').trim();
+      // A chrome heading (e.g. the quiz's) carries both languages as sibling
+      // spans; label it with the active one only.
+      const copy = h.cloneNode(true);
+      copy.querySelectorAll(`[data-lang-block]:not([data-lang-block="${lang}"])`).forEach((n) => n.remove());
+      const label = (copy.textContent || '').trim();
       if (!label) return;
       if (!h.id) h.id = slugify(label);
       const li = document.createElement('li');
