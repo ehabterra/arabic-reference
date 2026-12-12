@@ -11,18 +11,18 @@ Scope: replacement visual world for the whole site (src/styles, layouts, compone
 Mode: read (lesson pages lead); home and track landings share the frame.
 Audience: native Arabic students, non-native learners, Qur'an-focused learners; phone short sessions, desktop long study, night reading.
 Must keep: AR/EN toggle + RTL/LTR flip, dark + light themes with toggle, full feature set.
-User feedback steering this: previous look "cluttered/busy", "Arabic readability", "dated/generic", "light mode weak"; then "more fancy, more old Arabic style", "Rich & ornate", "Aged paper & ink", sketches were "Too timid / plain".
+User feedback steering this: previous look "cluttered/busy", "Arabic readability", "dated/generic", "light mode weak"; then "more fancy, more old Arabic style". The ornate illuminated-manuscript build (lapis headpieces, gold interlace, leather night skin) was REJECTED as "old website style": "when I said old arabic I wanted to say like an old book style not like an old website style", "follow standard colors schema", "it can be modernized but the style like reading an ancient arabic book with modern interface … browsing a 3d old book with fashion fancy style".
 
 ## Direction contract
 
-THESIS: The site is an illuminated study manuscript: every page is a hand-ruled folio on aged paper, framed, headed and ornamented by an illuminator, with the lesson written calmly inside the frame. It refuses the flat modern course-platform page and the generic dark "tech" theme.
+THESIS: A modern reading app with one old object in it: the lesson is a physical old Arabic book lying open on the desk, and the reader pages through it. Everything around the book is plain, current interface.
 
-OWN-WORLD: Aged rag paper (warm, foxed, faintly stained) ruled with a jadwal of gold between thin red and lapis lines; illuminated sarlawḥ headpieces of gold arabesque interlace on lapis; red-ink rubrics for headings and key terms; gold verse rosettes and shamsa medallions as section and state markers; marginal ornaments; Naskh body ink in carbon black-brown. Night theme is the book's tooled leather binding: oxblood-brown leather with gold-tooled frames and parchment-coloured ink.
+OWN-WORLD: Interface in a standard neutral scheme (white / near-black surfaces, grey text levels, one deep printer's-red accent, standard green/red for right/wrong), modern sans. The book: aged cream paper with grain and darkened edges, a shadowed spine gutter, a visible stack of page edges, a leather hardcover with a gold tooled line behind it; inside, classic Arabic print typesetting — Amiri, a double-rule frame around the text block, centred title with a fleuron, red chapter headings, book-ruled tables. Dark theme is the same book read under a lamp (dark paper, light ink, neutral dark interface), not a costume.
 
-STORY: The reader opens a folio, sees at once where they are (track, category, lesson), reads a calm Naskh column, checks themselves on the quiz, and turns to the next folio; the manuscript dressing makes study feel like handling a precious book.
+STORY: Open the site, the book is on the desk; read a calm printed page; follow a link and the page turns over the spine in 3D to the next.
 
-FIRST VIEWPORT: Lesson: a gold-ruled folio frame fills the viewport; an illuminated sarlawḥ headpiece carries the lesson title in gold-outlined Naskh display with breadcrumb above as a rubric line; the intent sits under it; the calm column begins; the contents sit in the margin as a ruled list with medallion marks. Home: a full illuminated double-frame headpiece with the site name and the knowledge proverb in a cartouche, resume card as an ornamented cartouche, tracks as ruled chapter entries with medallions.
+FIRST VIEWPORT: Lesson: modern bar, then the open book: breadcrumb, centred title with fleuron, lede, meta line, first section begins; contents in the page margin. Home: the book's title page — name, fleuron, the knowledge proverb as an epigraph, then progress and the tracks as printed boxes.
 
-FORM: seed: none (pinned) — "make it more fancy and make it more old arabic style"; "Rich & ornate"; "Aged paper & ink"; sketches "Too timid / plain". Earlier rolls (seed:3cb1218cd7f7ccc2) re-rolled twice by the user.
+FORM: seed: none (pinned by the user's words above). Rejected: illuminated-manuscript dressing (headpieces, interlace, medallions, gold-on-lapis). Earlier rolls (seed:3cb1218cd7f7ccc2) re-rolled twice by the user.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

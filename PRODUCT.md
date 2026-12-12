@@ -36,7 +36,7 @@ Self-study. Learners move track → category → lesson, read, use the ⌘K sear
 ## Brand Commitments
 
 - Name: «تعلم العربية» / "Learn Arabic".
-- The user asked for an "old Arabic style": the visual world should draw on the classical Arabic manuscript and calligraphic tradition.
+- The user asked for an "old Arabic book" feel with a modern interface: the reading area looks like a printed classical Arabic book you page through (3D page, paper, print typesetting), while the interface around it stays modern with a standard neutral colour scheme. Not a manuscript facsimile, not an "old website" look.
 
 ## Evidence on Hand
 

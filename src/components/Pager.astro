@@ -9,6 +9,10 @@ const all = (await getCollection(collection)).sort((a, b) => a.data.order - b.da
 const idx = all.findIndex((p) => p.id === slug);
 const prev = idx > 0 ? all[idx - 1] : null;
 const next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
+// the folio: this lesson's position in its track, set like a page number
+// between the two catchwords (Arabic-Indic digits in Arabic, Western in English)
+const folio = idx >= 0 ? idx + 1 : null;
+const folioAr = folio ? new Intl.NumberFormat('ar-EG', { useGrouping: false }).format(folio) : '';
 ---
 <nav class="dp-pager" aria-label="تنقّل الأقسام">
   {prev ? (
@@ -23,6 +27,12 @@ const next = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : null;
       </strong>
     </a>
   ) : <span></span>}
+  {folio && (
+    <span class="bk-folio" aria-hidden="true">
+      <span data-lang-block="ar">{folioAr}</span>
+      <span data-lang-block="en">{folio}</span>
+    </span>
+  )}
   {next ? (
     <a class="next" href={`${base}/${next.id}/`}>
       <small>

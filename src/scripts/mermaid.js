@@ -15,31 +15,41 @@ async function renderMermaid() {
   const light = document.documentElement.dataset.theme === 'light';
   mermaid.initialize({
     startOnLoad: false,
-    theme: light ? 'base' : 'dark',
+    // `base` in both themes so the themeVariables below are honoured as given
+    // (the stock `dark` theme derives its own node fills and ignores them)
+    theme: 'base',
     securityLevel: 'loose',
-    fontFamily: '"Noto Naskh Arabic", "Amiri", Georgia, serif',
+    // the page's own text face (--font-naskh), which is already loaded for the
+    // prose in both scripts — so labels are measured and drawn in the same font
+    fontFamily: '"Amiri", "Noto Naskh Arabic", Georgia, serif',
     themeVariables: light
       ? {
-          // the paper leaf: parchment boxes ruled in lapis, gold connectors
-          primaryColor: '#f7eed8',
-          primaryTextColor: '#2a1b0f',
-          primaryBorderColor: '#23408a',
-          lineColor: '#a27722',
-          secondaryColor: '#e9d9b6',
-          tertiaryColor: '#f2e6cb',
+          // printed on the page: paper-toned boxes ruled in sepia ink
+          // (values track --bk-paper / the paper tokens in book.css)
+          primaryColor: '#faf4e4',
+          primaryTextColor: '#231d15',
+          primaryBorderColor: '#8a7656',
+          lineColor: '#8a7656',
+          secondaryColor: '#ede3cb',
+          tertiaryColor: '#f5edda',
           fontSize: '15px',
         }
       : {
-          // the leather binding: dark leaf boxes ruled in gold
-          primaryColor: '#34231a',
-          primaryTextColor: '#ecdfc4',
-          primaryBorderColor: '#d4aa55',
-          lineColor: '#d4aa55',
-          secondaryColor: '#43301f',
-          tertiaryColor: '#2a1b12',
+          // the same page under a lamp
+          darkMode: true,
+          background: '#26221c',
+          primaryColor: '#322c23',
+          primaryTextColor: '#e8dfcd',
+          primaryBorderColor: '#9d8c6c',
+          lineColor: '#9d8c6c',
+          secondaryColor: '#3a342a',
+          tertiaryColor: '#26221c',
           fontSize: '15px',
         },
   });
+  // Mermaid sizes each box by measuring its label; measure only once the web
+  // fonts are in, or the label is drawn wider than its box and gets clipped
+  try { await document.fonts.ready; } catch (e) {}
   await mermaid.run({ nodes });
 }
 
