@@ -13,20 +13,20 @@ sources:
   - book: "إعراب القرآن وبيانه (محيي الدين الدرويش)"
 related: []
 quiz:
-  - q: "في ﴿لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا﴾: ما إعراب «وُسْعَهَا»؟"
-    q_en: "In ﴿لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا﴾ (lā yukallifu Allāhu nafsan illā wusʿahā — 'God does not burden any soul beyond its capacity'): what is the grammatical case of wusʿahā?"
+  - q: "في ﴿فَسَجَدُوا إِلَّا إِبْلِيسَ﴾: ما إعراب «إِبْلِيسَ»؟"
+    q_en: "In ﴿فَسَجَدُوا إِلَّا إِبْلِيسَ﴾ (fa-sajadū illā Iblīsa — 'so they prostrated, except Iblīs'): what is the grammatical case of Iblīsa?"
     options:
       - text: "مستثنى منصوب بالفتحة، والاستثناء تام مثبت"
         text_en: "Excepted noun (mustathnā) in the accusative with fatḥa; the exception is complete affirmative (tām muthbat)"
         correct: true
-      - text: "بدل من «نفسًا» مجرور"
-        text_en: "A substitute (badal) for nafsan, in the genitive"
+      - text: "بدل من الواو في «سجدوا» مرفوع"
+        text_en: "A substitute (badal) for the wāw in sajadū, in the nominative"
         correct: false
       - text: "مستثنى مجزوم"
         text_en: "Excepted noun in the jussive"
         correct: false
-    explain: "الجملة استثناء تام مثبت: المستثنى منه «نفسًا» مذكور، والكلام مثبت (لا نفي فيه)؛ فيجب نصب المستثنى بـ«إلا»، وعلامة نصبه الفتحة."
-    explain_en: "The sentence is a complete affirmative exception (istiṯhnāʾ tām muthbat): the antecedent (nafsan, 'a soul') is stated and the sentence is positive — so the excepted noun wusʿahā is obligatorily in the accusative (manṣūb), marked by fatḥa."
+    explain: "الجملة استثناء تام مثبت: المستثنى منه (واو الجماعة في «سجدوا»، أي الملائكة) مذكور، والكلام مثبت لا نفي فيه؛ فيجب نصب المستثنى بـ«إلا»، وعلامة نصبه الفتحة."
+    explain_en: "The sentence is a complete affirmative exception (istiṯhnāʾ tām muthbat): the antecedent (the wāw in sajadū, i.e. the angels) is stated and the sentence is positive — so the excepted noun Iblīsa is obligatorily in the accusative (manṣūb), marked by fatḥa."
   - q: "ما حرف القسم في ﴿وَالضُّحَى﴾؟"
     q_en: "What is the oath particle in ﴿وَالضُّحَى﴾ (wa-l-ḍuḥā — 'By the morning brightness')?"
     options:
@@ -39,8 +39,8 @@ quiz:
       - text: "لا حرف قسم، بل الواو عاطفة"
         text_en: "There is no oath particle — the wāw is a conjunction"
         correct: false
-    explain: "الواو هنا حرف قسم يجرّ ما بعده؛ و«الضُّحَى» مجرور بالواو، وجواب القسم محذوف دلَّ عليه السياق، وهو أسلوب شائع في السور المكية القصيرة."
-    explain_en: "The wāw here is an oath particle that governs the genitive; al-Ḍuḥā is genitive after it. The oath response is omitted — implied by context — a common feature of the short Meccan surahs."
+    explain: "الواو هنا حرف قسم يجرّ ما بعده؛ و«الضُّحَى» مجرور بالواو، وجواب القسم قوله تعالى: ﴿مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ﴾."
+    explain_en: "The wāw here is an oath particle that governs the genitive; al-Ḍuḥā is genitive after it. The oath response is ﴿مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ﴾ (mā waddaʿaka rabbuka wa-mā qalā — 'Your Lord has not forsaken you, nor is He displeased')."
   - q: "ما صيغتا التعجب القياسيتان في العربية؟"
     q_en: "What are the two standard exclamation patterns in Arabic?"
     options:
@@ -112,7 +112,7 @@ import Mermaid from '../../components/Mermaid.astro';
 
 | النوع | تعريفه | إعراب المستثنى | مثال |
 |---|---|---|---|
-| **تام مثبت** | الكلام مثبت، والمستثنى منه مذكور | **منصوب وجوبًا** | ﴿لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا﴾ |
+| **تام مثبت** | الكلام مثبت، والمستثنى منه مذكور | **منصوب وجوبًا** | ﴿فَسَجَدُوا إِلَّا إِبْلِيسَ﴾ |
 | **تام منفي** | الكلام منفي، والمستثنى منه مذكور | **يجوز النصب أو البدلية** | ما جاء القومُ إلا زيدًا / إلا زيدٌ |
 | **ناقص منفي** | الكلام منفي، والمستثنى منه غير مذكور | **إعراب حسب موقعه** | ما جاءَ إلا زيدٌ (زيدٌ فاعل) |
 
@@ -123,7 +123,7 @@ import Mermaid from '../../components/Mermaid.astro';
 ← نصب أو بدلية"]
   IS --> NK["ناقص منفي
 ← إعراب حسب الموقع"]
-  TP --> EX1["نفساً إلا وُسعَها"]
+  TP --> EX1["فسجدوا إلا إبليسَ"]
   TN --> EX2["ما قام القوم إلا زيداً"]
   NK --> EX3["ما قام إلا زيدٌ"]`} />
 
@@ -161,12 +161,12 @@ import Mermaid from '../../components/Mermaid.astro';
 ### حروف القسم في القرآن
 
 - **الواو**: الأشيع — ﴿وَالْفَجْرِ﴾، ﴿وَالشَّمْسِ﴾، ﴿وَالضُّحَى﴾
-- **الباء**: يتعلق بها جار ومجرور — ﴿فَوَرَبِّكَ لَنَسْأَلَنَّهُمْ﴾ (الحجر: 92)
+- **الباء**: أصل حروف القسم — ﴿فَبِعِزَّتِكَ لَأُغْوِيَنَّهُمْ أَجْمَعِينَ﴾ (ص: 82)
 - **التاء**: مختصة بالجلالة — ﴿وَتَاللَّهِ لَأَكِيدَنَّ أَصْنَامَكُمْ﴾ (الأنبياء: 57)
 
 ### جواب القسم
 
-- إن كان مثبتًا: اقترن باللام + «قد» أو اللام + سين/سوف، نحو: «لَقَد أَرسَلنا»
+- إن كان مثبتًا: اقترن باللام + «قد» مع الماضي، نحو: «لَقَد أَرسَلنا»، أو باللام + نون التوكيد مع المضارع، نحو: «لَأَكِيدَنَّ»
 - إن كان منفيًا: اقترن بـ«ما» أو «لا» أو «إن» النافية (وقد تُحذف اللام)
 - قد يُحذف الجواب إذا دلَّ عليه السياق
 
@@ -174,9 +174,9 @@ import Mermaid from '../../components/Mermaid.astro';
 
 ## من القرآن
 
-> ﴿لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا﴾ (البقرة: 286)
+> ﴿فَسَجَدُوا إِلَّا إِبْلِيسَ﴾ (البقرة: 34)
 
-استثناء تام مثبت؛ «وُسعَها»: مستثنى منصوب بالفتحة.
+استثناء تام مثبت؛ «إبليسَ»: مستثنى منصوب بالفتحة.
 
 > ﴿أَسْمِعْ بِهِمْ وَأَبْصِرْ﴾ (مريم: 38)
 
@@ -208,7 +208,7 @@ import Mermaid from '../../components/Mermaid.astro';
 
 **1. حدِّد نوع الاستثناء وأعرِب المستثنى:**
 
-- ﴿مَا مِنكُم مِّنْ أَحَدٍ عَنْهُ حَاجِزِينَ﴾ (الحاقة: 47) — (ليست استثناءً، للتأمل)
+- ﴿فَمَا مِنكُم مِّنْ أَحَدٍ عَنْهُ حَاجِزِينَ﴾ (الحاقة: 47) — (ليست استثناءً، للتأمل)
 - ﴿فَشَرِبُوا مِنْهُ إِلَّا قَلِيلًا مِّنْهُمْ﴾ (البقرة: 249)
   - النوع: ........ — إعراب «قليلًا»: ........
 
@@ -253,7 +253,7 @@ By the end of this lesson you will be able to:
 
 | Type | Definition | Case of excepted noun | Example |
 |---|---|---|---|
-| **Complete affirmative** | positive sentence, antecedent stated | **accusative — obligatory** | ﴿لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا﴾ |
+| **Complete affirmative** | positive sentence, antecedent stated | **accusative — obligatory** | ﴿فَسَجَدُوا إِلَّا إِبْلِيسَ﴾ |
 | **Complete negative** | negative sentence, antecedent stated | **accusative OR substitute** | *mā jāʾa al-qawmu illā Zaydan / Zaydun* |
 | **Incomplete negative** | negative sentence, no antecedent stated | **by grammatical position** | *mā jāʾa illā Zaydun* (subject) |
 
@@ -261,7 +261,7 @@ By the end of this lesson you will be able to:
   IS["Exception — إلا"] --> TP["Complete affirmative<br/>← obligatory accusative"]
   IS --> TN["Complete negative<br/>← accusative OR substitute"]
   IS --> NK["Incomplete negative<br/>← by grammatical position"]
-  TP --> EX1["نفساً إلا وُسعَها"]
+  TP --> EX1["فسجدوا إلا إبليسَ"]
   TN --> EX2["ما قام القوم إلا زيداً"]
   NK --> EX3["ما قام إلا زيدٌ"]`} />
 
@@ -301,12 +301,12 @@ The Qur'an often expresses wonder and rebuke through context rather than the two
 ### Oath particles in the Qur'an
 
 - **و (*wāw*)**: the most frequent — ﴿وَالْفَجْرِ﴾, ﴿وَالشَّمْسِ﴾, ﴿وَالضُّحَى﴾
-- **ب (*bāʾ*)**: prepositional — ﴿فَوَرَبِّكَ لَنَسْأَلَنَّهُمْ﴾ (al-Ḥijr: 92)
+- **ب (*bāʾ*)**: the original oath particle — ﴿فَبِعِزَّتِكَ لَأُغْوِيَنَّهُمْ أَجْمَعِينَ﴾ (Ṣād: 82)
 - **ت (*tāʾ*)**: exclusive to God's name — ﴿وَتَاللَّهِ لَأَكِيدَنَّ أَصْنَامَكُمْ﴾ (al-Anbiyāʾ: 57)
 
 ### Oath response
 
-- **Affirmative**: introduced by لام + قد, or لام + future particle: *la-qad arsalnā*
+- **Affirmative**: لام + قد with a past verb (*la-qad arsalnā*), or لام + emphatic *nūn* with an imperfect (*la-akīdanna*)
 - **Negative**: introduced by ما, لا, or negative إن
 - The response is sometimes omitted when the context makes it clear
 
@@ -314,9 +314,9 @@ The Qur'an often expresses wonder and rebuke through context rather than the two
 
 ## From the Qur'an
 
-> ﴿لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا﴾ (al-Baqara: 286)
+> ﴿فَسَجَدُوا إِلَّا إِبْلِيسَ﴾ (al-Baqara: 34)
 
-*lā yukallifu Allāhu nafsan illā wusʿahā* — "God does not burden any soul beyond its capacity." Complete affirmative exception; *wusʿahā* is the excepted noun, accusative (obligatory).
+*fa-sajadū illā Iblīsa* — "So they prostrated, except Iblīs." Complete affirmative exception; *Iblīsa* is the excepted noun, accusative (obligatory).
 
 > ﴿أَسْمِعْ بِهِمْ وَأَبْصِرْ﴾ (Maryam: 38)
 

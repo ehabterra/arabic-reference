@@ -92,13 +92,14 @@ import Mermaid from '../../components/Mermaid.astro';
 
 رأينا في الدرس السابق أن علامات الإعراب الأصلية هي الضمّة والفتحة والكسرة والسكون. غير أن بعض الأسماء والأفعال لا تقبل هذه العلامات على آخرها، فتنوب عنها علاماتٌ أخرى تُسمَّى **العلامات الفرعية**.
 
-العلامات الفرعية تُوجد في خمسة مواضع:
+العلامات الفرعية تُوجد في ستة مواضع:
 
 1. الأسماء الخمسة
 2. المثنى
 3. جمع المذكر السالم
 4. جمع المؤنث السالم (في النصب فقط)
-5. الأفعال الخمسة
+5. الممنوع من الصرف (في الجرّ)
+6. الأفعال الخمسة
 
 <Mermaid code={String.raw`flowchart TD
   A["علامات فرعية"] --> B["الأسماء الخمسة
@@ -107,6 +108,8 @@ import Mermaid from '../../components/Mermaid.astro';
 رفع:ا نصب/جرّ:ي"]
   A --> D["ج.م.سالم
 رفع:و نصب/جرّ:ي"]
+  A --> G["ج.مؤ.سالم
+نصب بكسرة"]
   A --> E["ممنوع من الصرف
 جرّ بفتحة"]
   A --> F["الأفعال الخمسة
@@ -246,7 +249,7 @@ import Mermaid from '../../components/Mermaid.astro';
 
 ## أخطاء شائعة
 
-- **الخطأ:** رفع «الطالبانِ» بالضمّة («الطالبونِ» خطأ). الصواب: المثنى يُرفع بالألف.
+- **الخطأ:** رفع المثنى بالضمّة («الطالبانُ» خطأ). الصواب: «الطالبانِ» — المثنى يُرفع بالألف.
 - **الخطأ:** نصب جمع المؤنث السالم بالفتحة («رأيتُ المعلماتَ» خطأ). الصواب: بالكسرة.
 - **الخطأ:** جرّ «أحمد» بالكسرة («مررتُ بأحمدٍ» خطأ). الصواب: بالفتحة بلا تنوين.
 - **الخطأ:** جزم «يكتبون» بالسكون («لم يكتبونْ» خطأ). الصواب: بحذف النون («لم يكتبوا»).
@@ -272,13 +275,14 @@ import Mermaid from '../../components/Mermaid.astro';
 
 The four **primary** case signs (ḍamma, fatḥa, kasra, sukūn) are the default. But certain word classes cannot carry them on their final letter, so **secondary markers** (العلامات الفرعية, *al-ʿalāmāt al-farʿiyya*) stand in instead.
 
-There are five such word classes:
+There are six such word classes:
 
 1. The Five Nouns (الأسماء الخمسة)
 2. The Dual (المثنى)
 3. Sound Masculine Plural (جمع المذكر السالم)
 4. Sound Feminine Plural (جمع المؤنث السالم) — secondary in accusative only
-5. The Five Verb Forms (الأفعال الخمسة)
+5. Diptotes (الممنوع من الصرف) — secondary in genitive only
+6. The Five Verb Forms (الأفعال الخمسة)
 
 <Mermaid code={String.raw`flowchart TD
   A["Secondary markers"] --> B["Five Nouns<br/>nom:و acc:ا gen:ي"]
@@ -319,7 +323,7 @@ Two of something, formed by adding **ـانِ** in the nominative or **ـيْن�
 
 ## 3. Sound Masculine Plural (جمع المذكر السالم)
 
-Males and rational beings, formed by adding **ـونَ** (nominative) or **ـينَ** (accusative/genitive), preserving the singular root intact.
+Rational males, formed by adding **ـونَ** (nominative) or **ـينَ** (accusative/genitive), preserving the singular root intact.
 
 | State | Marker | Example |
 |---|---|---|
@@ -378,7 +382,7 @@ Any imperfect verb attached to: **ألف الاثنين** (يكتبانِ), **و
 | Five Nouns (الأسماء الخمسة) | **و** (wāw) | **ا** (alif) | **ي** (yāʾ) |
 | Dual (مثنى) | **ا** (alif) | **ي** (yāʾ) | **ي** (yāʾ) |
 | Sound Masc. Pl. (ج.م.سالم) | **و** (wāw) | **ي** (yāʾ) | **ي** (yāʾ) |
-| Sound Fem. Pl. (ج.م.سالم) | Ḍamma | **Kasra** | Kasra |
+| Sound Fem. Pl. (ج.مؤ.سالم) | Ḍamma | **Kasra** | Kasra |
 | Diptote (ممنوع من الصرف) | Ḍamma | Fatḥa | **Fatḥa** |
 | Five Verb Forms (أفعال خمسة) | نون retained | نون dropped | نون dropped |
 

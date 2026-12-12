@@ -101,14 +101,14 @@ import Mermaid from '../../components/Mermaid.astro';
 
 | الركن | تعريفه | إعرابه |
 |---|---|---|
-| **الفعل** | كلمة تدلّ على حدث وزمن | مبني (لا يتغير شكله) |
+| **الفعل** | كلمة تدلّ على حدث وزمن | الماضي والأمر مبنيان، والمضارع مُعرَب |
 | **الفاعل** | من قام بالفعل | **مرفوع** دائماً |
 | **المفعول به** | من وقع عليه الفعل | **منصوب** دائماً |
 
 > **ملاحظة مهمة:** المفعول به اختياري؛ بعض الأفعال لا تحتاج إليه (الأفعال اللازمة)، وبعضها لا يكتمل معناه بدونه (الأفعال المتعدية). سيأتي تفصيل ذلك في المستوى الثاني.
 
 <Mermaid code={String.raw`flowchart LR
-  F["الجملة الفعلية"] --> V["الفعل (مبني)"]
+  F["الجملة الفعلية"] --> V["الفعل"]
   F --> S["الفاعل (مرفوع)"]
   F --> O["المفعول به (منصوب) — اختياري"]
   V --> V1["ماضٍ: خَلَقَ"]
@@ -171,15 +171,14 @@ A verbal sentence opens with a verb and is built from three elements:
 
 | Element | Arabic term | Definition | Case |
 |---|---|---|---|
-| **Verb** | الفعل (*al-fiʿl*) | expresses an action and a time | invariable (مبني) |
+| **Verb** | الفعل (*al-fiʿl*) | expresses an action and a time | past and command are invariable (مبني); the present is declinable (مُعرَب) |
 | **Doer** | الفاعل (*al-fāʿil*) | who performed the action | **nominative** (*marfūʿ*) always |
 | **Object** | المفعول به (*al-mafʿūl bihi*) | who or what received the action | **accusative** (*manṣūb*) always |
 
 > The object is optional: intransitive verbs (أفعال لازمة) need none; transitive verbs (أفعال متعدية) require one to complete the meaning.
 
 <Mermaid code={String.raw`flowchart LR
-  F["Verbal Sentence"] --> V["Verb — فعل
-(invariable)"]
+  F["Verbal Sentence"] --> V["Verb — فعل"]
   F --> S["Doer — فاعل
 (nominative)"]
   F --> O["Object — مفعول به

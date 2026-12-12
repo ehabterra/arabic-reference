@@ -13,20 +13,20 @@ sources:
   - book: "إعراب القرآن وبيانه (محيي الدين الدرويش)"
 related: []
 quiz:
-  - q: "ما أكثر كلمة ترد في القرآن الكريم؟"
-    q_en: "What is the most frequently occurring word in the Qur'an?"
+  - q: "ما أكثر اسم يرد في القرآن الكريم؟"
+    q_en: "What is the most frequently occurring noun in the Qur'an?"
     options:
       - text: "لفظ الجلالة «الله»"
         text_en: "The Divine Name Allāh (الله)"
         correct: true
-      - text: "الفعل «قال»"
-        text_en: "The verb qāla (قال, 'he said')"
+      - text: "كلمة «رَبّ»"
+        text_en: "The word rabb (رَبّ, 'Lord')"
         correct: false
-      - text: "حرف الجر «في»"
-        text_en: "The preposition fī (في, 'in')"
+      - text: "كلمة «يَوْم»"
+        text_en: "The word yawm (يَوْم, 'day')"
         correct: false
-    explain: "لفظ الجلالة «الله» هو أكثر الكلمات ورودًا في القرآن الكريم بفارق كبير، وهذا ينسجم مع أن القرآن كتاب توحيد في جوهره."
-    explain_en: "The Divine Name Allāh is by far the most frequent word in the Qur'an — a fitting reality for a book whose essence is monotheism (tawḥīd)."
+    explain: "لفظ الجلالة «الله» هو أكثر الأسماء ورودًا في القرآن الكريم (نحو 2700 مرة)، ولا يفوقه إلا بعض الحروف كـ«مِن»، وهذا ينسجم مع أن القرآن كتاب توحيد في جوهره."
+    explain_en: "The Divine Name Allāh is the most frequent noun in the Qur'an (about 2,700 occurrences) — only a few particles such as min occur more often — a fitting reality for a book whose essence is monotheism (tawḥīd)."
   - q: "ما جمع كلمة «يَوْم» في القرآن؟"
     q_en: "What is the plural of yawm (يَوْم, 'day') as used in the Qur'an?"
     options:
@@ -81,8 +81,8 @@ quiz:
       - text: "النبي أعلى مرتبةً من الرسول"
         text_en: "The nabī is of a higher rank than the rasūl"
         correct: false
-    explain: "في الاصطلاح: الرسول يُبعَث بشريعة جديدة، والنبي يدعو إلى شريعة من سبقه. وكل رسول نبي وليس كل نبي رسولاً. ولهذا يتكرر الجمع بين «النبيِّين والرسل» في القرآن."
-    explain_en: "In Islamic theological usage: a rasūl is sent with a new law; a nabī calls people to the law of a predecessor. Every rasūl is a nabī but not every nabī is a rasūl. This is why the Qur'an often pairs 'the prophets and the messengers' (al-nabiyyīn wa-l-rusul)."
+    explain: "في الاصطلاح: الرسول يُبعَث بشريعة جديدة، والنبي يدعو إلى شريعة من سبقه. وكل رسول نبي وليس كل نبي رسولاً. ولهذا فرَّق القرآن بينهما في قوله: ﴿وَمَا أَرْسَلْنَا مِن قَبْلِكَ مِن رَّسُولٍ وَلَا نَبِيٍّ﴾ (الحج: 52)."
+    explain_en: "In Islamic theological usage: a rasūl is sent with a new law; a nabī calls people to the law of a predecessor. Every rasūl is a nabī but not every nabī is a rasūl. This is why the Qur'an distinguishes them: ﴿وَمَا أَرْسَلْنَا مِن قَبْلِكَ مِن رَّسُولٍ وَلَا نَبِيٍّ﴾ (al-Ḥajj: 52 — 'We never sent before you any messenger or prophet')."
 ---
 
 import Mermaid from '../../components/Mermaid.astro';
@@ -114,7 +114,7 @@ import Mermaid from '../../components/Mermaid.astro';
 | **رَبّ** | ~970 | المالك المربِّي المتصرِّف | ﴿رَبِّ الْعَالَمِينَ﴾ |
 | **يَوْم** | ~475 | اليوم، يوم القيامة | ﴿يَوْمَ الدِّينِ﴾ |
 | **النَّاس** | ~240 | البشر عمومًا | ﴿يَا أَيُّهَا النَّاسُ﴾ |
-| **الَّذِين** | ~1430 | اسم الموصول للجمع | ﴿الَّذِينَ آمَنُوا﴾ |
+| **الَّذِين** | ~1080 | اسم الموصول للجمع | ﴿الَّذِينَ آمَنُوا﴾ |
 | **مَا** | كثير | ما (موصولية/نافية/استفهامية) | ﴿مَا فِي السَّمَاوَاتِ﴾ |
 | **هُمْ** | كثير | ضمير الغائبين | ﴿وَهُمْ فِيهَا﴾ |
 | **ذَلِكَ** | ~480 | اسم الإشارة للبعيد | ﴿ذَٰلِكَ الْكِتَابُ﴾ |
@@ -227,7 +227,7 @@ A relatively small set of Qur'anic words recurs at very high rates. A learner wh
 | **رَبّ** | ~970 | Lord — owner, nurturer, governor | ﴿رَبِّ الْعَالَمِينَ﴾ — *Lord of all worlds* |
 | **يَوْم** | ~475 | day; Day of Judgement | ﴿يَوْمَ الدِّينِ﴾ — *the Day of Judgement* |
 | **النَّاس** | ~240 | people, humankind | ﴿يَا أَيُّهَا النَّاسُ﴾ — *O people!* |
-| **الَّذِين** | ~1430 | those who (relative pronoun, plural) | ﴿الَّذِينَ آمَنُوا﴾ — *those who believed* |
+| **الَّذِين** | ~1080 | those who (relative pronoun, plural) | ﴿الَّذِينَ آمَنُوا﴾ — *those who believed* |
 | **ذَلِكَ** | ~480 | that (distant demonstrative) | ﴿ذَٰلِكَ الْكِتَابُ﴾ — *that Book* |
 | **أَهْل** | ~150 | people of, family of | ﴿أَهْلِ الْكِتَابِ﴾ — *People of the Scripture* |
 

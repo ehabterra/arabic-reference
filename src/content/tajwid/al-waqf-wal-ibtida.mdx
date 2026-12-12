@@ -6,8 +6,8 @@ kind: topic
 order: 21
 difficulty: "متوسط"
 status: ready
-intent: "التمييز بين الوقف والقطع والسكت، ومعرفة أنواع الوقف الاختياري الأربعة ورموزها في المصحف، وضبط مواضع السكت الستة عند حفص من طريق الشاطبية."
-intent_en: "Distinguishing between waqf (pause), qaṭʿ (full stop), and sakt (brief breathless silence), knowing the four types of optional pause (waqf ikhtiyārī) and their symbols in the muṣḥaf, and mastering the six positions of sakt as transmitted by Ḥafṣ via the Shāṭibiyya."
+intent: "التمييز بين الوقف والقطع والسكت، ومعرفة أنواع الوقف الاختياري الأربعة ورموزها في المصحف، وضبط مواضع السكت عند حفص من طريق الشاطبية."
+intent_en: "Distinguishing between waqf (pause), qaṭʿ (full stop), and sakt (brief breathless silence), knowing the four types of optional pause (waqf ikhtiyārī) and their symbols in the muṣḥaf, and mastering the positions of sakt as transmitted by Ḥafṣ via the Shāṭibiyya."
 sources:
   - book: "أحكام التجويد للمبتدئين — أحمد بن ممدوح الشرقاوي"
     pages: "94–99"
@@ -42,20 +42,20 @@ quiz:
         correct: false
     explain: "الوقف القبيح ما لم يتمَّ معه المعنى أو أوهم خلاف المقصود — ومنه الوقف على «اتخذ الله» قبل تمام الجملة؛ وهو لا يجوز اختياراً."
     explain_en: "Al-waqf al-qabīḥ is pausing where the meaning is incomplete or suggests the opposite of what is intended — such as stopping on «اتخذ الله» before the sentence is complete; this is not permitted when intentional."
-  - q: "كم عدد مواضع السكت المعتمدة لحفص من طريق الشاطبية؟"
-    q_en: "How many sakt positions are established for Ḥafṣ via the Shāṭibiyya path?"
+  - q: "كم عدد مواضع السكت الواجبة لحفص من طريق الشاطبية؟"
+    q_en: "How many obligatory sakt positions are there for Ḥafṣ via the Shāṭibiyya path?"
     options:
+      - text: "أربعة مواضع"
+        text_en: "Four positions"
+        correct: true
       - text: "ستة مواضع"
         text_en: "Six positions"
-        correct: true
-      - text: "ثلاثة مواضع"
-        text_en: "Three positions"
         correct: false
       - text: "عشرة مواضع"
         text_en: "Ten positions"
         correct: false
-    explain: "مواضع السكت لحفص من طريق الشاطبية ستة: «عِوَجاً» الكهف، «مَرقَدنا» يس، «مَن رَاق» القيامة، «بَل رَان» المطففين، «مَاليَه» الحاقة، وبين الأنفال والتوبة."
-    explain_en: "The sakt positions for Ḥafṣ via the Shāṭibiyya path are 6: «عِوَجاً» in Al-Kahf, «مَرقَدنا» in Yāsīn, «مَن رَاق» in Al-Qiyāma, «بَل رَان» in Al-Muṭaffifīn, «مَاليَه» in Al-Ḥāqqa, and between Sūrat al-Anfāl and al-Tawba."
+    explain: "السكت الواجب لحفص من طريق الشاطبية في أربعة مواضع: «عِوَجاً» الكهف، «مَرقَدنا» يس، «مَن رَاق» القيامة، «بَل رَان» المطففين. أما «مَاليَه» الحاقة ففيها السكت أو الإدغام، والسكت بين الأنفال والتوبة وجهٌ من ثلاثة أوجه (الوصل والسكت والوقف)."
+    explain_en: "Obligatory sakt for Ḥafṣ via the Shāṭibiyya path occurs in 4 positions: «عِوَجاً» in Al-Kahf, «مَرقَدنا» in Yāsīn, «مَن رَاق» in Al-Qiyāma, and «بَل رَان» in Al-Muṭaffifīn. «مَاليَه» in Al-Ḥāqqa allows sakt or idghām, and sakt between Sūrat al-Anfāl and al-Tawba is one of three permitted options (connecting, sakt, or pausing)."
   - q: "ما الرمز الدال على الوقف اللازم في المصحف؟"
     q_en: "What is the symbol for obligatory pause (waqf lāzim) in the Muṣḥaf?"
     options:
@@ -133,7 +133,7 @@ import Mermaid from '../../components/Mermaid.astro';
 
 | النوع | تعريفه | الرمز في المصحف |
 |---|---|---|
-| **التام (اللازم)** | تمَّ المعنى ولا تعلُّق بما بعده لفظاً ولا معنىً | م / قلى |
+| **التام** | تمَّ المعنى ولا تعلُّق بما بعده لفظاً ولا معنىً | قلى (و«م» للوقف اللازم حيث يوهم الوصلُ معنىً فاسداً) |
 | **الكافي** | تمَّ المعنى لفظاً وتعلَّق بما بعده معنىً | ج / صل |
 | **الحسن** | تمَّ في نفسه وتعلَّق بما بعده لفظاً ومعنىً | صلي |
 | **القبيح** | لم يتمَّ المعنى أو أوهم خلافه | لا |
@@ -185,7 +185,7 @@ import Mermaid from '../../components/Mermaid.astro';
 
 **السكت**: قطع الصوت دون تنفس بمقدار حركتين فقط — خاص بمواضع بعينها رواية ثابتة.
 
-**مواضعه الستة لحفص**:
+**مواضعه الواجبة لحفص (أربعة)**:
 
 | الرقم | الموضع | السورة |
 |---|---|---|
@@ -193,8 +193,13 @@ import Mermaid from '../../components/Mermaid.astro';
 | 2 | على ألف «مَرقَدنا» | يس |
 | 3 | على نون «وَقِيلَ مَن رَاقِ» | القيامة |
 | 4 | على لام «كَلَّا بَل رَانَ» | المطففين |
-| 5 | على هاء «مَاليَه» قبل «هَلَكَ» — أو الإدغام (وجهان) | الحاقة |
-| 6 | بين الأنفال والتوبة على «عَلِيمٌ» ثم البدء بـ«بَرَاءَةٌ» بلا بسملة | — |
+
+**مواضع يجوز فيها السكت مع غيره**:
+
+| الموضع | الأوجه | السورة |
+|---|---|---|
+| على هاء «مَاليَه» قبل «هَلَكَ» | السكت أو الإدغام (وجهان) | الحاقة |
+| بين الأنفال والتوبة على «عَلِيمٌ» ثم البدء بـ«بَرَاءَةٌ» بلا بسملة | الوصل أو السكت أو الوقف (ثلاثة أوجه) | — |
 
 ---
 
@@ -215,7 +220,7 @@ import Mermaid from '../../components/Mermaid.astro';
 
 - **الوقف على رأس الآية دون اعتبار المعنى**: رأس الآية ليس دليلاً تلقائياً على تمام المعنى — قد يكون الوقف فيه قبيحاً.
 - **الابتداء من منتصف الجملة**: قد يُحيل المعنى حتى لو كان الأداء الصوتي سليماً.
-- **إهمال السكت في مواضعه**: المواضع الستة رواية ثابتة عن حفص — تركها خروج عن الرواية.
+- **إهمال السكت في مواضعه**: المواضع الأربعة الواجبة رواية ثابتة عن حفص — تركها خروج عن الرواية.
 - **الوقف القبيح المُخلّ بالعقيدة**: كالوقف على «لا تقربوا الصلاة» بلا استئناف «وأنتم سكارى».
 - **الخلط بين الوقف والقطع**: القطع يستوجب استعاذة جديدة عند العودة، أما الوقف فلا.
 - **تطويل السكت أو تقصيره**: السكت حركتان بالضبط — لا أكثر ولا أقل.
@@ -224,7 +229,7 @@ import Mermaid from '../../components/Mermaid.astro';
 
 ## خلاصة
 
-> الوقف قطع مع تنفس بنية الاستئناف، والقطع إنهاء كلي، والسكت قطع دون تنفس. أنواع الوقف الاختياري أربعة: **التام** أحسنها، **الكافي** جيِّد، **الحسن** مقبول، **القبيح** مرفوض اختياراً. والسكت لحفص في ستة مواضع بعينها. والابتداء مشروط باستقلال المعنى — فمعرفة الوقف والابتداء حِفاظٌ على المعنى القرآني قبل أن يكون فناً أدائياً.
+> الوقف قطع مع تنفس بنية الاستئناف، والقطع إنهاء كلي، والسكت قطع دون تنفس. أنواع الوقف الاختياري أربعة: **التام** أحسنها، **الكافي** جيِّد، **الحسن** مقبول، **القبيح** مرفوض اختياراً. والسكت لحفص واجب في أربعة مواضع بعينها، وجائز في «ماليه» وبين الأنفال والتوبة. والابتداء مشروط باستقلال المعنى — فمعرفة الوقف والابتداء حِفاظٌ على المعنى القرآني قبل أن يكون فناً أدائياً.
 
 </div>
 
@@ -269,7 +274,7 @@ The pause chosen voluntarily by the reciter — this is the type discussed in de
 
 | Type | Definition | Muṣḥaf symbol |
 |---|---|---|
-| **التام (اللازم)** (*tāmm*) | Complete meaning; no grammatical or semantic connection to what follows | م / قلى |
+| **التام** (*tāmm*) | Complete meaning; no grammatical or semantic connection to what follows | قلى («م» marks the *lāzim* pause, where connecting would suggest a wrong meaning) |
 | **الكافي** (*kāfī*) | Complete meaning grammatically; semantic connection remains | ج / صل |
 | **الحسن** (*ḥasan*) | Meaningful in itself but grammatically connected to what follows | صلي |
 | **القبيح** (*qabīḥ*) | Meaning incomplete or misleading | لا |
@@ -317,7 +322,7 @@ The pause chosen voluntarily by the reciter — this is the type discussed in de
 
 **Al-sakt**: cutting the sound without breathing, for exactly 2 beats — at specific established positions only.
 
-**The 6 sakt positions for Ḥafṣ**:
+**The 4 obligatory sakt positions for Ḥafṣ**:
 
 | # | Position | Sūra |
 |---|---|---|
@@ -325,8 +330,13 @@ The pause chosen voluntarily by the reciter — this is the type discussed in de
 | 2 | On alif of «مَرقَدِنا» | Yāsīn |
 | 3 | On nūn of «وَقِيلَ مَن رَاق» | Al-Qiyāma |
 | 4 | On lām of «كَلَّا بَل رَانَ» | Al-Muṭaffifīn |
-| 5 | On hāʾ of «مَاليَه» before «هَلَكَ» — or assimilation (two options) | Al-Ḥāqqa |
-| 6 | Between Sūrat al-Anfāl and al-Tawba on «عَلِيمٌ» then begin «بَرَاءَةٌ» without *basmala* | — |
+
+**Positions where sakt is one permitted option**:
+
+| Position | Options | Sūra |
+|---|---|---|
+| On hāʾ of «مَاليَه» before «هَلَكَ» | Sakt or assimilation (two options) | Al-Ḥāqqa |
+| Between Sūrat al-Anfāl and al-Tawba on «عَلِيمٌ» then begin «بَرَاءَةٌ» without *basmala* | Connecting, sakt, or pausing (three options) | — |
 
 ---
 
@@ -347,7 +357,7 @@ The pause chosen voluntarily by the reciter — this is the type discussed in de
 
 - **Always pausing at the end of each āya**: end-of-āya is not automatic proof of complete meaning — the pause may still be qabīḥ.
 - **Resuming mid-sentence**: may corrupt meaning even if the phonetics are correct.
-- **Ignoring the prescribed sakt positions**: the 6 positions are an established transmission from Ḥafṣ — omitting them is a departure from the narration.
+- **Ignoring the prescribed sakt positions**: the 4 obligatory positions are an established transmission from Ḥafṣ — omitting them is a departure from the narration.
 - **A qabīḥ waqf that corrupts creed**: e.g. stopping on «لا تقربوا الصلاة» without continuing «وأنتم سكارى».
 - **Confusing waqf and qaṭʿ**: qaṭʿ requires a new *istiʿādha* when returning; waqf does not.
 - **Extending or shortening sakt**: the sakt is exactly 2 beats.
@@ -356,6 +366,6 @@ The pause chosen voluntarily by the reciter — this is the type discussed in de
 
 ## Summary
 
-> Waqf is stopping with a breath and intending to resume; qaṭʿ is complete cessation; sakt is stopping without breathing. Intentional waqf has four types: **tāmm** (best), **kāfī** (good), **ḥasan** (acceptable), **qabīḥ** (rejected when intentional). Sakt in Ḥafṣ's recitation occurs at 6 specific positions. Ibtidāʾ requires the resumed passage to stand alone in meaning — knowledge of waqf and ibtidāʾ is, before anything else, a safeguard for the meaning of the Qurʾan.
+> Waqf is stopping with a breath and intending to resume; qaṭʿ is complete cessation; sakt is stopping without breathing. Intentional waqf has four types: **tāmm** (best), **kāfī** (good), **ḥasan** (acceptable), **qabīḥ** (rejected when intentional). Sakt in Ḥafṣ's recitation is obligatory at 4 specific positions, and permitted at «ماليه» and between al-Anfāl and al-Tawba. Ibtidāʾ requires the resumed passage to stand alone in meaning — knowledge of waqf and ibtidāʾ is, before anything else, a safeguard for the meaning of the Qurʾan.
 
 </div>

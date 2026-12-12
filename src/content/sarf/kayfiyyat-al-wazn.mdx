@@ -54,8 +54,8 @@ quiz:
       - text: "فَاعَ"
         text_en: "**فَاعَ** (*fāʿa*)"
         correct: false
-    explain: "«صَامَ» أجوف واوي، أصله «صَوَمَ». نُقلت حركة الواو إلى الصاد فانقلبت الواو ألفاً. يُوزَن دائماً على الأصل قبل النقل، فوزنه: فَعَلَ."
-    explain_en: "**صَامَ** (*ṣāma*) is a hollow verb (wāw type); its underlying form is **صَوَمَ** (*ṣawama*). The vowel on the wāw was transferred to the preceding consonant, turning the wāw into an ālif. Weighing always follows the underlying form before the transfer — the pattern is **فَعَلَ** (*faʿala*)."
+    explain: "«صَامَ» أجوف واوي، أصله «صَوَمَ». تحرَّكت الواو وانفتح ما قبلها فقُلبت ألفاً (إعلال بالقلب). يُوزَن على الأصل قبل الإعلال، فوزنه: فَعَلَ."
+    explain_en: "**صَامَ** (*ṣāma*) is a hollow verb (wāw type); its underlying form is **صَوَمَ** (*ṣawama*). The wāw was vowelled and preceded by a *fatḥa*, so it turned into an ālif (*iʿlāl bil-qalb*, weakening by conversion). Weighing follows the underlying form before the weakening — the pattern is **فَعَلَ** (*faʿala*)."
   - q: "ما وزن «عِدْ» (فعل أمر من «وَعَدَ»)؟"
     q_en: "What is the pattern of **عِدْ** (*ʿid*, promise! — command from **وَعَدَ** *waʿada*)?"
     options:
@@ -68,13 +68,13 @@ quiz:
       - text: "وِعْدْ"
         text_en: "**وِعْدْ** (*wiʿd*) — including the wāw"
         correct: false
-    explain: "«عِدْ» أصله «وِعِدْ»؛ حُذفت الواو (فاء الكلمة) لالتقاء الساكنين. يُحذف في الميزان ما يقابل المحذوف، فيصير الوزن: عِلْ. ولا يُعوَّض عن الواو بشيء."
-    explain_en: "**عِدْ** (*ʿid*) has the underlying form **وِعِدْ** (*wiʿid*); the wāw (*fāʾ* of the word) was deleted because two sukūns clashed. In the scale the deleted letter's counterpart is likewise deleted — giving **عِلْ** (*ʿil*). There is no replacement for the deleted wāw."
+    explain: "«عِدْ» مأخوذ من المضارع «يَعِدُ» (أصله يَوْعِدُ)؛ حُذفت الواو (فاء الكلمة) لوقوعها بين ياء مفتوحة وكسرة، وبُني الأمر على المضارع المحذوف الفاء. يُحذف في الميزان ما يقابل المحذوف، فيصير الوزن: عِلْ. ولا يُعوَّض عن الواو بشيء."
+    explain_en: "**عِدْ** (*ʿid*) is built on the present **يَعِدُ** (*yaʿidu*, underlying يَوْعِدُ); the wāw (*fāʾ* of the word) was deleted there because it fell between an open yāʾ and a *kasra*, and the command is built on that wāw-less present. In the scale the deleted letter's counterpart is likewise deleted — giving **عِلْ** (*ʿil*). There is no replacement for the deleted wāw."
   - q: "ما القاعدة الجامعة للوزن الصرفي في جميع الحالات؟"
     q_en: "What is the universal master rule for morphological weighing in all cases?"
     options:
-      - text: "الوزن يجري دائماً على الأصل لا على الصورة الظاهرة"
-        text_en: "Weighing always follows the underlying (original) form, not the surface appearance"
+      - text: "الوزن يجري على الأصل لا على الصورة الظاهرة، إلا المحذوف فيُحذف مقابله"
+        text_en: "Weighing follows the underlying (original) form, not the surface appearance — except that a deleted letter is deleted from the scale too"
         correct: true
       - text: "الوزن يجري على اللفظ الظاهر دائماً"
         text_en: "Weighing always follows the surface (pronounced) form"
@@ -82,8 +82,8 @@ quiz:
       - text: "الحرف المحذوف يُعوَّض عنه في الميزان بحرف آخر"
         text_en: "A deleted letter is replaced in the scale by a different letter"
         correct: false
-    explain: "القاعدة الذهبية: الوزن الصرفي يجري على الأصل لا على الصورة الظاهرة. سواء أكان الحرف محذوفاً أم مدغماً أم معلاً بالنقل، فالمرجع دائماً هو الأصل."
-    explain_en: "The golden rule: morphological weighing always follows the underlying form, not the surface appearance. Whether a letter is deleted, merged by gemination, or weakened by vowel-transfer, the reference point is always the original form."
+    explain: "القاعدة الذهبية: الوزن الصرفي يجري على الأصل لا على الصورة الظاهرة؛ فالمدغم يُفَكّ، والمعلّ يُردّ إلى أصله. ويُستثنى المحذوف: يُحذف مقابله من الميزان (قُلْ ← فُلْ)."
+    explain_en: "The golden rule: morphological weighing follows the underlying form, not the surface appearance — a merged letter is un-merged and a weakened letter is restored to its origin. The exception is deletion: a deleted letter is deleted from the scale too (قُلْ → فُلْ)."
 ---
 
 import Mermaid from '../../components/Mermaid.astro';
@@ -96,7 +96,7 @@ import Mermaid from '../../components/Mermaid.astro';
 
 **القاعدة العامة الجامعة:**
 
-> الوزن يجري دائماً على **الأصل** لا على الصورة الظاهرة.
+> الوزن يجري على **الأصل** لا على الصورة الظاهرة — إلا المحذوف، فيُحذف مقابله من الميزان.
 
 ---
 
@@ -123,7 +123,7 @@ import Mermaid from '../../components/Mermaid.astro';
 | الكلمة الظاهرة | الأصل | المحذوف | الوزن |
 |---|---|---|---|
 | قُلْ | قُوْلْ | واو (عين الكلمة) | فُلْ |
-| عِدْ | وَعِدْ | واو (فاء الكلمة) | عِلْ |
+| عِدْ | اِوْعِدْ (من يَوْعِدُ) | واو (فاء الكلمة) | عِلْ |
 
 > **تنبيه:** المحذوف يُحذَف مقابله من الميزان، لا يُعوَّض عنه. وزن «قُلْ» = «فُلْ» وليس «فُعْل».
 
@@ -155,9 +155,11 @@ import Mermaid from '../../components/Mermaid.astro';
 
 | الكلمة الظاهرة | الأصل قبل النقل | الوزن |
 |---|---|---|
-| صَامَ | صَوَمَ (واو متحركة في الأصل) | فَعَلَ |
-| بَاعَ | بَيَعَ (ياء متحركة في الأصل) | فَعَلَ |
-| يَقُومُ | يَقْوُمُ (واو ساكنة في الأصل) | يَفْعُلُ |
+| يَقُولُ | يَقْوُلُ (القاف ساكنة والواو مضمومة في الأصل) | يَفْعُلُ |
+| يَبِيعُ | يَبْيِعُ (الباء ساكنة والياء مكسورة في الأصل) | يَفْعِلُ |
+| يَقُومُ | يَقْوُمُ (القاف ساكنة والواو مضمومة في الأصل) | يَفْعُلُ |
+
+> **تنبيه:** أما «صَامَ» (أصله صَوَمَ) و«بَاعَ» (أصله بَيَعَ) فإعلالهما **بالقلب** لا بالنقل: تحرَّكت الواو أو الياء وانفتح ما قبلها فقُلبت ألفاً. والوزن كذلك على الأصل: **فَعَلَ**.
 
 ---
 
@@ -176,7 +178,7 @@ import Mermaid from '../../components/Mermaid.astro';
 | حرف زائد | يُوزَن بلفظه | اسْتَغْفَرَ → اسْتَفْعَلَ |
 | حرف محذوف | يُحذَف مقابله من الميزان | قُلْ → فُلْ |
 | إدغام | يُفَكُّ للوزن | مَدَّ → فَعَلَ |
-| إعلال بالنقل | يُوزَن على الأصل قبل النقل | صَامَ → فَعَلَ |
+| إعلال بالنقل | يُوزَن على الأصل قبل النقل | يَقُولُ → يَفْعُلُ |
 | قلب مكاني | يُوزَن على الأصل قبل القلب | (نادر — بدليل) |
 
 <Mermaid code={String.raw`flowchart TD
@@ -197,7 +199,7 @@ import Mermaid from '../../components/Mermaid.astro';
 
 ## خلاصة القاعدة
 
-> الوزن الصرفي يجري دائماً على **الأصل** لا على الصورة الظاهرة. المحذوف يُحذَف مقابله، والمدغم يُفَكُّ، والمعل بالنقل يُردّ إلى أصله، والحرف الزائد يُوزَن بلفظه.
+> الوزن الصرفي يجري على **الأصل** لا على الصورة الظاهرة، إلا المحذوف. المحذوف يُحذَف مقابله، والمدغم يُفَكُّ، والمعل بالنقل يُردّ إلى أصله، والحرف الزائد يُوزَن بلفظه.
 
 </div>
 
@@ -209,7 +211,7 @@ A word is not always in its underlying form: a letter may be deleted, two identi
 
 **The master rule:**
 
-> Weighing always follows the **underlying (original) form**, not the surface appearance.
+> Weighing follows the **underlying (original) form**, not the surface appearance — except for deleted letters, whose counterpart is deleted from the scale.
 
 ---
 
@@ -232,7 +234,7 @@ A word is not always in its underlying form: a letter may be deleted, two identi
 | Surface form | Underlying form | What was deleted | Pattern |
 |---|---|---|---|
 | قُلْ (*qul*, say!) | قُوْلْ | wāw (the *ʿayn*) | فُلْ |
-| عِدْ (*ʿid*, promise!) | وَعِدْ | wāw (the *fāʾ*) | عِلْ |
+| عِدْ (*ʿid*, promise!) | اِوْعِدْ (from يَوْعِدُ) | wāw (the *fāʾ*) | عِلْ |
 
 > The deleted letter has no replacement in the scale. The pattern of **قُلْ** is **فُلْ**, not **فُعْل**.
 
@@ -260,9 +262,11 @@ A word is not always in its underlying form: a letter may be deleted, two identi
 
 | Surface form | Underlying form (before transfer) | Pattern |
 |---|---|---|
-| صَامَ (*ṣāma*, he fasted) | صَوَمَ (wāw originally vowelled) | فَعَلَ |
-| بَاعَ (*bāʿa*, he sold) | بَيَعَ (yāʾ originally vowelled) | فَعَلَ |
-| يَقُومُ (*yaqūmu*, he stands) | يَقْوُمُ (wāw originally after ق) | يَفعُلُ |
+| يَقُولُ (*yaqūlu*, he says) | يَقْوُلُ (qāf silent, wāw with *ḍamma* originally) | يَفعُلُ |
+| يَبِيعُ (*yabīʿu*, he sells) | يَبْيِعُ (bāʾ silent, yāʾ with *kasra* originally) | يَفعِلُ |
+| يَقُومُ (*yaqūmu*, he stands) | يَقْوُمُ (qāf silent, wāw with *ḍamma* originally) | يَفعُلُ |
+
+> **Note:** صَامَ (from صَوَمَ) and بَاعَ (from بَيَعَ) are weakened by **conversion** (*iʿlāl bil-qalb*), not transfer: a vowelled wāw/yāʾ after a *fatḥa* turns into ālif. They too are weighed on the underlying form: **فَعَلَ**.
 
 ---
 
@@ -281,7 +285,7 @@ A word is not always in its underlying form: a letter may be deleted, two identi
 | Augmented letter | written in scale as itself | اسْتَغفَرَ → اسْتَفعَلَ |
 | Deleted letter | deleted from scale too | قُلْ → فُلْ |
 | Gemination | break for weighing | مَدَّ → فَعَلَ |
-| Weakening by transfer | weigh the underlying form | صَامَ → فَعَلَ |
+| Weakening by transfer | weigh the underlying form | يَقُولُ → يَفعُلُ |
 | Metathesis | weigh the underlying form (rare, needs evidence) | — |
 
 <Mermaid code={String.raw`flowchart TD
@@ -302,6 +306,6 @@ A word is not always in its underlying form: a letter may be deleted, two identi
 
 ## Summary
 
-> Morphological weighing always follows the **underlying form**, not the surface. A deleted letter is deleted from the scale; a geminated pair is un-merged for weighing; a letter weakened by transfer is restored to its origin; and an augmented letter is written in the scale as itself.
+> Morphological weighing follows the **underlying form**, not the surface — except for deletion. A deleted letter is deleted from the scale; a geminated pair is un-merged for weighing; a letter weakened by transfer is restored to its origin; and an augmented letter is written in the scale as itself.
 
 </div>
