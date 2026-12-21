@@ -183,7 +183,7 @@ h1, h2, h3, h4 { letter-spacing: 0; }
 .dp-search-btn kbd { background: var(--dp-surface-2); border-color: var(--dp-border); border-radius: 4px; }
 .dp-theme-ico { width: 17px; height: 17px; display: block; }
 [data-theme="light"] .dp-theme-ico--sun, :root:not([data-theme="light"]) .dp-theme-ico--moon { display: none; }
-@media (max-width: 680px) {
+@media (max-width: 850px) {
   .dp-nav__links { background: var(--dp-surface); border-bottom: 1px solid var(--dp-border); }
 }
 .dp-readbar { height: 2px; background: var(--dp-accent); box-shadow: none; }
@@ -314,27 +314,28 @@ main.dp-container::before {
 @view-transition { navigation: auto; }
 main.dp-container { view-transition-name: bk-page; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-::view-transition-group(bk-page) { animation-duration: .7s; }
+::view-transition-group(bk-page) { animation: none; }
 ::view-transition-old(bk-page) {
+  z-index: 1;
+  mix-blend-mode: normal;
   transform-origin: right center;
-  animation: bk-turn-rtl .7s cubic-bezier(.55, .1, .35, 1) both;
+  animation: bk-turn-rtl .5s cubic-bezier(.4, 0, .2, 1) both;
 }
 [dir="ltr"]::view-transition-old(bk-page) {
   transform-origin: left center;
   animation-name: bk-turn-ltr;
 }
-::view-transition-new(bk-page) { animation: bk-under .7s ease-out both; }
+::view-transition-new(bk-page) { z-index: 0; mix-blend-mode: normal; animation: none; height: auto; }
 @keyframes bk-turn-rtl {
-  0%   { transform: perspective(2400px) rotateY(0deg);   filter: brightness(1); }
-  70%  { opacity: 1; }
-  100% { transform: perspective(2400px) rotateY(105deg); filter: brightness(.7); opacity: 0; }
+  from { transform: perspective(2400px) rotateY(0); opacity: 1; }
+  75% { opacity: 1; }
+  to { transform: perspective(2400px) rotateY(90deg); opacity: 0; }
 }
 @keyframes bk-turn-ltr {
-  0%   { transform: perspective(2400px) rotateY(0deg);  filter: brightness(1); }
-  70%  { opacity: 1; }
-  100% { transform: perspective(2400px) rotateY(-105deg); filter: brightness(.7); opacity: 0; }
+  from { transform: perspective(2400px) rotateY(0); opacity: 1; }
+  75% { opacity: 1; }
+  to { transform: perspective(2400px) rotateY(-90deg); opacity: 0; }
 }
-@keyframes bk-under { from { filter: brightness(.86); } to { filter: none; } }
 
 /* Opening the book — once per browsing session (BaseLayout's pre-paint
    script sets data-bk="first" on the first page only): the volume is set
@@ -345,9 +346,9 @@ html[data-bk="first"] main.dp-container {
   transform-origin: var(--bk-spine) center;
   animation: bk-fall-open .95s cubic-bezier(.2, .7, .2, 1) .1s backwards;
 }
-@keyframes bk-set-down { from { opacity: 0; transform: translateY(14px) scale(.988); } }
+@keyframes bk-set-down { from { opacity: 0; transform: scale(.988); } }
 @keyframes bk-fall-open {
-  from { transform: perspective(2400px) rotateY(calc(var(--bk-x) * -9deg)); filter: brightness(.93); }
+  from { transform: perspective(2400px) rotateY(calc(var(--bk-x) * -9deg)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -435,6 +436,8 @@ html[data-lang="en"] .dp-prose { font-size: 1.13rem; line-height: 1.85; }
 }
 .dp-prose h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; color: var(--dp-text); margin: 2.2rem 0 .6rem; }
 .dp-prose h4 { font-family: var(--font-display); color: var(--dp-text); }
+.dp-prose .dp-comments__title { margin: 0 0 .4rem; }
+.dp-prose .dp-comments__hint { margin: 0 0 1.2rem; }
 .dp-prose :is(h2, h3, h4).dp-anchored::before { color: var(--dp-gold); }
 
 .dp-prose hr {

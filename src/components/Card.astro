@@ -1,4 +1,5 @@
 ---
+import { englishDifficulty } from '../lib/difficulty';
 interface Props {
   slug: string;
   category: string;
@@ -17,7 +18,7 @@ interface Props {
 const { slug, category, title, title_en, intent, intent_en, order, difficulty, status, numLabel, footLabel, base = '/patterns', minutes } = Astro.props;
 ---
 <a class="dp-card" data-cat={category} data-slug={slug} href={`${base}/${slug}/`}>
-  <span class="dp-card__num">{numLabel ?? `${order} · ${difficulty}`}</span>
+  <span class="dp-card__num">{numLabel ?? <>{order} · <span data-lang-block="ar">{difficulty}</span><span data-lang-block="en">{difficulty ? englishDifficulty(difficulty) : ''}</span></>}</span>
   <span class="dp-card__title">
     <span data-lang-block="ar">{title}</span>
     <span data-lang-block="en">{title_en ?? title}</span>

@@ -27,9 +27,10 @@ const trackList = [
 const resumeManifest = trackList.map((t) => ({
   base: t.base,
   name: t.name,
+  name_en: TRACKS.find((track) => `/${track.route}` === t.base)?.title_en,
   pages: [...t.entries]
     .sort((a, b) => a.data.order - b.data.order)
-    .map((e) => ({ id: e.id, title: e.data.title, ...(e.data.quiz?.length ? { q: 1 } : {}) })),
+    .map((e) => ({ id: e.id, title: e.data.title, title_en: e.data.title_en, ...(e.data.quiz?.length ? { q: 1 } : {}) })),
 }));
 
 ---
@@ -58,11 +59,11 @@ const resumeManifest = trackList.map((t) => ({
       <h2 class="dp-resume__title" data-dp-resume-title></h2>
       <p class="dp-resume__meta">
         <span data-dp-resume-track></span> · <span data-dp-resume-count></span>
-        <span data-i18n="home.learnedSuffix">تعلّمت</span>
+        {' '}<span data-i18n="home.learnedSuffix">تعلّمت</span>
       </p>
     </div>
     <div class="dp-resume__actions">
-      <a class="dp-btn dp-btn--primary" data-dp-resume-link><span data-i18n="home.resume">واصل</span> →</a>
+      <a class="dp-btn dp-btn--primary" data-dp-resume-link><span data-i18n="home.resume">واصل</span> <bdi data-lang-block="ar" aria-hidden="true">←</bdi><bdi data-lang-block="en" aria-hidden="true">→</bdi></a>
       <a class="dp-btn dp-btn--ghost" data-dp-resume-next hidden>
         <span data-i18n="home.nextUp">التالي</span>: <span data-dp-resume-next-title></span>
       </a>
@@ -77,7 +78,7 @@ const resumeManifest = trackList.map((t) => ({
       <p class="dp-resume__meta" data-i18n="home.reviewNote">بضع دقائق من الإجابة من الذاكرة تُرسّخ المعلومة للأبد.</p>
     </div>
     <div class="dp-resume__actions">
-      <a class="dp-btn dp-btn--primary" href="/review/"><span data-i18n="home.reviewStart">ابدأ المراجعة</span> →</a>
+      <a class="dp-btn dp-btn--primary" href="/review/"><span data-i18n="home.reviewStart">ابدأ المراجعة</span> <bdi data-lang-block="ar" aria-hidden="true">←</bdi><bdi data-lang-block="en" aria-hidden="true">→</bdi></a>
     </div>
   </section>
   <script type="application/json" id="dp-resume-manifest" set:html={JSON.stringify(resumeManifest).replace(/</g, '\\u003c')}></script>
@@ -110,7 +111,7 @@ const resumeManifest = trackList.map((t) => ({
           <span data-lang-block="en">{track.blurb_en ?? track.blurb}</span>
         </p>
         <span class="dp-topic__stat">{track.categories.length} <span data-i18n="home.track.sections">أقسام</span></span>
-        <span class="dp-topic__go" data-i18n="home.track.enter">ادخل →</span>
+        <span class="dp-topic__go"><span data-i18n="home.track.enter">ادخل</span> <bdi data-lang-block="ar" aria-hidden="true">←</bdi><bdi data-lang-block="en" aria-hidden="true">→</bdi></span>
       </a>
     ))}
   </div>

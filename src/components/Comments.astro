@@ -44,6 +44,8 @@ const clientId = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || '';
         const authEl = document.getElementById('dp-cmt-auth');
         let mySub = null;
         let signedIn = false;
+        let currentUser = null;
+        const tr = (ar, en) => document.documentElement.dataset.lang === 'en' ? en : ar;
 
         const esc = (s) => {
           const d = document.createElement('div');
@@ -51,7 +53,7 @@ const clientId = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || '';
           return d.innerHTML;
         };
         const fmt = (iso) => {
-          try { return new Date((iso || '').replace(' ', 'T') + 'Z').toLocaleDateString('ar'); }
+          try { return new Date((iso || '').replace(' ', 'T') + 'Z').toLocaleDateString(tr('ar', 'en')); }
           catch { return esc(iso); }
         };
 
@@ -66,21 +68,22 @@ const clientId = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || '';
                   '<li class="dp-cmt">' +
                   (c.picture ? '<img class="dp-cmt__av" src="' + esc(c.picture) + '" alt="" referrerpolicy="no-referrer" />' : '<span class="dp-cmt__av dp-cmt__av--none"></span>') +
                   '<div class="dp-cmt__main"><div class="dp-cmt__head"><span class="dp-cmt__name">' + esc(c.name) + '</span><time class="dp-cmt__time">' + fmt(c.created_at) + '</time>' +
-                  ((mySub && c.user_sub === mySub) ? '<button class="dp-cmt__del" data-del="' + c.id + '">حذف</button>' : '') +
+                  ((mySub && c.user_sub === mySub) ? '<button class="dp-cmt__del" data-del="' + c.id + '">' + tr('حذف', 'Delete') + '</button>' : '') +
                   '</div>' +
                   '<p class="dp-cmt__text">' + esc(c.body) + '</p></div></li>'
                 ).join('')
-              : '<li class="dp-cmt-empty">لا توجد تعليقات بعد. كن أوّل المشاركين.</li>';
+              : '<li class="dp-cmt-empty">' + tr('لا توجد تعليقات بعد. كن أوّل المشاركين.', 'No comments yet. Be the first to join the discussion.') + '</li>';
           } catch (e) { /* leave list as-is */ }
         }
 
         function renderSignedIn(name, picture) {
           if (!authEl) return;
+          currentUser = { name, picture };
           authEl.innerHTML =
             '<div class="dp-cmt-me">' +
             (picture ? '<img class="dp-cmt__av" src="' + esc(picture) + '" alt="" referrerpolicy="no-referrer" />' : '') +
-            '<span>مسجَّل الدخول: <strong>' + esc(name) + '</strong></span>' +
-            '<button type="button" class="dp-cmt-signout" id="dp-cmt-signout">تسجيل الخروج</button></div>';
+            '<span>' + tr('مسجَّل الدخول:', 'Signed in as:') + ' <strong>' + esc(name) + '</strong></span>' +
+            '<button type="button" class="dp-cmt-signout" id="dp-cmt-signout">' + tr('تسجيل الخروج', 'Sign out') + '</button></div>';
           const so = document.getElementById('dp-cmt-signout');
           if (so) so.addEventListener('click', signOut);
           if (form) form.hidden = false;
@@ -90,7 +93,7 @@ const clientId = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || '';
         function renderButton() {
           if (!(window.google && google.accounts && google.accounts.id) || !authEl) return;
           authEl.innerHTML = '';
-          google.accounts.id.renderButton(authEl, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', locale: 'ar' });
+          google.accounts.id.renderButton(authEl, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', locale: tr('ar', 'en') });
         }
 
         // Ask our own session endpoint who we are — this is what survives refreshes.
@@ -104,16 +107,16 @@ const clientId = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || '';
               return true;
             }
           } catch (e) { /* ignore */ }
-          signedIn = false; mySub = null;
+          signedIn = false; mySub = null; currentUser = null;
           return false;
         }
 
         async function signOut() {
           try { await fetch('/api/auth', { method: 'DELETE' }); } catch (e) {}
           try { google.accounts.id.disableAutoSelect(); } catch (e) {}
-          signedIn = false; mySub = null;
+          signedIn = false; mySub = null; currentUser = null;
           if (form) form.hidden = true;
-          if (hint) { hint.hidden = false; hint.textContent = 'سجّل الدخول بحساب Google للمشاركة في النقاش.'; }
+          if (hint) { hint.hidden = false; hint.textContent = tr('سجّل الدخول بحساب Google للمشاركة في النقاش.', 'Sign in with Google to join the discussion.'); }
           renderButton();
           load();
         }
@@ -159,7 +162,7 @@ const clientId = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || '';
                 body: JSON.stringify({ slug, body }),
               });
               if (r.ok) { ta.value = ''; await load(); }
-              else { const er = await r.json().catch(() => ({})); alert(er.error || 'تعذّر نشر التعليق.'); }
+              else { const er = await r.json().catch(() => ({})); await window.dpDialog.alert(er.error || tr('تعذّر نشر التعليق.', 'Could not post the comment.')); }
             } finally { btn.disabled = false; }
           });
         }
@@ -168,7 +171,7 @@ const clientId = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || '';
           listEl.addEventListener('click', async (e) => {
             const b = e.target.closest('[data-del]');
             if (!b) return;
-            if (!confirm('حذف تعليقك؟ لا يمكن التراجع.')) return;
+            if (!await window.dpDialog.confirm(tr('حذف تعليقك؟ لا يمكن التراجع.', 'Delete your comment? This cannot be undone.'), tr('حذف', 'Delete'))) return;
             try {
               const r = await fetch('/api/comments', {
                 method: 'DELETE',
@@ -179,6 +182,15 @@ const clientId = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || '';
             } catch (e) { /* ignore */ }
           });
         }
+        function updateLanguage() {
+          const textarea = document.getElementById('dp-cmt-text');
+          if (textarea) textarea.placeholder = tr('شارك بتعليقك أو سؤالك…', 'Share a comment or question…');
+          if (signedIn && currentUser) renderSignedIn(currentUser.name, currentUser.picture);
+          else renderButton();
+          load();
+        }
+        window.addEventListener('dp:lang', updateLanguage);
+        updateLanguage();
       })();
     </script>
   </>

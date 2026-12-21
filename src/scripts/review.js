@@ -50,10 +50,14 @@ function boot() {
       if (next) {
         const wrap = emptyEl.querySelector('[data-dp-review-nextwrap]');
         wrap.hidden = false;
-        wrap.querySelector('[data-dp-review-next]').textContent = new Date(next).toLocaleString(
-          document.documentElement.lang === 'ar' ? 'ar' : undefined,
-          { weekday: 'long', month: 'short', day: 'numeric' }
-        );
+        const renderDate = () => {
+          wrap.querySelector('[data-dp-review-next]').textContent = new Date(next).toLocaleString(
+            document.documentElement.dataset.lang === 'en' ? 'en' : 'ar',
+            { weekday: 'long', month: 'short', day: 'numeric' }
+          );
+        };
+        window.addEventListener('dp:lang', renderDate);
+        renderDate();
       }
     }
     return;
@@ -104,7 +108,6 @@ function boot() {
   function show() {
     const { slug, page, q } = session[index];
     progressEl.textContent = `${index + 1} / ${session.length}`;
-    srcEl.textContent = `${page.track} · ${page.title}`;
     srcEl.href = page.url;
     nextBtn.hidden = true;
 
@@ -113,14 +116,12 @@ function boot() {
     box.className = 'dp-q';
     const prompt = document.createElement('p');
     prompt.className = 'dp-q__prompt';
-    prompt.textContent = q.q;
     box.appendChild(prompt);
     let answered = false;
     for (const opt of q.options) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'dp-opt';
-      btn.textContent = opt.text;
       btn.addEventListener('click', () => {
         if (answered) return;
         answered = true;
@@ -137,7 +138,8 @@ function boot() {
         if (q.explain) {
           const ex = document.createElement('p');
           ex.className = 'dp-q__explain';
-          ex.textContent = q.explain;
+          ex.dataset.dpReviewExplain = '';
+          ex.textContent = (document.documentElement.dataset.lang === 'en' && q.explain_en) || q.explain;
           ex.style.display = 'block';
           box.appendChild(ex);
         }
@@ -147,7 +149,23 @@ function boot() {
       box.appendChild(btn);
     }
     qEl.appendChild(box);
+    translateQuestion();
   }
+
+  function translateQuestion() {
+    const { page, q } = session[index];
+    const en = document.documentElement.dataset.lang === 'en';
+    srcEl.textContent = `${(en && page.track_en) || page.track} · ${(en && page.title_en) || page.title}`;
+    qEl.querySelector('.dp-q__prompt').textContent = (en && q.q_en) || q.q;
+    qEl.querySelectorAll('.dp-opt').forEach((button, i) => {
+      const option = q.options[i];
+      button.textContent = (en && option.text_en) || option.text;
+    });
+    const explanation = qEl.querySelector('[data-dp-review-explain]');
+    if (explanation) explanation.textContent = (en && q.explain_en) || q.explain;
+  }
+
+  window.addEventListener('dp:lang', () => { if (!sessionEl.hidden) translateQuestion(); });
 
   nextBtn.addEventListener('click', () => {
     index++;
