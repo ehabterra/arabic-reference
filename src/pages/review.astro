@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { TRACKS } from '../lib/consts';
 
 // The full quiz bank, embedded at build time. Only pages with quizzes are
 // included; review.js intersects it with the visitor's learned set and the
@@ -12,7 +13,7 @@ const collections = [
   { base: '/balagha', name: 'البلاغة', entries: await getCollection('balagha') },
   { base: '/tajwid', name: 'التجويد', entries: await getCollection('tajwid') },
   { base: '/khat', name: 'الخط العربي', entries: await getCollection('khat') },
-  { base: '/quran-arabic', name: 'عربية القرآن', entries: await getCollection('quranArabic') },
+  { base: '/arabic-via-quran', name: 'عربية القرآن', entries: await getCollection('quranArabic') },
 ];
 const bank = collections.flatMap((c) =>
   c.entries
@@ -20,13 +21,15 @@ const bank = collections.flatMap((c) =>
     .map((e) => ({
       id: e.id,
       title: e.data.title,
+      title_en: e.data.title_en,
       url: `${c.base}/${e.id}/`,
       track: c.name,
+      track_en: TRACKS.find((track) => `/${track.route}` === c.base)?.title_en,
       quiz: e.data.quiz,
     }))
 );
 ---
-<BaseLayout title="المراجعة اليومية" description="مراجعة متباعدة لدروس العربية التي تعلّمتها.">
+<BaseLayout title="المراجعة اليومية" title_en="Spaced review" description="مراجعة متباعدة لدروس العربية التي تعلّمتها.">
   <div class="dp-review">
     <header class="dp-review__head">
       <p class="dp-resume__kicker" data-i18n="home.reviewKicker">المراجعة اليومية</p>
@@ -42,12 +45,12 @@ const bank = collections.flatMap((c) =>
       <h2 data-i18n="review.none">لا شيء مستحقاً الآن</h2>
       <p class="dp-review__hint" data-dp-review-nextwrap hidden>
         <span data-i18n="review.nextAt">تُفتح مراجعتك التالية في</span>
-        <strong data-dp-review-next></strong>
+        {' '}<strong data-dp-review-next></strong>
       </p>
       <p class="dp-review__hint" data-dp-review-nolearned hidden data-i18n="review.empty">
         علِّم دروساً بـ"تعلّمت" أثناء القراءة وستعود أسئلتها هنا وفق جدول مصمَّم لمقاومة النسيان.
       </p>
-      <a class="dp-btn dp-btn--primary" href="/" data-i18n="review.browse">تصفَّح المسارات →</a>
+      <a class="dp-btn dp-btn--primary" href="/"><span data-i18n="review.browse">تصفَّح المسارات</span> <bdi data-lang-block="ar" aria-hidden="true">←</bdi><bdi data-lang-block="en" aria-hidden="true">→</bdi></a>
     </div>
 
     <div data-dp-review-session hidden>
@@ -58,7 +61,7 @@ const bank = collections.flatMap((c) =>
       <div class="dp-quiz dp-review__quiz" data-dp-review-q></div>
       <div class="dp-review__nav">
         <button class="dp-btn dp-btn--primary" data-dp-review-nextbtn hidden>
-          <span data-i18n="review.next">التالي</span> →
+          <span data-i18n="review.next">التالي</span> <bdi data-lang-block="ar" aria-hidden="true">←</bdi><bdi data-lang-block="en" aria-hidden="true">→</bdi>
         </button>
       </div>
     </div>
@@ -73,7 +76,7 @@ const bank = collections.flatMap((c) =>
         🔥 <strong data-dp-review-streak-n></strong>
         <span data-i18n="review.streak">أيام متتالية — أراك غداً!</span>
       </p>
-      <a class="dp-btn dp-btn--ghost" href="/" data-i18n="review.browse">تصفَّح المسارات →</a>
+      <a class="dp-btn dp-btn--ghost" href="/"><span data-i18n="review.browse">تصفَّح المسارات</span> <bdi data-lang-block="ar" aria-hidden="true">←</bdi><bdi data-lang-block="en" aria-hidden="true">→</bdi></a>
     </div>
   </div>
 

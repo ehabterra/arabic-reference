@@ -9,7 +9,7 @@ const track = TRACKS.find(t => t.key === 'nahw')!;
 const all = await getCollection('nahw');
 const allSlugs = all.map((p) => p.id).join(',');
 ---
-<BaseLayout title={track.title} description={track.blurb}>
+<BaseLayout title={track.title} title_en={track.title_en} description={track.blurb}>
   <nav class="dp-breadcrumb dp-kicker">
     <a href="/"><span data-i18n="nav.home">تعلم العربية</span></a> ›
     <span><span data-lang-block="ar">{track.title}</span><span data-lang-block="en">{track.title_en}</span></span>

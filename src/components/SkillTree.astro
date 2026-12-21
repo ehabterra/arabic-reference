@@ -36,7 +36,8 @@ const tiers = categories
           {t.pages.map((p) => (
             <a class="dp-tree__node" href={`${base}/${p.id}/`} data-tree-slug={p.id}>
               <span class="dp-tree__dot" aria-hidden="true"></span>
-              {p.data.title}
+              <span data-lang-block="ar">{p.data.title}</span>
+              <span data-lang-block="en">{p.data.title_en ?? p.data.title}</span>
             </a>
           ))}
         </div>

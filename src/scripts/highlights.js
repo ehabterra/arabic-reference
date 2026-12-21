@@ -280,7 +280,7 @@ function renderStats(counts) {
       el.classList.add('dp-hl-stat');
       el.dataset.hlCount = String(n);
       el.style.setProperty('--stat', String(Math.min(n, 8)));
-      el.title = t('hl.statReaders', `Highlighted by ${n} readers`).replace('{n}', String(n));
+      el.title = t('hl.statReaders', `أبرزه ${n} من القراء`).replace('{n}', String(n));
     } else if (el.classList.contains('dp-hl-stat')) {
       el.classList.remove('dp-hl-stat');
       delete el.dataset.hlCount;
@@ -316,13 +316,13 @@ function buildToolbar() {
   toolbar.className = 'dp-hl-bar';
   toolbar.hidden = true;
   toolbar.setAttribute('role', 'toolbar');
-  toolbar.setAttribute('aria-label', t('hl.toolbar', 'Highlight selection'));
+  toolbar.setAttribute('aria-label', t('hl.toolbar', 'إبراز النص المحدّد'));
   for (const color of HL_COLORS) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = `dp-hl-bar__dot dp-hl--${color}`;
-    b.title = t('hl.add', 'Highlight');
-    b.setAttribute('aria-label', `${t('hl.add', 'Highlight')} — ${color}`);
+    b.title = t('hl.add', 'إبراز');
+    b.setAttribute('aria-label', `${t('hl.add', 'إبراز')} — ${color}`);
     b.addEventListener('click', () => createHighlight(color));
     toolbar.appendChild(b);
   }
@@ -335,8 +335,8 @@ function buildToolbar() {
   const note = document.createElement('button');
   note.type = 'button';
   note.className = 'dp-hl-bar__note';
-  note.title = t('hl.note', 'Highlight & add a note');
-  note.setAttribute('aria-label', t('hl.note', 'Highlight and add a note'));
+  note.title = t('hl.note', 'إبراز وإضافة ملاحظة');
+  note.setAttribute('aria-label', t('hl.note', 'إبراز وإضافة ملاحظة'));
   note.innerHTML = NOTE_ICON;
   note.addEventListener('click', () => createHighlight(HL_COLORS[0], true));
   toolbar.appendChild(note);
@@ -528,14 +528,14 @@ function showPopover(mark, opts = {}) {
   popover = document.createElement('div');
   popover.className = `dp-hl-pop dp-hl-pop--card dp-hl--${HL_COLORS.includes(hl.color) ? hl.color : 'yellow'}`;
   popover.setAttribute('role', 'dialog');
-  popover.setAttribute('aria-label', t('hl.edit', 'Edit highlight'));
+  popover.setAttribute('aria-label', t('hl.edit', 'تعديل الإبراز'));
 
   // the note, with an auto-growing field (the passage itself is already marked
   // in front of the reader, so the card doesn't repeat it)
   const ta = document.createElement('textarea');
   ta.className = 'dp-hl-note';
   ta.rows = 2;
-  ta.placeholder = t('hl.notePlaceholder', 'Add a note…');
+  ta.placeholder = t('hl.notePlaceholder', 'أضف ملاحظة…');
   ta.value = hl.note || '';
   const autoGrow = () => {
     ta.style.height = 'auto';
@@ -557,7 +557,7 @@ function showPopover(mark, opts = {}) {
     const sw = document.createElement('button');
     sw.type = 'button';
     sw.className = `dp-hl-pop__swatch dp-hl--${color}`;
-    sw.setAttribute('aria-label', `${t('hl.recolor', 'Recolour')} — ${color}`);
+    sw.setAttribute('aria-label', `${t('hl.recolor', 'تغيير اللون')} — ${color}`);
     sw.setAttribute('aria-pressed', String((hl.color || 'yellow') === color));
     sw.addEventListener('click', () => {
       flushNote();
@@ -581,7 +581,7 @@ function showPopover(mark, opts = {}) {
   const remove = document.createElement('button');
   remove.type = 'button';
   remove.className = 'dp-hl-pop__btn dp-hl-pop__btn--del';
-  remove.textContent = t('hl.remove', 'Remove');
+  remove.textContent = t('hl.remove', 'إزالة');
   remove.addEventListener('click', () => {
     editing = null; // don't flush a note onto a highlight we're deleting
     removeHighlight(id);
@@ -593,7 +593,7 @@ function showPopover(mark, opts = {}) {
   const open = document.createElement('a');
   open.className = 'dp-hl-pop__btn dp-hl-pop__btn--ghost';
   open.href = '/highlights/';
-  open.textContent = t('hl.all', 'All highlights');
+  open.textContent = t('hl.all', 'جميع الإبرازات');
   open.addEventListener('click', flushNote); // save before we navigate away
   actions.append(colors, remove, open);
 
@@ -601,7 +601,7 @@ function showPopover(mark, opts = {}) {
   const mac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent || '');
   const hint = document.createElement('p');
   hint.className = 'dp-hl-pop__hint';
-  hint.textContent = t('hl.noteHint', `${mac ? '⌘' : 'Ctrl'}↵ to save · Esc to close`);
+  hint.textContent = t('hl.noteHint', '{key}↵ للحفظ · Esc للإغلاق').replace('{key}', mac ? '⌘' : 'Ctrl');
 
   popover.append(ta, actions, hint);
   // a press inside the card must not bubble to the document mousedown that
@@ -763,8 +763,8 @@ function initHighlightsPage() {
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'dp-hl-card__del';
-        del.textContent = t('hl.remove', 'Remove');
-        del.setAttribute('aria-label', t('hl.remove', 'Remove highlight'));
+        del.textContent = t('hl.remove', 'إزالة');
+        del.setAttribute('aria-label', t('hl.remove', 'إزالة الإبراز'));
         del.addEventListener('click', () => {
           removeHighlight(h.id);
           push([{ id: h.id, del: true, u: Date.now() }]);
@@ -787,7 +787,7 @@ function initHighlightsPage() {
 
   if (clearBtn) {
     clearBtn.addEventListener('click', () => {
-      if (!confirm(t('hl.clearConfirm', 'Remove all of your highlights? This cannot be undone.'))) return;
+      if (!confirm(t('hl.clearConfirm', 'هل تريد إزالة جميع الإبرازات؟ لا يمكن التراجع عن ذلك.'))) return;
       const ids = listHighlights().map((h) => h.id);
       clearHighlights();
       const now = Date.now();

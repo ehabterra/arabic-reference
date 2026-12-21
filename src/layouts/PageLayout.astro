@@ -26,6 +26,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const catLabel = cap(d.category.replace(/-/g, ' '));
 const trackMeta = TRACKS.find(t => `/${t.route}` === base);
 const sectionTitle_en = trackMeta?.title_en ?? sectionTitle;
+const category = trackMeta?.categories.find(c => c.key === d.category);
 
 // Per-page Arabic content (ordered to match the runtime block collector).
 const contentModules = import.meta.glob('../i18n/content/*.json', { eager: true });
@@ -39,19 +40,19 @@ const trackInfo = {
   slugs: [...trackEntries].sort((a, b) => a.data.order - b.data.order).map((e) => e.id),
 };
 ---
-<BaseLayout title={d.title} description={d.intent} ogType="article">
+<BaseLayout title={d.title} title_en={d.title_en} description={d.intent} ogType="article">
   <article>
     <nav class="dp-breadcrumb dp-kicker">
       <a href={sectionHref}>
         <span data-lang-block="ar">{sectionTitle}</span>
         <span data-lang-block="en">{sectionTitle_en}</span>
-      </a> › <span>{catLabel}</span> › <span>
+      </a> › <span><span data-lang-block="ar">{category?.title ?? catLabel}</span><span data-lang-block="en">{category?.title_en ?? catLabel}</span></span> › <span>
         <span data-lang-block="ar">{d.title}</span>
         <span data-lang-block="en">{d.title_en ?? d.title}</span>
       </span>
     </nav>
 
-    <PageHeader data={d} slug={entry.id} topicLabel={topicLabel} minutes={readingTime(entry.body)} />
+    <PageHeader data={d} slug={entry.id} topicLabel={topicLabel} category={category} minutes={readingTime(entry.body)} />
 
     <div class="dp-article">
       <div class="dp-article__body dp-prose">

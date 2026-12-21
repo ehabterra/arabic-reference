@@ -80,7 +80,14 @@ function paintBars() {
     const fill = el.querySelector('.dp-progress__fill');
     const label = el.querySelector('.dp-progress__label');
     if (fill) fill.style.width = p + '%';
-    if (label) label.textContent = `${done} / ${slugs.length} · ${p}%`;
+    if (label) {
+      const count = document.createElement('span');
+      const percentage = document.createElement('span');
+      count.dir = percentage.dir = 'ltr';
+      count.textContent = `${done} / ${slugs.length}`;
+      percentage.textContent = `${p}%`;
+      label.replaceChildren(count, percentage);
+    }
   });
 }
 
@@ -111,8 +118,8 @@ function initReset() {
   btn.addEventListener('click', () => {
     const synced = !!userEmail();
     const msg = synced
-      ? 'Reset your learning progress? This clears all “learned” marks on every synced device.'
-      : 'Reset your learning progress? This clears all “learned” marks.';
+      ? t('progress.resetSynced', 'هل تريد إعادة ضبط تقدّمك؟ ستُحذف علامات التعلّم من جميع الأجهزة المتزامنة.')
+      : t('progress.reset', 'هل تريد إعادة ضبط تقدّمك؟ ستُحذف جميع علامات التعلّم.');
     if (!confirm(msg)) return;
     pushProgress([...learned], false); // clear server copy too, or sync restores it
     learned = new Set(); saveLearned(learned);
@@ -154,6 +161,7 @@ function initAccount() {
       label.textContent = maskEmail(email);
     } else {
       label.setAttribute('data-i18n', 'nav.sync');
+      label.dataset.ar = 'مزامنة';
       label.textContent = t('nav.sync', 'مزامنة');
     }
     status.hidden = !email;
@@ -178,6 +186,7 @@ function initAccount() {
   });
   window.addEventListener('dp:ask-email', openAccountDialog);
   window.addEventListener('dp:email', render);
+  window.addEventListener('dp:lang', render);
   render();
 }
 
@@ -208,23 +217,26 @@ function showNudge() {
   el.setAttribute('role', 'status');
   const text = document.createElement('p');
   text.className = 'dp-nudge__text';
-  text.textContent = '💡 ' + t(
-    'nudge.text',
-    'Nice progress! Add your email to keep it on any device — it never leaves this browser, nothing is saved but an anonymous fingerprint.'
-  );
+  text.dataset.i18n = 'nudge.text';
+  text.dataset.ar = '💡 تقدّم رائع! أضف بريدك الإلكتروني للاحتفاظ بتقدّمك على أجهزتك. يبقى بريدك في هذا المتصفح، ولا تُحفظ إلا بصمة مجهولة.';
+  text.textContent = t('nudge.text', text.dataset.ar);
   const row = document.createElement('div');
   row.className = 'dp-nudge__row';
   const add = document.createElement('button');
   add.type = 'button';
   add.className = 'dp-btn dp-btn--sm dp-btn--primary';
-  add.textContent = t('nudge.add', 'Add email');
+  add.dataset.i18n = 'nudge.add';
+  add.dataset.ar = 'أضف البريد الإلكتروني';
+  add.textContent = t('nudge.add', add.dataset.ar);
   add.addEventListener('click', () => { setNudgeDone(); el.remove(); openAccountDialog(); });
   const later = document.createElement('button');
   later.type = 'button';
   later.className = 'dp-btn dp-btn--sm dp-btn--ghost';
-  later.textContent = t('nudge.later', 'No thanks');
+  later.dataset.i18n = 'nudge.later';
+  later.dataset.ar = 'لا، شكرًا';
+  later.textContent = t('nudge.later', later.dataset.ar);
   later.addEventListener('click', () => { setNudgeDone(); el.remove(); });
-  row.append(add, later);
+  row.append(later, add);
   el.append(text, row);
   document.body.appendChild(el);
 }
@@ -363,7 +375,7 @@ function initStreakChip() {
     const { c, b } = currentStreak();
     chip.hidden = c < 2; // only show once it's a real streak
     chip.textContent = `🔥 ${c}`;
-    chip.title = `${c} ${t('streak.days', 'day learning streak')} · ${t('streak.best', 'best')} ${b}`;
+    chip.title = `${c} ${t('streak.days', 'أيام متتالية من التعلّم')} · ${t('streak.best', 'أفضل سلسلة')} ${b}`;
   };
   window.addEventListener('dp:streak', render);
   window.addEventListener('dp:progress', render);
@@ -416,6 +428,16 @@ function initTheme() {
   }
 }
 
+function setBilingualText(element, arabic, english) {
+  const ar = document.createElement('span');
+  const en = document.createElement('span');
+  ar.dataset.langBlock = 'ar';
+  en.dataset.langBlock = 'en';
+  ar.textContent = arabic;
+  en.textContent = english || arabic;
+  element.append(ar, en);
+}
+
 /* --- "most liked pages" strip on the hub — social proof from real likes --- */
 function initTopLikes() {
   const wrap = document.querySelector('[data-dp-toplikes]');
@@ -426,7 +448,7 @@ function initTopLikes() {
   const byPath = new Map();
   for (const tr of manifest) {
     for (const p of tr.pages) {
-      byPath.set(`${tr.base}/${p.id}`, { title: p.title, track: tr.name, url: `${tr.base}/${p.id}/` });
+      byPath.set(`${tr.base}/${p.id}`, { title: p.title, title_en: p.title_en, track: tr.name, track_en: tr.name_en, url: `${tr.base}/${p.id}/` });
     }
   }
   fetch('/api/likes?top=6')
@@ -447,10 +469,10 @@ function initTopLikes() {
         const body = document.createElement('span');
         body.className = 'dp-toplike__body';
         const title = document.createElement('strong');
-        title.textContent = r.title;
+        setBilingualText(title, r.title, r.title_en);
         const meta = document.createElement('span');
         meta.className = 'dp-toplike__meta';
-        meta.textContent = r.track;
+        setBilingualText(meta, r.track, r.track_en);
         body.append(title, meta);
         const count = document.createElement('span');
         count.className = 'dp-toplike__count';
@@ -473,7 +495,7 @@ function initMyLikes() {
   const byPath = new Map();
   for (const tr of manifest) {
     for (const p of tr.pages) {
-      byPath.set(`${tr.base}/${p.id}`, { title: p.title, track: tr.name, url: `${tr.base}/${p.id}/` });
+      byPath.set(`${tr.base}/${p.id}`, { title: p.title, title_en: p.title_en, track: tr.name, track_en: tr.name_en, url: `${tr.base}/${p.id}/` });
     }
   }
   const grid = wrap.querySelector('[data-dp-mylikes-grid]');
@@ -503,10 +525,11 @@ function initMyLikes() {
         const body = document.createElement('span');
         body.className = 'dp-toplike__body';
         const title = document.createElement('strong');
-        title.textContent = r.title;
+        setBilingualText(title, r.title, r.title_en);
         const meta = document.createElement('span');
         meta.className = 'dp-toplike__meta';
-        meta.textContent = r.likedAt ? `${r.track} · ${r.likedAt}` : r.track;
+        const track = (document.documentElement.dataset.lang === 'en' && r.track_en) || r.track;
+        meta.textContent = r.likedAt ? `${track} · ${r.likedAt}` : track;
         body.append(title, meta);
         const count = document.createElement('span');
         count.className = 'dp-toplike__count';
@@ -519,6 +542,7 @@ function initMyLikes() {
   };
   render();
   window.addEventListener('dp:email', render); // populate the moment an email is set
+  window.addEventListener('dp:lang', render);
 }
 
 /* --- skill map on track landings: light learned, pulse the next step --- */
@@ -583,8 +607,10 @@ function initResume() {
     const idx = track.pages.findIndex((p) => p.id === last.slug);
     if (idx === -1) return;
     const done = track.pages.filter((p) => isLearned(p.id)).length;
-    card.querySelector('[data-dp-resume-title]').textContent = track.pages[idx].title;
-    card.querySelector('[data-dp-resume-track]').textContent = track.name;
+    const english = document.documentElement.dataset.lang === 'en';
+    const title = (item) => (english && item.title_en) || item.title;
+    card.querySelector('[data-dp-resume-title]').textContent = title(track.pages[idx]);
+    card.querySelector('[data-dp-resume-track]').textContent = (english && track.name_en) || track.name;
     card.querySelector('[data-dp-resume-count]').textContent = `${done} / ${track.pages.length}`;
     card.querySelector('[data-dp-resume-link]').href = `${track.base}/${last.slug}/`;
     // next unlearned page after the current one, wrapping around the track
@@ -594,7 +620,7 @@ function initResume() {
     if (next) {
       nextEl.hidden = false;
       nextEl.href = `${track.base}/${next.id}/`;
-      card.querySelector('[data-dp-resume-next-title]').textContent = next.title;
+      card.querySelector('[data-dp-resume-next-title]').textContent = title(next);
     } else {
       nextEl.hidden = true;
     }
@@ -602,6 +628,7 @@ function initResume() {
   };
   window.addEventListener('dp:progress', render); // server sync can change counts
   window.addEventListener('dp:last', render); // …or replace the pointer itself
+  window.addEventListener('dp:lang', render);
   render();
 }
 
@@ -718,7 +745,8 @@ function initQuiz() {
   const total = quiz.querySelectorAll('.dp-q').length;
   let correct = 0;
   const scoreEl = quiz.querySelector('[data-dp-score]');
-  const updateScore = () => { if (scoreEl) scoreEl.textContent = `Score: ${correct} / ${total}`; };
+  const updateScore = () => { if (scoreEl) scoreEl.textContent = `${t('quiz.scorePrefix', 'النتيجة:')} ${correct} / ${total}`; };
+  window.addEventListener('dp:lang', updateScore);
   updateScore();
   quiz.querySelectorAll('.dp-q').forEach((q) => {
     let done = false;

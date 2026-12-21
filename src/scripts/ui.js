@@ -1,5 +1,7 @@
 /* Modern UI behaviors: reading bar, nav-on-scroll, scroll reveal,
    mobile menu, code-copy, and a ⌘K command-palette search. No deps. */
+import { TRACKS } from '../lib/consts';
+import { englishDifficulty } from '../lib/difficulty';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -40,7 +42,7 @@ function initReveal() {
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
   els.forEach((el, i) => {
     el.classList.add('reveal');
-    el.style.transitionDelay = `${(i % 5) * 45}ms`;
+    el.style.setProperty('--reveal-delay', `${(i % 5) * 45}ms`);
     io.observe(el);
   });
   // safety net: never leave anything hidden
@@ -68,14 +70,16 @@ function initCopy() {
     const btn = document.createElement('button');
     btn.className = 'dp-copy-btn';
     btn.type = 'button';
-    btn.textContent = 'نسخ';
+    const label = () => document.documentElement.dataset.lang === 'en' ? 'Copy' : 'نسخ';
+    btn.textContent = label();
+    window.addEventListener('dp:lang', () => { btn.textContent = label(); });
     btn.addEventListener('click', async () => {
       const code = pre.querySelector('code')?.innerText ?? pre.innerText;
       try {
         await navigator.clipboard.writeText(code.replace(/\n$/, ''));
-        btn.textContent = 'تم النسخ ✓';
+        btn.textContent = document.documentElement.dataset.lang === 'en' ? 'Copied ✓' : 'تم النسخ ✓';
         btn.classList.add('is-done');
-        setTimeout(() => { btn.textContent = 'نسخ'; btn.classList.remove('is-done'); }, 1500);
+        setTimeout(() => { btn.textContent = label(); btn.classList.remove('is-done'); }, 1500);
       } catch {}
     });
     pre.appendChild(btn);
@@ -164,6 +168,12 @@ function initSearch() {
   // distinct tracks (in first-seen order) and levels (in a sensible difficulty order)
   const tracks = [...new Set(data.map((x) => x.s).filter(Boolean))];
   const levels = LEVEL_ORDER.filter((l) => data.some((x) => x.d === l));
+  const english = () => document.documentElement.dataset.lang === 'en';
+  const trackLabel = (name) => english() ? (TRACKS.find((track) => track.title === name)?.title_en || name) : name;
+  const categoryLabel = (key) => {
+    const category = TRACKS.flatMap((track) => track.categories).find((item) => item.key === key);
+    return (english() ? category?.title_en : category?.title) || key.replace(/-/g, ' ');
+  };
 
   const renderFilters = () => {
     if (!filtersEl) return;
@@ -171,9 +181,9 @@ function initSearch() {
       `<button class="dp-cmdk__chip ${on ? 'is-on' : ''}" data-kind="${kind}" data-val="${val.replace(/"/g, '&quot;')}">${label}</button>`;
     filtersEl.innerHTML =
       '<span class="dp-cmdk__chip-group">' +
-        levels.map((l) => chip(l, activeLevels.has(l), 'level', l)).join('') +
+        levels.map((l) => chip(english() ? englishDifficulty(l) : l, activeLevels.has(l), 'level', l)).join('') +
       '</span><span class="dp-cmdk__chip-sep"></span><span class="dp-cmdk__chip-group">' +
-        tracks.map((t) => chip(t, activeTracks.has(t), 'track', t)).join('') +
+        tracks.map((t) => chip(trackLabel(t), activeTracks.has(t), 'track', t)).join('') +
       '</span>';
   };
 
@@ -183,24 +193,24 @@ function initSearch() {
 
   const render = () => {
     if (!results.length) {
-      list.innerHTML = '<li class=”dp-cmdk__empty”>لا نتائج — جرّب كلمات من المحتوى…</li>';
+      list.innerHTML = `<li class="dp-cmdk__empty">${document.documentElement.dataset.lang === 'en' ? 'No results — try other words…' : 'لا نتائج — جرّب كلمات من المحتوى…'}</li>`;
       return;
     }
     const en = document.documentElement.dataset.lang === 'en';
     list.innerHTML = results.map((r, i) => {
       const color = CAT_COLOR[r.c] || 'var(--dp-accent)';
-      const cat = (r.c || '').replace(/-/g, ' ');
+      const cat = categoryLabel(r.c || '');
       const title = en && r.te ? r.te : r.t;
-      const level = r.d ? `<span class="dp-cmdk__level">${escapeHtml(r.d)}</span>` : '';
+      const level = r.d ? `<span class="dp-cmdk__level">${escapeHtml(en ? englishDifficulty(r.d) : r.d)}</span>` : '';
       // Content (section) hits show the heading; page hits show the section.
-      const sub = r.h ? `${r.s} › ${escapeHtml(r.h)}` : r.s;
+      const sub = r.h ? `${escapeHtml(trackLabel(r.s))} › ${escapeHtml(r.h)}` : escapeHtml(trackLabel(r.s));
       return `<li class="dp-cmdk__item ${i === active ? 'is-active' : ''}" data-i="${i}" data-u="${r.u}">
         <div class="dp-cmdk__item-main">
           <div class="dp-cmdk__item-title">${escapeHtml(title)}${level}</div>
           <div class="dp-cmdk__item-sub">${sub}</div>
           ${r.snip ? `<div class="dp-cmdk__item-snip">${r.snip}</div>` : ''}
         </div>
-        <span class="dp-cmdk__tag" data-cat="${r.c}" style="color:${color}">${cat}</span>
+        <span class="dp-cmdk__tag" data-cat="${r.c}" style="color:${color}">${escapeHtml(cat)}</span>
       </li>`;
     }).join('');
     const activeEl = list.querySelector('.is-active');
@@ -222,7 +232,7 @@ function initSearch() {
       .map((item) => ({ item, score: fuzzyScore(q, item) }))
       .filter((x) => x.score > 0)
       .sort((a, b) => b.score - a.score)
-      .map((x) => ({ t: x.item.t, c: x.item.c, s: x.item.s, d: x.item.d, u: link(x.item.u), key: x.item.u }));
+      .map((x) => ({ t: x.item.t, te: x.item.te, c: x.item.c, s: x.item.s, d: x.item.d, u: link(x.item.u), key: x.item.u }));
     const seen = new Set(pageHits.map((r) => r.key));
 
     // 2) Content matches: sections whose text contains every query token. Each
@@ -359,8 +369,12 @@ function initLang() {
       });
     }
     root.dataset.lang = lang;
+    root.lang = lang;
     root.dir = en ? 'ltr' : 'rtl';
+    const title = document.querySelector('title');
+    if (title) document.title = en ? title.dataset.titleEn : title.dataset.titleAr;
     if (btn) btn.textContent = en ? 'عربي' : 'EN';
+    delete root.dataset.i18nPending;
     markExternalLinks();
     window.dispatchEvent(new CustomEvent('dp:lang', { detail: { lang } }));
   }

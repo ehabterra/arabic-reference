@@ -1,5 +1,6 @@
 ---
-const { data: d, slug, topicLabel = 'Concurrency', minutes } = Astro.props;
+import { englishDifficulty } from '../lib/difficulty';
+const { data: d, slug, topicLabel = 'Concurrency', category, minutes } = Astro.props;
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const catLabel = cap(d.category.replace(/-/g, ' '));
 ---
@@ -18,8 +19,8 @@ const catLabel = cap(d.category.replace(/-/g, ' '));
     </p>
   )}
   <div class="dp-badges" style="margin-top:1.1rem">
-    <span class="dp-badge" data-cat={d.category}><span class="dp-dot"></span>{catLabel}</span>
-    {d.difficulty && <span class="dp-badge dp-badge--muted">{d.difficulty}</span>}
+    <span class="dp-badge" data-cat={d.category}><span class="dp-dot"></span><span data-lang-block="ar">{category?.title ?? catLabel}</span><span data-lang-block="en">{category?.title_en ?? catLabel}</span></span>
+    {d.difficulty && <span class="dp-badge dp-badge--muted"><span data-lang-block="ar">{d.difficulty}</span><span data-lang-block="en">{englishDifficulty(d.difficulty)}</span></span>}
     {minutes && (
       <span class="dp-badge dp-badge--muted">
         {minutes}
