@@ -7,13 +7,14 @@
 // Output: dist/search-index.json — fetched lazily by the client on first open.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
 
 // Static assets live in dist/client/ since @astrojs/cloudflare v14 (Astro 7)
 // splits output into dist/client (public assets) + dist/server (the Worker).
 // We read the rendered HTML from there and write the index back into the same
 // assets dir so it's served at /search-index.json.
-const DIST = new URL('../dist/client/', import.meta.url).pathname;
+const DIST = fileURLToPath(new URL('../dist/client/', import.meta.url));
 const LEVELS = ['Start here', 'Beginner', 'Intermediate', 'Advanced', 'Reference'];
 const SECTION_CAP = 1400; // max chars indexed per section, to bound index size
 // Appended chrome that isn't real page content — never index it.
@@ -35,7 +36,7 @@ for (const file of htmlFiles(DIST)) {
   const body = $('.dp-article__body').first();
   if (!body.length) continue; // listing / non-article page
 
-  const url = '/' + path.relative(DIST, file).replace(/index\.html$/, '');
+  const url = '/' + path.relative(DIST, file).split(path.sep).join('/').replace(/index\.html$/, '');
   const title = $('.dp-hero h1').first().text().trim();
   const track = $('.dp-breadcrumb a').first().text().trim();
   const cat = $('.dp-badge[data-cat]').first().attr('data-cat') || '';
