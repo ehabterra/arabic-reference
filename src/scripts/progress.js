@@ -1,6 +1,7 @@
 /* Progress tracking, quiz, TOC + scrollspy — no framework, runs on every page. */
 import { EMAIL_RE, userEmail, setUserEmail, visitorHash, maskEmail } from '../lib/visitor';
 import { t } from '../lib/i18n-client';
+import { confirmAction } from '../lib/dialog';
 import { loadReview, saveReview, scheduleNew, dropSlug, seed, dueSlugs } from '../lib/review-store';
 import { touchStreak, currentStreak } from '../lib/streak-store';
 import { syncState, pushState, reviewItems, streakItem, lastItem } from '../lib/state-sync';
@@ -115,12 +116,12 @@ function initLearnButton() {
 function initReset() {
   const btn = document.querySelector('[data-dp-reset]');
   if (!btn) return;
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', async () => {
     const synced = !!userEmail();
     const msg = synced
       ? t('progress.resetSynced', 'هل تريد إعادة ضبط تقدّمك؟ ستُحذف علامات التعلّم من جميع الأجهزة المتزامنة.')
       : t('progress.reset', 'هل تريد إعادة ضبط تقدّمك؟ ستُحذف جميع علامات التعلّم.');
-    if (!confirm(msg)) return;
+    if (!await confirmAction(msg, t('home.reset', 'إعادة ضبط'))) return;
     pushProgress([...learned], false); // clear server copy too, or sync restores it
     learned = new Set(); saveLearned(learned);
     paintCards(); paintBars();

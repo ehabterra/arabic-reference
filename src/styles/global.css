@@ -1049,6 +1049,7 @@ a, .dp-btn, .dp-card, .dp-topic, .dp-badge, .dp-opt, .dp-nav, .dp-search-btn {
   box-shadow: var(--dp-shadow);
 }
 .dp-account::backdrop { background: rgba(4, 8, 14, .65); backdrop-filter: blur(2px); }
+.dp-message-dialog__text { margin: 0; line-height: 1.65; }
 .dp-account__title { margin: 0 0 .5rem; font-size: 1.15rem; }
 .dp-account__desc { margin: 0 0 1rem; color: var(--dp-muted); font-size: .9rem; line-height: 1.55; }
 .dp-account__status { margin: 0 0 1rem; font-size: .88rem; }

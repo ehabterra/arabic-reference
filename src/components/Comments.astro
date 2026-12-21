@@ -162,7 +162,7 @@ const clientId = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || '';
                 body: JSON.stringify({ slug, body }),
               });
               if (r.ok) { ta.value = ''; await load(); }
-              else { const er = await r.json().catch(() => ({})); alert(er.error || tr('تعذّر نشر التعليق.', 'Could not post the comment.')); }
+              else { const er = await r.json().catch(() => ({})); await window.dpDialog.alert(er.error || tr('تعذّر نشر التعليق.', 'Could not post the comment.')); }
             } finally { btn.disabled = false; }
           });
         }
@@ -171,7 +171,7 @@ const clientId = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || '';
           listEl.addEventListener('click', async (e) => {
             const b = e.target.closest('[data-del]');
             if (!b) return;
-            if (!confirm(tr('حذف تعليقك؟ لا يمكن التراجع.', 'Delete your comment? This cannot be undone.'))) return;
+            if (!await window.dpDialog.confirm(tr('حذف تعليقك؟ لا يمكن التراجع.', 'Delete your comment? This cannot be undone.'), tr('حذف', 'Delete'))) return;
             try {
               const r = await fetch('/api/comments', {
                 method: 'DELETE',

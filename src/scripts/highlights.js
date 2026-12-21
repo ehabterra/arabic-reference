@@ -4,6 +4,7 @@
    fallback when offsets drift between builds. Cross-device sync rides the same
    /api/state store the review schedule uses. No framework — runs on every page,
    no-ops where there's nothing to do. */
+import { confirmAction } from '../lib/dialog';
 import {
   putHighlight,
   removeHighlight,
@@ -786,8 +787,8 @@ function initHighlightsPage() {
   };
 
   if (clearBtn) {
-    clearBtn.addEventListener('click', () => {
-      if (!confirm(t('hl.clearConfirm', 'هل تريد إزالة جميع الإبرازات؟ لا يمكن التراجع عن ذلك.'))) return;
+    clearBtn.addEventListener('click', async () => {
+      if (!await confirmAction(t('hl.clearConfirm', 'هل تريد إزالة جميع الإبرازات؟ لا يمكن التراجع عن ذلك.'), t('hl.clear', 'مسح الكل'))) return;
       const ids = listHighlights().map((h) => h.id);
       clearHighlights();
       const now = Date.now();
